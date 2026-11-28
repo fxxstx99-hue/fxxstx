@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fxxstx - บริการเติมเกมออนไลน์</title>
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-item: #1e293b;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --gold: #fbbf24;
+      --orange: #f97316;
+      --green: #10b981;
+      --red: #f87171;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg-main);
+      color: var(--text-main);
+      padding-bottom: 115px;
+    }
+    header {
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .badge-rate {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 860px;
+      margin: 18px auto;
+      padding: 0 12px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 12px 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .step-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-num {
+      background: var(--accent);
+      color: #090d16;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .game-btn {
+      background: var(--bg-item);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      text-align: center;
+      transition: 0.15s;
+    }
+    .game-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.15);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    input[type="text"], input[type="search"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #090d16;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    .promo-row {
+      display: flex;
+      gap: 8px;
+    }
+    .promo-btn {
+      background: linear-gradient(90deg, #0284c7, #2563eb);
+      color: #fff;
+      border: none;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .promo-msg {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 18px;
+    }
+    .promo-ok { color: var(--green); }
+    .promo-err { color: var(--red); }
+    .search-box { margin-bottom: 12px; }
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    @media (min-width: 640px) {
+      .pack-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    }
+    .pack-btn {
+      background: var(--bg-item);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 12px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.15s;
+    }
+    .pack-btn:hover { border-color: #64748b; }
+    .pack-btn.active {
+      border-color: var(--accent);
+      background: linear-gradient(160deg, #0f2942, #1e293b);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+    .tier-icon {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+    .diamond-num {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .diamond-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .old-price {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-bottom: 3px;
+    }
+    .pack-price {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: 100%;
+    }
+    .payment-box {
+      margin-top: 14px;
+      background: #0b1220;
+      border: 1.5px solid rgba(249, 115, 22, 0.5);
+      border-radius: 14px;
+      padding: 16px;
+      display: none;
+    }
+    .wallet-banner {
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.2), rgba(251, 191, 36, 0.12));
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .wallet-phone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .wallet-number {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fb923c;
+      letter-spacing: 0.5px;
+    }
+    .copy-btn {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #475569;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:active { transform: scale(0.97); }
+    .qr-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      max-width: 260px;
+      margin: 0 auto 14px auto;
+    }
+    .qr-header {
+      font-weight: 800;
+      color: #ea580c;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    .qr-card img {
+      width: 190px;
+      height: 190px;
+      display: block;
+      margin: 0 auto 8px auto;
+      border-radius: 8px;
+    }
+    .qr-meta {
+      font-size: 0.82rem;
+      color: #334155;
+      line-height: 1.4;
+    }
+    .slip-area {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .slip-preview {
+      margin-top: 10px;
+      max-width: 240px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .confirm-slip-btn {
+      margin-top: 12px;
+      width: 100%;
+      background: linear-gradient(90deg, #059669, #10b981);
+      color: #fff;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--green);
+      color: #d1fae5;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .floating-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      z-index: 30;
+    }
+    .floating-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .total-label { font-size: 0.8rem; color: var(--text-muted); }
+    .total-row { display: flex; align-items: baseline; gap: 8px; }
+    .total-old { font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through; display: none; }
+    .total-val { font-size: 1.4rem; font-weight: 800; color: var(--gold); }
+    .submit-btn {
+      background: linear-gradient(90deg, #0284c7, #2563eb);
+      color: #fff;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .submit-btn:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Fxxstx</div>
+    <div class="badge-rate">เรต 10 บาท = 35 เพชร</div>
+  </header>
+
+  <div class="container">
+    <!-- 1. เลือกเกม -->
+    <div class="card">
+      <h2 class="step-title">
+        <span class="step-left"><span class="step-num">1</span> เลือกเกม</span>
+      </h2>
+      <div class="game-grid" id="gameList"></div>
+    </div>
+
+    <!-- 2. กรอก UID -->
+    <div class="card">
+      <h2 class="step-title">
+        <span class="step-left"><span class="step-num">2</span> กรอก UID ผู้เล่น</span>
+      </h2>
+      <input type="text" id="uidInput" placeholder="กรอกเลข UID ของคุณที่นี่..." inputmode="numeric" />
+    </div>
+
+    <!-- 3. โค้ดส่วนลด -->
+    <div class="card">
+      <h2 class="step-title">
+        <span class="step-left"><span class="step-num">3</span> โค้ดส่วนลด</span>
+      </h2>
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="กรอกโค้ดส่วนลด" />
+        <button type="button" class="promo-btn" id="applyPromoBtn">ใช้โค้ด</button>
+      </div>
+      <div class="promo-msg" id="promoMsg"></div>
+    </div>
+
+    <!-- 4. เลือกจำนวนเพชร -->
+    <div class="card">
+      <h2 class="step-title">
+        <span class="step-left"><span class="step-num">4</span> เลือกจำนวน Diamonds</span>
+        <span style="font-size:0.78rem; color:#94a3b8; font-weight:500;">ทั้งหมด 90 แพ็กเกจ</span>
+      </h2>
+      <div class="search-box">
+        <input type="search" id="searchPack" placeholder="ค้นหาจำนวนเพชร เช่น 1000, 3698..." inputmode="numeric" />
+      </div>
+      <div class="pack-grid" id="packList"></div>
+
+      <!-- กล่องชำระเงิน TrueMoney Wallet -->
+      <div class="payment-box" id="paymentBox">
+        <h3 style="margin:0 0 10px 0; font-size:1.05rem; color:#fb923c;">ชำระเงินผ่าน TrueMoney Wallet</h3>
+        <div id="orderSummaryText" style="font-size:0.9rem; margin-bottom:12px; line-height:1.5;"></div>
+
+        <div class="wallet-banner">
+          <div style="font-size:0.84rem; color:#e2e8f0;">โอนเงินเข้าเบอร์ทรูมันนี่วอเลต</div>
+          <div class="wallet-phone-row">
+            <span class="wallet-number" id="walletPhone">0642826705</span>
+            <button type="button" class="copy-btn" id="copyPhoneBtn">คัดลอกเบอร์</button>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-header">คิวอาร์โค้ดทรูมันนี่ (Fxxstx)</div>
+          <img id="qrImg" alt="คิวอาร์โค้ดทรูมันนี่" />
+          <div class="qr-meta">
+            <strong>สิรวิชญ์ มณีรัตน์</strong><br />
+            เบอร์: 064-282-6705<br />
+            ยอดโอน: <strong id="qrAmountText">0 บาท</strong>
+          </div>
+        </div>
+
+        <div class="slip-area">
+          <label for="slipInput" style="display:block; font-size:0.9rem; font-weight:600; margin-bottom:6px;">
+            แนบหลักฐานการโอนเงิน (สลิป)
+          </label>
+          <input type="file" id="slipInput" accept="image/*" />
+          <img id="slipPreview" class="slip-preview" alt="ตัวอย่างสลิป" />
+          <button type="button" class="confirm-slip-btn" id="confirmSlipBtn">แจ้งโอนเงินเรียบร้อย</button>
+        </div>
+
+        <div class="status-box" id="statusBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- แถบสรุปยอดด้านล่าง -->
+  <div class="floating-bar">
+    <div class="floating-inner">
+      <div>
+        <div class="total-label" id="selectedInfo">33 Diamonds</div>
+        <div class="total-row">
+          <span class="total-old" id="totalOldPrice"></span>
+          <span class="total-val" id="totalPrice">9 บาท</span>
+        </div>
+      </div>
+      <button class="submit-btn" id="orderBtn">ไปหน้าชำระเงิน</button>
+    </div>
+  </div>
+
+  <script>
+    const WALLET_PHONE = "0642826705";
+    const ACCOUNT_NAME = "สิรวิชญ์ มณีรัตน์";
+    const PROMO_CODE = "FIRST";
+    const DISCOUNT_RATE = 0.15;
+
+    const games = [
+      { id: "ff", name: "Free Fire" },
+      { id: "ffmax", name: "Free Fire MAX" }
+    ];
+
+    const diamondList = [
+      33, 68, 99, 101, 136, 172, 204, 205, 238, 240, 271, 273, 310, 343, 344,
+      378, 411, 412, 446, 482, 517, 550, 585, 620, 653, 654, 689, 690, 723, 758,
+      791, 792, 827, 862, 895, 930, 963, 1000, 1052, 1065, 1085, 1120, 1153, 1188, 1224,
+      1362, 1380, 1395, 1517, 1569, 1602, 1670, 1672, 1801, 1834, 1869, 1879, 1902, 1973, 2111,
+      2183, 2318, 2491, 2853, 3163, 3370, 3698, 3870, 4008, 4388, 4560, 4750, 4922, 5094, 5267,
+      8792, 9197, 9541, 9887, 10249, 11094, 12895, 13947, 14792, 15482, 15844, 16593, 17645, 18490, 36980
+    ];
+
+    const packs = diamondList.map(d => {
+      let icon = "💎";
+      if (d >= 8792) icon = "🔐";
+      else if (d >= 2183) icon = "📦";
+      else if (d >= 1065) icon = "🧰";
+      else if (d >= 517) icon = "💼";
+      else if (d >= 310) icon = "🧳";
+
+      return {
+        diamonds: d,
+        price: Math.round((d * 10) / 35),
+        icon: icon
+      };
+    });
+
+    let selectedGame = games[0];
+    let selectedPack = packs[0];
+    let searchQuery = "";
+    let isDiscountApplied = false;
+    let slipUploaded = false;
+
+    const gameListEl = document.getElementById("gameList");
+    const packListEl = document.getElementById("packList");
+    const promoInputEl = document.getElementById("promoInput");
+    const applyPromoBtnEl = document.getElementById("applyPromoBtn");
+    const promoMsgEl = document.getElementById("promoMsg");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const totalOldPriceEl = document.getElementById("totalOldPrice");
+    const selectedInfoEl = document.getElementById("selectedInfo");
+    const uidInputEl = document.getElementById("uidInput");
+    const searchPackEl = document.getElementById("searchPack");
+    const orderBtnEl = document.getElementById("orderBtn");
+    const paymentBoxEl = document.getElementById("paymentBox");
+    const orderSummaryTextEl = document.getElementById("orderSummaryText");
+    const copyPhoneBtnEl = document.getElementById("copyPhoneBtn");
+    const qrImgEl = document.getElementById("qrImg");
+    const qrAmountTextEl = document.getElementById("qrAmountText");
+    const slipInputEl = document.getElementById("slipInput");
+    const slipPreviewEl = document.getElementById("slipPreview");
+    const confirmSlipBtnEl = document.getElementById("confirmSlipBtn");
+    const statusBoxEl = document.getElementById("statusBox");
+
+    function getFinalPrice(basePrice) {
+      if (!isDiscountApplied) return basePrice;
+      return Math.max(1, Math.round(basePrice * (1 - DISCOUNT_RATE)));
+    }
+
+    function renderGames() {
+      gameListEl.innerHTML = "";
+      games.forEach(game => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "game-btn" + (game.id === selectedGame.id ? " active" : "");
+        btn.textContent = game.name;
+        btn.onclick = () => {
+          selectedGame = game;
+          renderGames();
+        };
+        gameListEl.appendChild(btn);
+      });
+    }
+
+    function renderPacks() {
+      packListEl.innerHTML = "";
+      const filtered = packs.filter(p => p.diamonds.toString().includes(searchQuery));
+
+      filtered.forEach(pack => {
+        const finalPrice = getFinalPrice(pack.price);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pack-btn" + (pack.diamonds === selectedPack.diamonds ? " active" : "");
+        btn.innerHTML = `
+          <div class="tier-icon">${pack.icon}</div>
+          <div class="diamond-num">${pack.diamonds.toLocaleString()}</div>
+          <div class="diamond-label">Diamonds</div>
+          ${isDiscountApplied ? `<div class="old-price">${pack.price.toLocaleString()} บาท</div>` : ""}
+          <div class="pack-price">${finalPrice.toLocaleString()} บาท</div>
+        `;
+        btn.onclick = () => {
+          selectedPack = pack;
+          renderPacks();
+          updateSummary();
+        };
+        packListEl.appendChild(btn);
+      });
+    }
+
+    function updateSummary() {
+      const finalPrice = getFinalPrice(selectedPack.price);
+      selectedInfoEl.textContent = isDiscountApplied
+        ? `${selectedPack.diamonds.toLocaleString()} Diamonds (ส่วนลด 15%)`
+        : `${selectedPack.diamonds.toLocaleString()} Diamonds`;
+
+      if (isDiscountApplied) {
+        totalOldPriceEl.style.display = "inline";
+        totalOldPriceEl.textContent = `${selectedPack.price.toLocaleString()} บาท`;
+      } else {
+        totalOldPriceEl.style.display = "none";
+        totalOldPriceEl.textContent = "";
+      }
+      totalPriceEl.textContent = `${finalPrice.toLocaleString()} บาท`;
+
+      if (paymentBoxEl.style.display === "block") {
+        refreshPaymentBox();
+      }
+    }
+
+    function applyPromoCode() {
+      const code = promoInputEl.value.trim().toUpperCase();
+      if (!code) {
+        isDiscountApplied = false;
+        promoMsgEl.className = "promo-msg promo-err";
+        promoMsgEl.textContent = "กรุณากรอกโค้ดส่วนลดก่อนครับ";
+        renderPacks();
+        updateSummary();
+        return;
+      }
+      if (code === PROMO_CODE) {
+        isDiscountApplied = true;
+        promoMsgEl.className = "promo-msg promo-ok";
+        promoMsgEl.textContent = "ใช้โค้ดส่วนลดสำเร็จ! ลดราคาเพชรลง 15% แล้ว";
+      } else {
+        isDiscountApplied = false;
+        promoMsgEl.className = "promo-msg promo-err";
+        promoMsgEl.textContent = "โค้ดส่วนลดไม่ถูกต้องหรือหมดอายุ";
+      }
+      renderPacks();
+      updateSummary();
+    }
+
+    function refreshPaymentBox() {
+      const uid = uidInputEl.value.trim();
+      const finalPrice = getFinalPrice(selectedPack.price);
+      const discountNote = isDiscountApplied
+        ? ` <span style="color:#10b981;">(ลด 15% จาก ${selectedPack.price.toLocaleString()} บาท)</span>`
+        : "";
+
+      orderSummaryTextEl.innerHTML = `
+        เกม: <b>${selectedGame.name}</b> | UID: <code>${uid}</code><br>
+        แพ็กเกจ: <b>${selectedPack.diamonds.toLocaleString()} Diamonds</b> — ยอดโอน: <b style="color:#fbbf24;">${finalPrice.toLocaleString()} บาท</b>${discountNote}
+      `;
+
+      const payload = `TrueMoney|${WALLET_PHONE}|${ACCOUNT_NAME}|${finalPrice}`;
+      qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(payload)}`;
+      qrAmountTextEl.textContent = `${finalPrice.toLocaleString()} บาท`;
+    }
+
+    applyPromoBtnEl.onclick = applyPromoCode;
+    promoInputEl.onkeydown = (e) => {
+      if (e.key === "Enter") applyPromoCode();
+    };
+
+    searchPackEl.oninput = (e) => {
+      searchQuery = e.target.value.trim();
+      renderPacks();
+    };
+
+    orderBtnEl.onclick = () => {
+      const uid = uidInputEl.value.trim();
+      if (!uid) {
+        alert("กรุณากรอก UID ผู้เล่นก่อนไปหน้าชำระเงินครับ");
+        uidInputEl.focus();
+        return;
+      }
+
+      statusBoxEl.style.display = "none";
+      paymentBoxEl.style.display = "block";
+      refreshPaymentBox();
+      paymentBoxEl.scrollIntoView({ behavior: "smooth" });
+    };
+
+    copyPhoneBtnEl.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(WALLET_PHONE);
+        copyPhoneBtnEl.textContent = "คัดลอกแล้ว!";
+        setTimeout(() => { copyPhoneBtnEl.textContent = "คัดลอกเบอร์"; }, 1800);
+      } catch {
+        alert("เบอร์วอเลต: " + WALLET_PHONE);
+      }
+    };
+
+    slipInputEl.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) {
+        slipUploaded = false;
+        slipPreviewEl.style.display = "none";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        slipPreviewEl.src = reader.result;
+        slipPreviewEl.style.display = "block";
+        slipUploaded = true;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    confirmSlipBtnEl.onclick = () => {
+      const uid = uidInputEl.value.trim();
+      if (!slipUploaded) {
+        alert("กรุณาเลือกรูปสลิปโอนเงินก่อนแจ้งโอนครับ");
+        return;
+      }
+      const finalPrice = getFinalPrice(selectedPack.price);
+      const orderId = "FX" + Math.floor(100000 + Math.random() * 900000);
+      statusBoxEl.style.display = "block";
+      statusBoxEl.innerHTML = `
+        <strong>ส่งข้อมูลแจ้งโอนเรียบร้อยแล้ว!</strong><br>
+        เลขออเดอร์: <code>${orderId}</code><br>
+        ผู้โอนเข้าวอเลต: <b>${WALLET_PHONE}</b> (${ACCOUNT_NAME})<br>
+        รายละเอียด: <b>${selectedGame.name}</b> | UID <code>${uid}</code> | <b>${selectedPack.diamonds.toLocaleString()} Diamonds</b> — ยอดโอน <b>${finalPrice.toLocaleString()} บาท</b>${isDiscountApplied ? " (ใช้โค้ดส่วนลด 15%)" : ""}<br>
+        <span style="color:#a7f3d0;">*หมายเหตุ: ระบบจำลองหน้าบ้าน ตรวจสอบยอดเงินและสลิปจริงแล้วค่อยเติมเพชรเข้า UID ครับ</span>
+      `;
+      statusBoxEl.scrollIntoView({ behavior: "smooth" });
+    };
+
+    renderGames();
+    renderPacks();
+    updateSummary();
+  </script>
+</body>
+</html>
