@@ -801,6 +801,7 @@
   </div>
 
   <script>
+    const APPS_SCRIPT_URL = "วางลิงก์_WEB_APP_URL_ของ_APPS_SCRIPT_ที่นี่";
     const WALLET_PHONE = "0642826705";
     const ACCOUNT_NAME = "สิรวิชญ์ มณีรัตน์";
     const SELLER_FB_URL = "https://www.facebook.com/share/1CmgxFm2mn/";
@@ -1123,7 +1124,23 @@
       reader.readAsDataURL(file);
     };
 
-    confirmSlipBtnEl.onclick = () => {
+    async function sendOrderToSheet(orderPayload) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("วางลิงก์_WEB_APP_URL")) {
+        return;
+      }
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(orderPayload)
+        });
+      } catch (err) {
+        console.error("ส่งข้อมูลไป Google Sheets ไม่สำเร็จ:", err);
+      }
+    }
+
+    confirmSlipBtnEl.onclick = async () => {
       const uid = uidInputEl.value.trim();
       const angpaoLink = angpaoLinkInputEl.value.trim();
 
@@ -1138,9 +1155,22 @@
 
       const finalPrice = getFinalPrice(selectedPack.price);
       lastOrderId = "FX" + Math.floor(100000 + Math.random() * 900000);
+      const payLabel = payMethod === "angpao" ? "ซองอั่งเปาทรูมันนี่" : "โอนวอเลต / สแกน QR";
       const payText = payMethod === "angpao"
         ? `ซองอั่งเปาทรูมันนี่${angpaoLink ? ` (<code>${angpaoLink}</code>)` : ""}`
         : `วอเลต <b>${WALLET_PHONE}</b> (${ACCOUNT_NAME})`;
+
+      await sendOrderToSheet({
+        orderId: lastOrderId,
+        email: loggedInEmail || "-",
+        game: selectedGame.name,
+        uid: uid,
+        diamonds: selectedPack.diamonds,
+        price: finalPrice,
+        discount: isDiscountApplied ? "15% (FIRST)" : "ไม่ได้ใช้โค้ด",
+        payMethod: payLabel,
+        angpaoLink: payMethod === "angpao" ? (angpaoLink || "-") : "-"
+      });
 
       statusBoxEl.style.display = "block";
       statusBoxEl.innerHTML = `
