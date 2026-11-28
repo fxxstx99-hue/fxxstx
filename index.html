@@ -176,6 +176,26 @@
       flex-shrink: 0;
       box-shadow: 0 0 14px rgba(34, 211, 238, 0.55);
     }
+    .auth-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .auth-bar input {
+      flex: 1 1 210px;
+    }
+    .user-badge-box {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.16), rgba(34, 211, 238, 0.14));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
     .game-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -212,7 +232,7 @@
       background: linear-gradient(145deg, rgba(34, 211, 238, 0.26), rgba(99, 102, 241, 0.2));
       box-shadow: 0 0 22px rgba(34, 211, 238, 0.45), inset 0 0 12px rgba(34, 211, 238, 0.22);
     }
-    input[type="text"], input[type="search"] {
+    input[type="text"], input[type="email"], input[type="search"] {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
@@ -347,6 +367,37 @@
       display: none;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(251, 146, 60, 0.2);
     }
+    .pay-method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pay-method-btn {
+      background: var(--bg-item);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      color: var(--text-main);
+      padding: 11px 10px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pay-method-btn:active { transform: scale(0.96); }
+    .pay-method-btn.active {
+      border-color: var(--orange);
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.25), rgba(251, 191, 36, 0.14));
+      box-shadow: 0 0 16px rgba(251, 146, 60, 0.32);
+    }
+    .angpao-panel {
+      display: none;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(251, 191, 36, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
     .wallet-banner {
       background: linear-gradient(90deg, rgba(249, 115, 22, 0.26), rgba(251, 191, 36, 0.16));
       border: 1px solid rgba(251, 146, 60, 0.55);
@@ -453,6 +504,24 @@
       line-height: 1.5;
       display: none;
     }
+    .send-uid-btn {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #090d16;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+      transition: transform 0.14s ease, filter 0.2s ease;
+    }
+    .send-uid-btn:active { transform: scale(0.97); }
     .contact-card {
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(34, 211, 238, 0.12));
       border: 1px solid rgba(34, 211, 238, 0.5);
@@ -580,6 +649,22 @@
       <div class="trust-pill"><span>💬</span>ดูแลทุกออเดอร์</div>
     </div>
 
+    <!-- เข้าสู่ระบบด้วยอีเมล -->
+    <div class="card">
+      <h2 class="step-title">
+        <span class="step-left"><span class="step-num">0</span> ลงชื่อเข้าใช้ด้วยอีเมล</span>
+      </h2>
+      <div class="auth-bar" id="loginFormRow">
+        <input type="email" id="emailInput" placeholder="กรอกอีเมลของคุณ เช่น player@gmail.com" />
+        <button type="button" class="promo-btn" id="loginBtn" style="padding: 12px 18px;">เข้าสู่ระบบ</button>
+      </div>
+      <div class="user-badge-box" id="loggedInBox">
+        <div>เข้าสู่ระบบแล้ว: <b id="loggedEmailText" style="color:#34d399;"></b></div>
+        <button type="button" class="copy-btn" id="logoutBtn">ออกจากระบบ</button>
+      </div>
+      <div class="promo-msg" id="authMsg"></div>
+    </div>
+
     <!-- 1. เลือกเกม -->
     <div class="card">
       <h2 class="step-title">
@@ -619,32 +704,49 @@
       </div>
       <div class="pack-grid" id="packList"></div>
 
-      <!-- กล่องชำระเงิน TrueMoney Wallet -->
+      <!-- กล่องชำระเงิน TrueMoney Wallet & ซองอั่งเปา -->
       <div class="payment-box" id="paymentBox">
-        <h3 style="margin:0 0 10px 0; font-size:1.05rem; color:#fb923c;">ชำระเงินผ่าน TrueMoney Wallet</h3>
+        <h3 style="margin:0 0 10px 0; font-size:1.05rem; color:#fb923c;">เลือกช่องทางชำระเงิน TrueMoney</h3>
         <div id="orderSummaryText" style="font-size:0.9rem; margin-bottom:12px; line-height:1.5;"></div>
 
-        <div class="wallet-banner">
-          <div style="font-size:0.84rem; color:#e2e8f0;">โอนเงินเข้าเบอร์ทรูมันนี่วอเลต</div>
-          <div class="wallet-phone-row">
-            <span class="wallet-number" id="walletPhone">0642826705</span>
-            <button type="button" class="copy-btn" id="copyPhoneBtn">คัดลอกเบอร์</button>
+        <div class="pay-method-grid">
+          <button type="button" class="pay-method-btn active" id="methodWalletBtn">โอนวอเลต / สแกน QR</button>
+          <button type="button" class="pay-method-btn" id="methodAngpaoBtn">🧧 ซองอั่งเปาทรูมันนี่</button>
+        </div>
+
+        <div id="walletPanel">
+          <div class="wallet-banner">
+            <div style="font-size:0.84rem; color:#e2e8f0;">โอนเงินเข้าเบอร์ทรูมันนี่วอเลต</div>
+            <div class="wallet-phone-row">
+              <span class="wallet-number" id="walletPhone">0642826705</span>
+              <button type="button" class="copy-btn" id="copyPhoneBtn">คัดลอกเบอร์</button>
+            </div>
+          </div>
+
+          <div class="qr-card">
+            <div class="qr-header">คิวอาร์โค้ดทรูมันนี่ (Fxxstx)</div>
+            <img id="qrImg" alt="คิวอาร์โค้ดทรูมันนี่" />
+            <div class="qr-meta">
+              <strong>สิรวิชญ์ มณีรัตน์</strong><br />
+              เบอร์: 064-282-6705<br />
+              ยอดโอน: <strong id="qrAmountText">0 บาท</strong>
+            </div>
           </div>
         </div>
 
-        <div class="qr-card">
-          <div class="qr-header">คิวอาร์โค้ดทรูมันนี่ (Fxxstx)</div>
-          <img id="qrImg" alt="คิวอาร์โค้ดทรูมันนี่" />
-          <div class="qr-meta">
-            <strong>สิรวิชญ์ มณีรัตน์</strong><br />
-            เบอร์: 064-282-6705<br />
-            ยอดโอน: <strong id="qrAmountText">0 บาท</strong>
+        <div class="angpao-panel" id="angpaoPanel">
+          <div style="font-size:0.92rem; font-weight:800; color:#fbbf24; margin-bottom:6px;">
+            🧧 รับเงินผ่านซองอั่งเปาทรูมันนี่ (เบอร์ 064-282-6705)
           </div>
+          <div style="font-size:0.84rem; color:#e2e8f0; margin-bottom:10px; line-height:1.45;">
+            สร้างซองอั่งเปาในแอป TrueMoney ให้ตรงยอดโอน แล้ววางลิงก์ซองอั่งเปาด้านล่างเพื่อแนบส่งให้ผู้ขายตรวจสอบครับ
+          </div>
+          <input type="text" id="angpaoLinkInput" placeholder="วางลิงก์ซองอั่งเปาทรูมันนี่ (https://gift.truemoney.com/...)" />
         </div>
 
         <div class="slip-area">
           <label for="slipInput" style="display:block; font-size:0.9rem; font-weight:700; margin-bottom:6px;">
-            แนบหลักฐานการโอนเงิน (สลิป)
+            แนบหลักฐานการโอนเงิน / ภาพซองอั่งเปา (สลิป)
           </label>
           <input type="file" id="slipInput" accept="image/*" />
           <img id="slipPreview" class="slip-preview" alt="ตัวอย่างสลิป" />
@@ -660,7 +762,7 @@
       <h2 class="step-title">
         <span class="step-left"><span class="step-num">5</span> ติดต่อผู้ขาย</span>
       </h2>
-      <p class="contact-text">ติดต่อผู้ขายเพื่อแจ้ง UID และสลีปการโอน</p>
+      <p class="contact-text">ติดต่อผู้ขายเพื่อแจ้ง UID และสลิป / ซองอั่งเปาการโอน</p>
       <div class="contact-grid">
         <a
           class="contact-btn"
@@ -704,6 +806,7 @@
     const SELLER_FB_URL = "https://www.facebook.com/share/1CmgxFm2mn/";
     const PROMO_CODE = "FIRST";
     const DISCOUNT_RATE = 0.15;
+    const STORAGE_EMAIL_KEY = "fxxstx_user_email";
 
     const games = [
       { id: "ff", name: "Free Fire" },
@@ -740,6 +843,16 @@
     let isDiscountApplied = false;
     let slipUploaded = false;
     let lastOrderId = "";
+    let payMethod = "wallet";
+    let loggedInEmail = localStorage.getItem(STORAGE_EMAIL_KEY) || "";
+
+    const emailInputEl = document.getElementById("emailInput");
+    const loginBtnEl = document.getElementById("loginBtn");
+    const logoutBtnEl = document.getElementById("logoutBtn");
+    const loginFormRowEl = document.getElementById("loginFormRow");
+    const loggedInBoxEl = document.getElementById("loggedInBox");
+    const loggedEmailTextEl = document.getElementById("loggedEmailText");
+    const authMsgEl = document.getElementById("authMsg");
 
     const gameListEl = document.getElementById("gameList");
     const packListEl = document.getElementById("packList");
@@ -754,6 +867,11 @@
     const orderBtnEl = document.getElementById("orderBtn");
     const paymentBoxEl = document.getElementById("paymentBox");
     const orderSummaryTextEl = document.getElementById("orderSummaryText");
+    const methodWalletBtnEl = document.getElementById("methodWalletBtn");
+    const methodAngpaoBtnEl = document.getElementById("methodAngpaoBtn");
+    const walletPanelEl = document.getElementById("walletPanel");
+    const angpaoPanelEl = document.getElementById("angpaoPanel");
+    const angpaoLinkInputEl = document.getElementById("angpaoLinkInput");
     const copyPhoneBtnEl = document.getElementById("copyPhoneBtn");
     const copyContactPhoneBtnEl = document.getElementById("copyContactPhoneBtn");
     const copyOrderMsgBtnEl = document.getElementById("copyOrderMsgBtn");
@@ -763,6 +881,45 @@
     const slipPreviewEl = document.getElementById("slipPreview");
     const confirmSlipBtnEl = document.getElementById("confirmSlipBtn");
     const statusBoxEl = document.getElementById("statusBox");
+
+    function renderAuthState() {
+      if (loggedInEmail) {
+        loginFormRowEl.style.display = "none";
+        loggedInBoxEl.style.display = "flex";
+        loggedEmailTextEl.textContent = loggedInEmail;
+      } else {
+        loginFormRowEl.style.display = "flex";
+        loggedInBoxEl.style.display = "none";
+        loggedEmailTextEl.textContent = "";
+      }
+    }
+
+    function handleLogin() {
+      const email = emailInputEl.value.trim();
+      if (!email || !email.includes("@") || !email.includes(".")) {
+        authMsgEl.className = "promo-msg promo-err";
+        authMsgEl.textContent = "กรุณากรอกอีเมลให้ถูกต้องครับ";
+        return;
+      }
+      loggedInEmail = email;
+      localStorage.setItem(STORAGE_EMAIL_KEY, loggedInEmail);
+      authMsgEl.className = "promo-msg promo-ok";
+      authMsgEl.textContent = "ลงชื่อเข้าใช้ด้วยอีเมลเรียบร้อยแล้วครับ!";
+      renderAuthState();
+    }
+
+    loginBtnEl.onclick = handleLogin;
+    emailInputEl.onkeydown = (e) => {
+      if (e.key === "Enter") handleLogin();
+    };
+    logoutBtnEl.onclick = () => {
+      loggedInEmail = "";
+      localStorage.removeItem(STORAGE_EMAIL_KEY);
+      emailInputEl.value = "";
+      authMsgEl.className = "promo-msg";
+      authMsgEl.textContent = "ออกจากระบบแล้วครับ";
+      renderAuthState();
+    };
 
     function getFinalPrice(basePrice) {
       if (!isDiscountApplied) return basePrice;
@@ -852,15 +1009,34 @@
       updateSummary();
     }
 
+    function switchPayMethod(method) {
+      payMethod = method;
+      if (method === "wallet") {
+        methodWalletBtnEl.classList.add("active");
+        methodAngpaoBtnEl.classList.remove("active");
+        walletPanelEl.style.display = "block";
+        angpaoPanelEl.style.display = "none";
+      } else {
+        methodAngpaoBtnEl.classList.add("active");
+        methodWalletBtnEl.classList.remove("active");
+        walletPanelEl.style.display = "none";
+        angpaoPanelEl.style.display = "block";
+      }
+    }
+
+    methodWalletBtnEl.onclick = () => switchPayMethod("wallet");
+    methodAngpaoBtnEl.onclick = () => switchPayMethod("angpao");
+
     function refreshPaymentBox() {
       const uid = uidInputEl.value.trim();
       const finalPrice = getFinalPrice(selectedPack.price);
       const discountNote = isDiscountApplied
         ? ` <span style="color:#34d399;">(ลด 15% จาก ${selectedPack.price.toLocaleString()} บาท)</span>`
         : "";
+      const emailLine = loggedInEmail ? `<br>อีเมลผู้ซื้อ: <b>${loggedInEmail}</b>` : "";
 
       orderSummaryTextEl.innerHTML = `
-        เกม: <b>${selectedGame.name}</b> | UID: <code>${uid}</code><br>
+        เกม: <b>${selectedGame.name}</b> | UID: <code>${uid}</code>${emailLine}<br>
         แพ็กเกจ: <b>${selectedPack.diamonds.toLocaleString()} Diamonds</b> — ยอดโอน: <b style="color:#fbbf24;">${finalPrice.toLocaleString()} บาท</b>${discountNote}
       `;
 
@@ -907,11 +1083,20 @@
     copyPhoneBtnEl.onclick = () => copyWalletNumber(copyPhoneBtnEl);
     copyContactPhoneBtnEl.onclick = () => copyWalletNumber(copyContactPhoneBtnEl);
 
-    copyOrderMsgBtnEl.onclick = async () => {
+    function buildOrderMessage() {
       const uid = uidInputEl.value.trim() || "(ยังไม่ได้กรอก UID)";
       const finalPrice = getFinalPrice(selectedPack.price);
       const orderLine = lastOrderId ? `เลขออเดอร์: ${lastOrderId}\n` : "";
-      const msg = `แจ้งเติมเกมร้าน Fxxstx\n${orderLine}เกม: ${selectedGame.name}\nUID: ${uid}\nแพ็กเกจ: ${selectedPack.diamonds.toLocaleString()} Diamonds\nยอดโอน: ${finalPrice.toLocaleString()} บาท\n(แนบสลิปในแชทครับ)`;
+      const emailLine = loggedInEmail ? `อีเมล: ${loggedInEmail}\n` : "";
+      const payLabel = payMethod === "angpao" ? "ซองอั่งเปาทรูมันนี่" : "โอนวอเลต / สแกน QR";
+      const angpaoLine = (payMethod === "angpao" && angpaoLinkInputEl.value.trim())
+        ? `ลิงก์ซองอั่งเปา: ${angpaoLinkInputEl.value.trim()}\n`
+        : "";
+      return `แจ้งเติมเกมร้าน Fxxstx\n${orderLine}${emailLine}เกม: ${selectedGame.name}\nUID: ${uid}\nแพ็กเกจ: ${selectedPack.diamonds.toLocaleString()} Diamonds\nช่องทางชำระ: ${payLabel}\n${angpaoLine}ยอดโอน: ${finalPrice.toLocaleString()} บาท\n(แนบสลิปในแชทครับ)`;
+    }
+
+    copyOrderMsgBtnEl.onclick = async () => {
+      const msg = buildOrderMessage();
       try {
         await navigator.clipboard.writeText(msg);
         const oldText = copyOrderMsgBtnEl.textContent;
@@ -940,27 +1125,52 @@
 
     confirmSlipBtnEl.onclick = () => {
       const uid = uidInputEl.value.trim();
-      if (!slipUploaded) {
+      const angpaoLink = angpaoLinkInputEl.value.trim();
+
+      if (payMethod === "angpao" && !angpaoLink && !slipUploaded) {
+        alert("กรุณาวางลิงก์ซองอั่งเปาหรือแนบรูปสลิปก่อนแจ้งโอนครับ");
+        return;
+      }
+      if (payMethod === "wallet" && !slipUploaded) {
         alert("กรุณาเลือกรูปสลิปโอนเงินก่อนแจ้งโอนครับ");
         return;
       }
+
       const finalPrice = getFinalPrice(selectedPack.price);
       lastOrderId = "FX" + Math.floor(100000 + Math.random() * 900000);
+      const payText = payMethod === "angpao"
+        ? `ซองอั่งเปาทรูมันนี่${angpaoLink ? ` (<code>${angpaoLink}</code>)` : ""}`
+        : `วอเลต <b>${WALLET_PHONE}</b> (${ACCOUNT_NAME})`;
+
       statusBoxEl.style.display = "block";
       statusBoxEl.innerHTML = `
         <strong>ส่งข้อมูลแจ้งโอนเรียบร้อยแล้ว!</strong><br>
         เลขออเดอร์: <code>${lastOrderId}</code><br>
-        ผู้โอนเข้าวอเลต: <b>${WALLET_PHONE}</b> (${ACCOUNT_NAME})<br>
+        ${loggedInEmail ? `อีเมลผู้ซื้อ: <b>${loggedInEmail}</b><br>` : ""}
+        ช่องทางรับเงิน: ${payText}<br>
         รายละเอียด: <b>${selectedGame.name}</b> | UID <code>${uid}</code> | <b>${selectedPack.diamonds.toLocaleString()} Diamonds</b> — ยอดโอน <b>${finalPrice.toLocaleString()} บาท</b>${isDiscountApplied ? " (ใช้โค้ดส่วนลด 15%)" : ""}<br>
-        กรุณากดปุ่ม <strong>ติดต่อผู้ขายผ่าน Facebook</strong> ด้านล่างเพื่อแจ้ง UID และสลิปการโอนครับ
+        <button type="button" class="send-uid-btn" id="copyAndGoFbBtn">คัดลอก UID + ข้อมูลออเดอร์ แล้วไปส่งให้ผู้ขายใน Facebook</button>
       `;
+
+      const copyAndGoFbBtnEl = document.getElementById("copyAndGoFbBtn");
+      copyAndGoFbBtnEl.onclick = async () => {
+        const msg = buildOrderMessage();
+        try {
+          await navigator.clipboard.writeText(msg);
+          alert("คัดลอก UID และรายละเอียดออเดอร์ไว้ให้แล้ว กดตกลงเพื่อเปิดแชทผู้ขายแล้ววางส่งได้เลยครับ!");
+        } catch {
+          alert(msg);
+        }
+        window.open(SELLER_FB_URL, "_blank", "noopener,noreferrer");
+      };
+
       statusBoxEl.scrollIntoView({ behavior: "smooth" });
     };
 
+    renderAuthState();
     renderGames();
     renderPacks();
     updateSummary();
   </script>
 </body>
 </html>
-
