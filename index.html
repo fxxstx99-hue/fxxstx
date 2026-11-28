@@ -6,30 +6,44 @@
   <title>Fxxstx - บริการเติมเกมออนไลน์</title>
   <style>
     :root {
-      --bg-main: #090d16;
-      --bg-card: #111827;
-      --bg-item: #1e293b;
+      --bg-main: #060913;
+      --bg-card: rgba(15, 23, 42, 0.88);
+      --bg-item: rgba(30, 41, 59, 0.78);
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.25);
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.32);
       --gold: #fbbf24;
       --orange: #f97316;
       --green: #10b981;
       --red: #f87171;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --border: #334155;
+      --border: rgba(148, 163, 184, 0.22);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
     body {
       margin: 0;
-      background: var(--bg-main);
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.22), transparent 52%),
+        radial-gradient(circle at 90% 18%, rgba(129, 140, 248, 0.14), transparent 40%),
+        linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
       color: var(--text-main);
-      padding-bottom: 115px;
+      padding-bottom: 122px;
+      min-height: 100vh;
     }
     header {
-      background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+      background: linear-gradient(90deg, rgba(9, 13, 26, 0.94) 0%, rgba(15, 23, 42, 0.94) 50%, rgba(9, 13, 26, 0.94) 100%);
+      backdrop-filter: blur(12px);
       padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -38,34 +52,76 @@
       z-index: 20;
     }
     .logo {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #38bdf8, #a5b4fc, #38bdf8);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: shineLogo 4s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.25));
+    }
+    @keyframes shineLogo {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
     }
     .badge-rate {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 4px 10px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.15);
     }
     .container {
       max-width: 860px;
       margin: 18px auto;
       padding: 0 12px;
     }
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .trust-pill {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .trust-pill span {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
     .card {
+      position: relative;
+      overflow: hidden;
       background: var(--bg-card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), rgba(129, 140, 248, 0.55), transparent);
     }
     .step-title {
       display: flex;
@@ -74,7 +130,8 @@
       gap: 10px;
       margin: 0 0 12px 0;
       font-size: 1.02rem;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.2px;
     }
     .step-left {
       display: flex;
@@ -82,17 +139,18 @@
       gap: 10px;
     }
     .step-num {
-      background: var(--accent);
-      color: #090d16;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #060913;
+      width: 25px;
+      height: 25px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 0.85rem;
-      font-weight: 800;
+      font-weight: 900;
       flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
     }
     .game-grid {
       display: grid;
@@ -100,51 +158,80 @@
       gap: 10px;
     }
     .game-btn {
+      position: relative;
+      overflow: hidden;
       background: var(--bg-item);
       border: 1.5px solid var(--border);
       color: var(--text-main);
-      padding: 12px;
-      border-radius: 10px;
+      padding: 13px 12px;
+      border-radius: 12px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       text-align: center;
-      transition: 0.15s;
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .game-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.45s ease;
+    }
+    .game-btn:hover::after {
+      left: 140%;
+    }
+    .game-btn:active {
+      transform: scale(0.96);
     }
     .game-btn.active {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.15);
-      box-shadow: 0 0 12px var(--accent-glow);
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.14));
+      box-shadow: 0 0 18px var(--accent-glow), inset 0 0 10px rgba(56, 189, 248, 0.16);
     }
     input[type="text"], input[type="search"] {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1.5px solid var(--border);
-      background: #090d16;
+      background: rgba(6, 9, 19, 0.85);
       color: var(--text-main);
       font-size: 0.98rem;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    input:focus { border-color: var(--accent); }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
     .promo-row {
       display: flex;
       gap: 8px;
     }
     .promo-btn {
-      background: linear-gradient(90deg, #0284c7, #2563eb);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
       color: #fff;
-      border: none;
+      border: 1px solid rgba(125, 211, 252, 0.35);
       padding: 0 18px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.92rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+      transition: transform 0.14s ease, filter 0.2s ease;
     }
+    .promo-btn:hover { filter: brightness(1.08); }
+    .promo-btn:active { transform: scale(0.95); }
     .promo-msg {
       margin-top: 8px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       min-height: 18px;
     }
     .promo-ok { color: var(--green); }
@@ -159,33 +246,57 @@
       .pack-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
     }
     .pack-btn {
+      position: relative;
+      overflow: hidden;
       background: var(--bg-item);
       border: 1.5px solid var(--border);
       color: var(--text-main);
       padding: 12px 8px;
-      border-radius: 12px;
+      border-radius: 14px;
       cursor: pointer;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      transition: 0.15s;
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .pack-btn:hover { border-color: #64748b; }
+    .pack-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.45s ease;
+    }
+    .pack-btn:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-2px);
+    }
+    .pack-btn:hover::after {
+      left: 145%;
+    }
+    .pack-btn:active {
+      transform: scale(0.95);
+    }
     .pack-btn.active {
       border-color: var(--accent);
-      background: linear-gradient(160deg, #0f2942, #1e293b);
-      box-shadow: 0 0 14px var(--accent-glow);
+      background: linear-gradient(160deg, rgba(14, 116, 144, 0.36), rgba(30, 41, 59, 0.92));
+      box-shadow: 0 0 18px var(--accent-glow), inset 0 0 12px rgba(56, 189, 248, 0.18);
+      transform: translateY(-2px);
     }
     .tier-icon {
       font-size: 1.65rem;
       margin-bottom: 6px;
       line-height: 1;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
     }
     .diamond-num {
       font-size: 1.02rem;
-      font-weight: 800;
+      font-weight: 900;
       color: #ffffff;
     }
     .diamond-label {
@@ -201,26 +312,27 @@
     }
     .pack-price {
       background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      border: 1px solid rgba(251, 191, 36, 0.38);
       color: var(--gold);
       font-size: 0.85rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
       width: 100%;
     }
     .payment-box {
       margin-top: 14px;
-      background: #0b1220;
-      border: 1.5px solid rgba(249, 115, 22, 0.5);
-      border-radius: 14px;
+      background: rgba(9, 14, 28, 0.94);
+      border: 1.5px solid rgba(249, 115, 22, 0.55);
+      border-radius: 16px;
       padding: 16px;
       display: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
     .wallet-banner {
-      background: linear-gradient(90deg, rgba(249, 115, 22, 0.2), rgba(251, 191, 36, 0.12));
-      border: 1px solid rgba(249, 115, 22, 0.4);
-      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.22), rgba(251, 191, 36, 0.12));
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      border-radius: 12px;
       padding: 12px;
       margin-bottom: 14px;
     }
@@ -234,29 +346,32 @@
     }
     .wallet-number {
       font-size: 1.2rem;
-      font-weight: 800;
+      font-weight: 900;
       color: #fb923c;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
     .copy-btn {
-      background: #334155;
+      background: rgba(51, 65, 85, 0.9);
       color: #fff;
-      border: 1px solid #475569;
-      padding: 7px 14px;
-      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 8px 14px;
+      border-radius: 10px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease;
     }
-    .copy-btn:active { transform: scale(0.97); }
+    .copy-btn:hover { background: rgba(71, 85, 105, 0.95); }
+    .copy-btn:active { transform: scale(0.95); }
     .qr-card {
       background: #ffffff;
       color: #0f172a;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
       text-align: center;
       max-width: 260px;
       margin: 0 auto 14px auto;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
     .qr-header {
       font-weight: 800;
@@ -291,20 +406,24 @@
     .confirm-slip-btn {
       margin-top: 12px;
       width: 100%;
-      background: linear-gradient(90deg, #059669, #10b981);
+      background: linear-gradient(135deg, #059669, #10b981);
       color: #fff;
       border: none;
       padding: 13px 18px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.98rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+      transition: transform 0.14s ease, filter 0.2s ease;
     }
+    .confirm-slip-btn:hover { filter: brightness(1.06); }
+    .confirm-slip-btn:active { transform: scale(0.97); }
     .status-box {
       margin-top: 12px;
       padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(16, 185, 129, 0.14);
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.15);
       border: 1px solid var(--green);
       color: #d1fae5;
       font-size: 0.9rem;
@@ -312,8 +431,8 @@
       display: none;
     }
     .contact-card {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(56, 189, 248, 0.08));
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.4);
     }
     .contact-text {
       margin: 0 0 12px 0;
@@ -322,21 +441,25 @@
       line-height: 1.5;
     }
     .contact-btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      background: linear-gradient(90deg, #1877f2, #0284c7);
+      background: linear-gradient(135deg, #1877f2, #0284c7);
       color: #ffffff;
       text-decoration: none;
       padding: 13px 18px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.98rem;
-      font-weight: 700;
-      transition: 0.15s;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(24, 119, 242, 0.35);
+      transition: transform 0.14s ease, filter 0.2s ease;
     }
-    .contact-btn:active { transform: scale(0.98); }
+    .contact-btn:hover { filter: brightness(1.07); }
+    .contact-btn:active { transform: scale(0.97); }
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -354,9 +477,9 @@
       border: 1px solid var(--border);
       color: var(--text-main);
       padding: 11px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
     }
     .contact-sub-btn button {
       background: #334155;
@@ -365,18 +488,21 @@
       padding: 6px 12px;
       border-radius: 8px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.14s ease;
     }
+    .contact-sub-btn button:active { transform: scale(0.95); }
     .floating-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
+      background: rgba(9, 13, 26, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.55);
       padding: 12px 16px;
       z-index: 30;
     }
@@ -388,32 +514,48 @@
       align-items: center;
       gap: 12px;
     }
-    .total-label { font-size: 0.8rem; color: var(--text-muted); }
+    .total-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
     .total-row { display: flex; align-items: baseline; gap: 8px; }
     .total-old { font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through; display: none; }
-    .total-val { font-size: 1.4rem; font-weight: 800; color: var(--gold); }
+    .total-val {
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
+    }
     .submit-btn {
-      background: linear-gradient(90deg, #0284c7, #2563eb);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
       color: #fff;
-      border: none;
+      border: 1px solid rgba(125, 211, 252, 0.35);
       padding: 13px 22px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.98rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.4);
+      transition: transform 0.14s ease, filter 0.2s ease;
     }
-    .submit-btn:active { transform: scale(0.98); }
+    .submit-btn:hover { filter: brightness(1.08); }
+    .submit-btn:active { transform: scale(0.96); }
   </style>
 </head>
 <body>
 
   <header>
     <div class="logo">Fxxstx</div>
-    <div class="badge-rate">เติมเพชรด่วน • เชื่อถือได้</div>
+    <div class="badge-rate">⚡ เติมเพชรด่วน • เชื่อถือได้</div>
   </header>
 
   <div class="container">
+    <div class="trust-strip">
+      <div class="trust-pill"><span>🛡️</span>UID ปลอดภัย</div>
+      <div class="trust-pill"><span>⚡</span>ทำรายการไว</div>
+      <div class="trust-pill"><span>💬</span>ดูแลทุกออเดอร์</div>
+    </div>
+
     <!-- 1. เลือกเกม -->
     <div class="card">
       <h2 class="step-title">
@@ -446,7 +588,7 @@
     <div class="card">
       <h2 class="step-title">
         <span class="step-left"><span class="step-num">4</span> เลือกจำนวน Diamonds</span>
-        <span style="font-size:0.78rem; color:#94a3b8; font-weight:500;">ทั้งหมด 90 แพ็กเกจ</span>
+        <span style="font-size:0.78rem; color:#94a3b8; font-weight:600;">ทั้งหมด 90 แพ็กเกจ</span>
       </h2>
       <div class="search-box">
         <input type="search" id="searchPack" placeholder="ค้นหาจำนวนเพชร เช่น 1000, 3698..." inputmode="numeric" />
@@ -477,7 +619,7 @@
         </div>
 
         <div class="slip-area">
-          <label for="slipInput" style="display:block; font-size:0.9rem; font-weight:600; margin-bottom:6px;">
+          <label for="slipInput" style="display:block; font-size:0.9rem; font-weight:700; margin-bottom:6px;">
             แนบหลักฐานการโอนเงิน (สลิป)
           </label>
           <input type="file" id="slipInput" accept="image/*" />
@@ -511,7 +653,7 @@
         </div>
       </div>
       <div style="margin-top:10px;">
-        <button type="button" class="copy-btn" id="copyOrderMsgBtn" style="width:100%; padding:11px 14px; background:#1e293b; border-color:#38bdf8; color:#38bdf8;">
+        <button type="button" class="copy-btn" id="copyOrderMsgBtn" style="width:100%; padding:11px 14px; background:rgba(30, 41, 59, 0.92); border-color:rgba(56, 189, 248, 0.55); color:#38bdf8;">
           คัดลอกข้อความสรุปออเดอร์ (ส่งให้ผู้ขาย)
         </button>
       </div>
