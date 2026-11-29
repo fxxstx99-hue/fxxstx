@@ -39,7 +39,6 @@
       min-height: 100vh;
     }
 
-    /* แอนิเมชันเอกลักษณ์ของร้าน Fxxstx */
     @keyframes fxxstxScanline {
       0% { transform: translateX(-120%) skewX(-22deg); }
       100% { transform: translateX(260%) skewX(-22deg); }
@@ -58,22 +57,41 @@
     }
 
     header {
-      background: rgba(6, 10, 24, 0.95);
+      background: rgba(6, 10, 24, 0.96);
       backdrop-filter: blur(14px);
-      padding: 13px 16px;
+      padding: 12px 14px;
       border-bottom: 1px solid rgba(34, 211, 238, 0.4);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hamburger-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      background: rgba(18, 28, 52, 0.92);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .logo {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 900;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       background: linear-gradient(90deg, #22d3ee, #818cf8, #fbbf24, #22d3ee);
       background-size: 250% auto;
       -webkit-background-clip: text;
@@ -83,22 +101,23 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .badge-rate {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: rgba(34, 211, 238, 0.14);
       border: 1px solid rgba(34, 211, 238, 0.5);
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
+      white-space: nowrap;
     }
     .live-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--green);
       box-shadow: 0 0 8px var(--green);
@@ -108,9 +127,9 @@
       background: linear-gradient(135deg, #1e293b, #0f172a);
       color: #e2e8f0;
       border: 1px solid rgba(129, 140, 248, 0.55);
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -120,13 +139,199 @@
       color: #6ee7b7;
     }
 
+    /* ป๊อปอัปหน้าร้านแบบปิดได้ */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 16, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .popup-backdrop.show {
+      display: flex;
+    }
+    .popup-card {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(34, 211, 238, 0.6);
+      background: linear-gradient(155deg, rgba(16, 26, 56, 0.98), rgba(10, 15, 34, 0.98));
+      padding: 18px 16px 14px 16px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75), 0 0 28px rgba(34, 211, 238, 0.25);
+    }
+    .popup-close-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .popup-banner-box {
+      border-radius: 14px;
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(99, 102, 241, 0.22));
+      padding: 16px 12px;
+      text-align: center;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+    .popup-brand-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .popup-title {
+      margin: 0 0 6px 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .popup-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .popup-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .popup-snooze-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+    }
+    .popup-close-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #04130d;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* เมนู 3 ขีด (Drawer) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 16, 0.72);
+      z-index: 70;
+      display: none;
+    }
+    .drawer-backdrop.show {
+      display: block;
+    }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 82vw;
+      background: #070c1b;
+      border-right: 1.5px solid rgba(34, 211, 238, 0.45);
+      z-index: 75;
+      transform: translateX(-100%);
+      transition: transform 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 14px 12px 24px 12px;
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.75);
+    }
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .drawer-item-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #f1f5f9;
+      padding: 11px 12px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .drawer-item-btn:hover {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+    .drawer-pill-tag {
+      background: rgba(251, 113, 133, 0.2);
+      border: 1px solid rgba(251, 113, 133, 0.5);
+      color: #fda4af;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .drawer-user-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(20, 30, 56, 0.9);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      font-size: 0.84rem;
+    }
+
+    /* กล่องข้อมูลพิเศษจากเมนู 3 ขีด */
+    .info-modal-card {
+      display: none;
+      margin-bottom: 14px;
+    }
+    .info-modal-card.show {
+      display: block;
+    }
+
     .container {
       max-width: 900px;
       margin: 14px auto;
       padding: 0 12px;
     }
 
-    /* ปกหน้าร้านสไตล์ Fxxstx */
     .hero-cover {
       position: relative;
       overflow: hidden;
@@ -161,15 +366,6 @@
       animation: fxxstxScanline 4.8s ease-in-out infinite;
       pointer-events: none;
     }
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      position: relative;
-      z-index: 1;
-    }
     .hero-tag {
       display: inline-block;
       font-size: 0.74rem;
@@ -180,12 +376,16 @@
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
     }
     .hero-title {
       margin: 0 0 6px 0;
       font-size: 1.38rem;
       font-weight: 900;
       letter-spacing: 0.4px;
+      position: relative;
+      z-index: 1;
     }
     .hero-desc {
       margin: 0;
@@ -193,6 +393,8 @@
       color: #cbd5e1;
       line-height: 1.5;
       max-width: 580px;
+      position: relative;
+      z-index: 1;
     }
     .hero-actions {
       display: flex;
@@ -295,7 +497,6 @@
       flex-shrink: 0;
     }
 
-    /* กล่องสมัครสมาชิก & ลงชื่อเข้าใช้ */
     .auth-tabs {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -394,32 +595,57 @@
     .promo-ok { color: var(--green); }
     .promo-err { color: var(--red); }
 
-    /* แถบหมวดหมู่สินค้า */
-    .cat-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .cat-scroll-wrap {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 2px 10px 2px;
+      margin-bottom: 8px;
     }
-    @media (min-width: 640px) {
-      .cat-tabs { grid-template-columns: repeat(4, 1fr); }
+    .cat-scroll-wrap::-webkit-scrollbar {
+      display: none;
     }
-    .cat-tab-btn {
+    .cat-pill-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       background: var(--bg-item);
-      border: 1.5px solid rgba(148, 163, 184, 0.25);
-      color: var(--text-main);
-      padding: 10px 8px;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+      padding: 9px 14px;
       border-radius: 12px;
       font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
-      text-align: center;
+      white-space: nowrap;
     }
-    .cat-tab-btn.active {
-      border-color: var(--gold);
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(99, 102, 241, 0.22));
-      color: #fff;
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.25);
+    .cat-pill-btn.active {
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(99, 102, 241, 0.26));
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+    }
+    .cat-badge-num {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .cat-hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
     }
 
     .search-box { margin-bottom: 12px; }
@@ -499,7 +725,6 @@
       width: 100%;
     }
 
-    /* กล่องชำระเงิน */
     .payment-box {
       margin-top: 14px;
       background: rgba(7, 12, 26, 0.96);
@@ -730,8 +955,60 @@
 </head>
 <body>
 
+  <!-- ป๊อปอัปหน้าร้านแบบปิดได้ -->
+  <div class="popup-backdrop" id="storePopup">
+    <div class="popup-card">
+      <button type="button" class="popup-close-x" id="popupXBtn" aria-label="ปิดป๊อปอัป">×</button>
+      <div class="popup-banner-box">
+        <div class="popup-brand-tag">FXXSTX STORE • ประกาศสำคัญ</div>
+        <h3 class="popup-title">ยินดีต้อนรับสู่ร้าน Fxxstx</h3>
+        <p class="popup-desc">
+          เติมเพชร แพ็กเกจ ท่าเต้น และสัตว์เลี้ยง ดูแลทุกออเดอร์ตลอด 24 ชม.
+          กรุณาสมัครบัญชีและลงชื่อเข้าใช้ก่อนสั่งซื้อทุกครั้งครับ
+        </p>
+      </div>
+      <div class="popup-footer">
+        <label class="popup-snooze-label">
+          <input type="checkbox" id="popupSnoozeCheckbox" />
+          ไม่แสดงอีกเป็นเวลา 6 ชั่วโมง
+        </label>
+        <button type="button" class="popup-close-btn" id="popupCloseBtn">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- พื้นหลังมืดของเมนู 3 ขีด -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- เมนู 3 ขีด (ไม่มีหัวข้อเติมเงิน) -->
+  <aside class="drawer-panel" id="drawerPanel">
+    <div class="drawer-top">
+      <span class="logo" style="font-size:1.25rem;">FXXSTX MENU</span>
+      <button type="button" class="popup-close-x" id="drawerCloseBtn" style="position:static;">×</button>
+    </div>
+
+    <button type="button" class="drawer-item-btn" data-menu="home">🏠 หน้าหลัก</button>
+    <button type="button" class="drawer-item-btn" data-menu="shop">🛍️ ร้านค้า</button>
+    <button type="button" class="drawer-item-btn" data-menu="refer">👥 แนะนำเพื่อน <span class="drawer-pill-tag">5% คอมมิชชัน</span></button>
+    <button type="button" class="drawer-item-btn" data-menu="orders">🕒 คำสั่งซื้อของฉัน</button>
+    <button type="button" class="drawer-item-btn" data-menu="rank">🏆 จัดอันดับยอดเติม</button>
+    <button type="button" class="drawer-item-btn" data-menu="fix">🔧 แก้ไขปัญหา</button>
+    <button type="button" class="drawer-item-btn" data-menu="guide">❓ วิธีใช้งาน</button>
+    <button type="button" class="drawer-item-btn" data-menu="contact">📞 ติดต่อ</button>
+
+    <div class="drawer-user-box">
+      <div id="drawerUserSummary" style="font-weight:800; color:#e2e8f0; margin-bottom:8px;">ยังไม่ได้ลงชื่อเข้าใช้</div>
+      <button type="button" class="drawer-item-btn" data-menu="account" style="margin-bottom:0; background:rgba(99,102,241,0.2); border-color:rgba(129,140,248,0.45);">
+        👤 บัญชีของฉัน
+      </button>
+    </div>
+  </aside>
+
   <header>
-    <div class="logo">Fxxstx</div>
+    <div class="header-left">
+      <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="เปิดเมนู">☰</button>
+      <div class="logo">Fxxstx</div>
+    </div>
     <div class="header-right">
       <div class="badge-rate"><span class="live-dot"></span>พร้อมบริการ</div>
       <button type="button" class="account-pill-btn" id="headerAccountBtn">สมัคร / เข้าสู่ระบบ</button>
@@ -739,16 +1016,26 @@
   </header>
 
   <div class="container">
+    <!-- กล่องแสดงหัวข้อจากเมนู 3 ขีดเมื่อกดเลือก -->
+    <div class="card info-modal-card" id="menuSectionCard">
+      <h2 class="step-title">
+        <span class="step-left"><span class="step-num">i</span> <span id="menuSectionTitle">ข้อมูล</span></span>
+        <button type="button" class="copy-btn" id="closeMenuSectionBtn" style="padding:5px 10px; font-size:0.78rem;">ซ่อน</button>
+      </h2>
+      <div id="menuSectionBody" style="font-size:0.9rem; line-height:1.55; color:#e2e8f0;"></div>
+    </div>
+
     <!-- ปกหน้าร้านสไตล์ Fxxstx -->
-    <section class="hero-cover">
+    <section class="hero-cover" id="topHero">
       <div class="hero-tag">FXXSTX OFFICIAL STORE • ระบบอัตโนมัติ</div>
       <h1 class="hero-title">เติมเพชร แพ็กเกจ ท่าเต้น และสัตว์เลี้ยง Fxxstx</h1>
       <p class="hero-desc">
-        สมัครบัญชีและลงชื่อเข้าใช้ก่อนทำรายการ เลือกหมวดหมู่สินค้าที่ต้องการ กรอก UID แล้วชำระเงินผ่าน TrueMoney Wallet ได้ทันที
+        สมัครบัญชีและลงชื่อเข้าใช้ก่อนทำรายการ เลื่อนเลือกหมวดหมู่สินค้าที่ต้องการ กรอก UID แล้วชำระเงินผ่าน TrueMoney Wallet ได้ทันที
       </p>
       <div class="hero-actions">
         <button type="button" class="hero-btn-primary" id="heroAuthBtn">สมัครบัญชี / ลงชื่อเข้าใช้</button>
-        <button type="button" class="hero-btn-secondary" id="heroShopBtn">เลือกหมวดหมู่สินค้า</button>
+        <button type="button" class="hero-btn-secondary" id="heroShopBtn">เลื่อนเลือกหมวดหมู่</button>
+        <button type="button" class="hero-btn-secondary" id="heroPopupBtn">ดูป๊อปอัปประกาศ</button>
       </div>
     </section>
 
@@ -758,7 +1045,7 @@
       <div class="trust-pill"><span>💬</span>ดูแลทุกออเดอร์</div>
     </div>
 
-    <!-- 0. สมัครบัญชี & ลงชื่อเข้าใช้ (บังคับก่อนสั่งซื้อ) -->
+    <!-- 0. สมัครบัญชี & ลงชื่อเข้าใช้ -->
     <div class="card" id="authCard">
       <h2 class="step-title">
         <span class="step-left"><span class="step-num">0</span> สมัครบัญชีและลงชื่อเข้าใช้</span>
@@ -770,14 +1057,12 @@
           <button type="button" class="auth-tab-btn" id="tabRegisterBtn">สมัครบัญชีใหม่</button>
         </div>
 
-        <!-- ฟอร์มลงชื่อเข้าใช้ -->
         <div class="auth-stack" id="loginPanel">
           <input type="text" id="loginAccountInput" placeholder="ชื่อผู้ใช้ หรืออีเมล" />
           <input type="password" id="loginPasswordInput" placeholder="รหัสผ่าน" />
           <button type="button" class="promo-btn" id="loginSubmitBtn" style="padding:12px 16px;">ลงชื่อเข้าใช้</button>
         </div>
 
-        <!-- ฟอร์มสมัครสมาชิก -->
         <div class="auth-stack" id="registerPanel" style="display:none;">
           <input type="text" id="regUsernameInput" placeholder="ตั้งชื่อผู้ใช้ (อย่างน้อย 3 ตัวอักษร)" />
           <input type="email" id="regEmailInput" placeholder="อีเมล (เช่น player@gmail.com)" />
@@ -826,18 +1111,31 @@
       <div class="promo-msg" id="promoMsg"></div>
     </div>
 
-    <!-- 4. เลือกหมวดหมู่และสินค้า -->
+    <!-- 4. หมวดหมู่แบบเลื่อนซ้าย-ขวา + รายการสินค้า -->
     <div class="card" id="shopCard">
       <h2 class="step-title">
-        <span class="step-left"><span class="step-num">4</span> เลือกหมวดหมู่และสินค้า</span>
+        <span class="step-left"><span class="step-num">4</span> หมวดหมู่สินค้า</span>
         <span style="font-size:0.78rem; color:#94a3b8; font-weight:600;" id="itemCountText"></span>
       </h2>
 
-      <div class="cat-tabs">
-        <button type="button" class="cat-tab-btn active" data-cat="diamonds">💎 เพชร</button>
-        <button type="button" class="cat-tab-btn" data-cat="packages">🎟️ แพ็กเกจอื่นๆ</button>
-        <button type="button" class="cat-tab-btn" data-cat="emotes">🕺 ท่าเต้น</button>
-        <button type="button" class="cat-tab-btn" data-cat="pets">🐾 สัตว์เลี้ยง</button>
+      <div class="cat-scroll-wrap" id="catScrollWrap">
+        <button type="button" class="cat-pill-btn active" data-cat="diamonds">
+          💎 เพชร <span class="cat-badge-num" id="count-diamonds">0</span>
+        </button>
+        <button type="button" class="cat-pill-btn" data-cat="packages">
+          🎟️ แพ็กเกจอื่นๆ <span class="cat-badge-num" id="count-packages">0</span>
+        </button>
+        <button type="button" class="cat-pill-btn" data-cat="emotes">
+          🕺 ท่าเต้น <span class="cat-badge-num" id="count-emotes">0</span>
+        </button>
+        <button type="button" class="cat-pill-btn" data-cat="pets">
+          🐾 สัตว์เลี้ยง <span class="cat-badge-num" id="count-pets">0</span>
+        </button>
+      </div>
+
+      <div class="cat-hint-bar">
+        <span>← ปัดซ้าย-ขวาเพื่อเลื่อนเลือกหมวดหมู่ →</span>
+        <b id="activeCatTitle" style="color:var(--cyan);">เพชร</b>
       </div>
 
       <div class="search-box">
@@ -944,11 +1242,20 @@
 
     const STORAGE_ACCOUNTS_KEY = "fxxstx_accounts_v1";
     const STORAGE_SESSION_KEY = "fxxstx_session_user_v1";
+    const STORAGE_POPUP_SNOOZE_KEY = "fxxstx_popup_snooze_until_v1";
+    const STORAGE_ORDERS_KEY = "fxxstx_my_orders_v1";
 
     const games = [
       { id: "ff", name: "Free Fire" },
       { id: "ffmax", name: "Free Fire MAX" }
     ];
+
+    const categoryLabels = {
+      diamonds: "เพชร",
+      packages: "แพ็กเกจอื่นๆ",
+      emotes: "ท่าเต้น",
+      pets: "สัตว์เลี้ยง"
+    };
 
     function buildSvgGraphic(type, primary, secondary) {
       if (type === "diamond") {
@@ -1044,11 +1351,28 @@
     let slipUploaded = false;
     let lastOrderId = "";
 
+    const storePopupEl = document.getElementById("storePopup");
+    const popupXBtnEl = document.getElementById("popupXBtn");
+    const popupCloseBtnEl = document.getElementById("popupCloseBtn");
+    const popupSnoozeCheckboxEl = document.getElementById("popupSnoozeCheckbox");
+    const heroPopupBtnEl = document.getElementById("heroPopupBtn");
+
+    const openDrawerBtnEl = document.getElementById("openDrawerBtn");
+    const drawerCloseBtnEl = document.getElementById("drawerCloseBtn");
+    const drawerBackdropEl = document.getElementById("drawerBackdrop");
+    const drawerPanelEl = document.getElementById("drawerPanel");
+    const drawerUserSummaryEl = document.getElementById("drawerUserSummary");
+    const menuSectionCardEl = document.getElementById("menuSectionCard");
+    const menuSectionTitleEl = document.getElementById("menuSectionTitle");
+    const menuSectionBodyEl = document.getElementById("menuSectionBody");
+    const closeMenuSectionBtnEl = document.getElementById("closeMenuSectionBtn");
+
     const headerAccountBtnEl = document.getElementById("headerAccountBtn");
     const heroAuthBtnEl = document.getElementById("heroAuthBtn");
     const heroShopBtnEl = document.getElementById("heroShopBtn");
     const authCardEl = document.getElementById("authCard");
     const shopCardEl = document.getElementById("shopCard");
+    const contactBoxEl = document.getElementById("contactBox");
 
     const tabLoginBtnEl = document.getElementById("tabLoginBtn");
     const tabRegisterBtnEl = document.getElementById("tabRegisterBtn");
@@ -1074,7 +1398,8 @@
     const promoInputEl = document.getElementById("promoInput");
     const applyPromoBtnEl = document.getElementById("applyPromoBtn");
     const promoMsgEl = document.getElementById("promoMsg");
-    const catTabBtns = document.querySelectorAll(".cat-tab-btn");
+    const catPillBtns = document.querySelectorAll(".cat-pill-btn");
+    const activeCatTitleEl = document.getElementById("activeCatTitle");
     const searchPackEl = document.getElementById("searchPack");
     const packListEl = document.getElementById("packList");
     const itemCountTextEl = document.getElementById("itemCountText");
@@ -1098,6 +1423,159 @@
     const totalOldPriceEl = document.getElementById("totalOldPrice");
     const totalPriceEl = document.getElementById("totalPrice");
     const orderBtnEl = document.getElementById("orderBtn");
+
+    function openPopup(forceShow = false) {
+      const snoozeUntil = Number(localStorage.getItem(STORAGE_POPUP_SNOOZE_KEY) || 0);
+      if (!forceShow && snoozeUntil > Date.now()) return;
+      storePopupEl.classList.add("show");
+    }
+
+    function closePopup() {
+      if (popupSnoozeCheckboxEl.checked) {
+        const sixHoursMs = 6 * 60 * 60 * 1000;
+        localStorage.setItem(STORAGE_POPUP_SNOOZE_KEY, String(Date.now() + sixHoursMs));
+      }
+      storePopupEl.classList.remove("show");
+    }
+
+    popupXBtnEl.onclick = closePopup;
+    popupCloseBtnEl.onclick = closePopup;
+    storePopupEl.onclick = (e) => {
+      if (e.target === storePopupEl) closePopup();
+    };
+    heroPopupBtnEl.onclick = () => openPopup(true);
+
+    function openDrawer() {
+      drawerPanelEl.classList.add("open");
+      drawerBackdropEl.classList.add("show");
+    }
+
+    function closeDrawer() {
+      drawerPanelEl.classList.remove("open");
+      drawerBackdropEl.classList.remove("show");
+    }
+
+    openDrawerBtnEl.onclick = openDrawer;
+    drawerCloseBtnEl.onclick = closeDrawer;
+    drawerBackdropEl.onclick = closeDrawer;
+    closeMenuSectionBtnEl.onclick = () => menuSectionCardEl.classList.remove("show");
+
+    function getSavedOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrderLocal(orderObj) {
+      const list = getSavedOrders();
+      list.unshift(orderObj);
+      localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(list.slice(0, 20)));
+    }
+
+    document.querySelectorAll(".drawer-item-btn").forEach(btn => {
+      btn.onclick = () => {
+        const type = btn.dataset.menu;
+        closeDrawer();
+
+        if (type === "home") {
+          menuSectionCardEl.classList.remove("show");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        if (type === "shop") {
+          menuSectionCardEl.classList.remove("show");
+          shopCardEl.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        if (type === "account") {
+          menuSectionCardEl.classList.remove("show");
+          scrollToAuth();
+          return;
+        }
+        if (type === "contact") {
+          window.open(SELLER_FB_URL, "_blank", "noopener,noreferrer");
+          menuSectionTitleEl.textContent = "ติดต่อผู้ขาย";
+          menuSectionBodyEl.innerHTML = `
+            เปิดหน้า Facebook ของร้านแล้วครับ หากยังไม่เด้งสามารถกดปุ่มด้านล่างหรือคัดลอกเบอร์ TrueMoney ได้ทันที<br>
+            <a href="${SELLER_FB_URL}" target="_blank" rel="noopener noreferrer" class="contact-btn" style="margin-top:10px;">ไปหน้า Facebook ร้าน Fxxstx</a>
+          `;
+          menuSectionCardEl.classList.add("show");
+          return;
+        }
+        if (type === "refer") {
+          const refCode = currentUser ? `FX-${currentUser.username}` : "FX-MEMBER";
+          menuSectionTitleEl.textContent = "แนะนำเพื่อน (5% คอมมิชชัน)";
+          menuSectionBodyEl.innerHTML = `
+            ชวนเพื่อนมาใช้งานร้าน <b>Fxxstx</b> รับสิทธิ์ค่าคอมมิชชัน <b>5%</b> เมื่อเพื่อนทำรายการสำเร็จ<br>
+            โค้ดแนะนำของคุณ: <code style="color:var(--gold);">${refCode}</code>
+          `;
+          menuSectionCardEl.classList.add("show");
+          menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        if (type === "orders") {
+          const orders = getSavedOrders();
+          menuSectionTitleEl.textContent = "คำสั่งซื้อของฉัน";
+          if (!orders.length) {
+            menuSectionBodyEl.innerHTML = "ยังไม่มีประวัติคำสั่งซื้อในเครื่องนี้ครับ";
+          } else {
+            menuSectionBodyEl.innerHTML = orders.map(o =>
+              `<div style="padding:8px 0; border-bottom:1px solid rgba(148,163,184,0.2);">
+                <b>${o.orderId}</b> • ${o.game} (UID: <code>${o.uid}</code>)<br>
+                ${o.itemName} — <span style="color:var(--gold);">${o.price.toLocaleString()} บาท</span>
+              </div>`
+            ).join("");
+          }
+          menuSectionCardEl.classList.add("show");
+          menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        if (type === "rank") {
+          menuSectionTitleEl.textContent = "จัดอันดับยอดเติม";
+          menuSectionBodyEl.innerHTML = `
+            <div style="display:grid; gap:8px;">
+              <div>🥇 อันดับ 1: <b>Fxx_Pro</b> — 1,450 บาท</div>
+              <div>🥈 อันดับ 2: <b>Sirawit_FF</b> — 980 บาท</div>
+              <div>🥉 อันดับ 3: <b>Kira_22</b> — 620 บาท</div>
+            </div>
+          `;
+          menuSectionCardEl.classList.add("show");
+          menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        if (type === "fix") {
+          menuSectionTitleEl.textContent = "แก้ไขปัญหา";
+          menuSectionBodyEl.innerHTML = `
+            • กรอก UID ผิดหรือเพชรยังไม่เข้า: ตรวจสอบเลข UID ให้ตรงกับในเกมแล้วส่งเลขออเดอร์ให้แอดมินทาง Facebook<br>
+            • อัปโหลดสลิปไม่ผ่าน: ตรวจสอบไฟล์รูปภาพแล้วกดปุ่มแจ้งโอนเงินอีกครั้งหรือทักแอดมินโดยตรง
+          `;
+          menuSectionCardEl.classList.add("show");
+          menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        if (type === "guide") {
+          menuSectionTitleEl.textContent = "วิธีใช้งาน";
+          menuSectionBodyEl.innerHTML = `
+            1. กด <b>สมัครบัญชีใหม่</b> แล้วไปหน้า <b>ลงชื่อเข้าใช้</b> บัญชีที่สมัครไว้<br>
+            2. เลือกเกม กรอกเลข <b>UID</b> และเลือกหมวดหมู่สินค้า (เพชร / แพ็กเกจอื่นๆ / ท่าเต้น / สัตว์เลี้ยง)<br>
+            3. กด <b>ไปหน้าชำระเงิน</b> โอนเงินตามยอด แนบสลิป แล้วกดแจ้งโอนเงินเรียบร้อย
+          `;
+          menuSectionCardEl.classList.add("show");
+          menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
+        }
+      };
+    });
+
+    function updateCategoryCounts() {
+      Object.keys(categoryLabels).forEach(cat => {
+        const el = document.getElementById(`count-${cat}`);
+        if (el) {
+          el.textContent = catalogItems.filter(i => i.category === cat).length;
+        }
+      });
+    }
 
     function getAccounts() {
       try {
@@ -1223,11 +1701,13 @@
         loggedEmailSubEl.textContent = currentUser.email ? `อีเมล: ${currentUser.email}` : "สถานะ: สมาชิกพร้อมสั่งซื้อ";
         headerAccountBtnEl.textContent = `👤 ${currentUser.username}`;
         headerAccountBtnEl.classList.add("logged-in");
+        drawerUserSummaryEl.textContent = `👤 ${currentUser.username}`;
       } else {
         authFormsWrapperEl.style.display = "block";
         loggedInBoxEl.style.display = "none";
         headerAccountBtnEl.textContent = "สมัคร / เข้าสู่ระบบ";
         headerAccountBtnEl.classList.remove("logged-in");
+        drawerUserSummaryEl.textContent = "ยังไม่ได้ลงชื่อเข้าใช้";
       }
     }
 
@@ -1266,6 +1746,8 @@
 
     function renderItems() {
       packListEl.innerHTML = "";
+      activeCatTitleEl.textContent = categoryLabels[activeCategory] || "ทั้งหมด";
+
       const filtered = catalogItems.filter(item => {
         const matchCat = item.category === activeCategory;
         const q = searchQuery.toLowerCase();
@@ -1300,10 +1782,11 @@
       });
     }
 
-    catTabBtns.forEach(btn => {
+    catPillBtns.forEach(btn => {
       btn.onclick = () => {
-        catTabBtns.forEach(b => b.classList.remove("active"));
+        catPillBtns.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
+        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
         activeCategory = btn.dataset.cat;
         const firstInCat = catalogItems.find(i => i.category === activeCategory);
         if (firstInCat) {
@@ -1506,7 +1989,7 @@
       const totalFinal = getUnitFinalPrice(selectedItem.price) * quantity;
       lastOrderId = "FX" + Math.floor(100000 + Math.random() * 900000);
 
-      await sendOrderToSheet({
+      const orderRecord = {
         orderId: lastOrderId,
         email: currentUser.email || currentUser.username,
         username: currentUser.username,
@@ -1518,7 +2001,10 @@
         price: totalFinal,
         discount: isDiscountApplied ? "15% (FIRST)" : "ไม่ได้ใช้โค้ด",
         payMethod: "โอนวอเลต / สแกน QR"
-      });
+      };
+
+      saveOrderLocal(orderRecord);
+      await sendOrderToSheet(orderRecord);
 
       statusBoxEl.style.display = "block";
       statusBoxEl.innerHTML = `
@@ -1545,10 +2031,12 @@
       statusBoxEl.scrollIntoView({ behavior: "smooth" });
     };
 
+    updateCategoryCounts();
     renderAuthState();
     renderGames();
     renderItems();
     updateSummary();
+    openPopup(false);
   </script>
 </body>
 </html>
