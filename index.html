@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fxxstx - บริการเติมเกมออนไลน์</title>
+  <title>Fxxstx - ศูนย์รวมเติมเกม & ไอเทมออนไลน์</title>
   <style>
     :root {
-      --bg-main: #050814;
-      --bg-card: rgba(13, 20, 38, 0.9);
-      --bg-item: rgba(24, 35, 62, 0.85);
+      --bg-main: #040712;
+      --bg-card: rgba(12, 19, 38, 0.92);
+      --bg-item: rgba(21, 32, 58, 0.9);
       --cyan: #22d3ee;
       --blue: #38bdf8;
       --indigo: #818cf8;
-      --pink: #e879f9;
       --gold: #fbbf24;
       --orange: #fb923c;
       --green: #34d399;
@@ -30,74 +29,200 @@
       margin: 0;
       background-color: var(--bg-main);
       background-image:
-        radial-gradient(circle at 20% 0%, rgba(34, 211, 238, 0.28), transparent 45%),
-        radial-gradient(circle at 85% 10%, rgba(129, 140, 248, 0.26), transparent 45%),
-        radial-gradient(circle at 50% 65%, rgba(251, 191, 36, 0.08), transparent 55%),
-        linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(129, 140, 248, 0.055) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        radial-gradient(circle at 15% 0%, rgba(34, 211, 238, 0.25), transparent 45%),
+        radial-gradient(circle at 88% 8%, rgba(129, 140, 248, 0.24), transparent 45%),
+        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(129, 140, 248, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
       color: var(--text-main);
-      padding-bottom: 126px;
+      padding-bottom: 132px;
       min-height: 100vh;
     }
+
+    /* แอนิเมชันเอกลักษณ์ของร้าน Fxxstx */
+    @keyframes fxxstxScanline {
+      0% { transform: translateX(-120%) skewX(-22deg); }
+      100% { transform: translateX(260%) skewX(-22deg); }
+    }
+    @keyframes fxxstxFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes fxxstxBorderGlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 250% 50%; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
     header {
-      background: linear-gradient(90deg, rgba(6, 10, 24, 0.96) 0%, rgba(17, 26, 52, 0.96) 50%, rgba(6, 10, 24, 0.96) 100%);
+      background: rgba(6, 10, 24, 0.95);
       backdrop-filter: blur(14px);
-      padding: 14px 18px;
-      border-bottom: 1px solid rgba(34, 211, 238, 0.45);
-      box-shadow: 0 8px 30px rgba(34, 211, 238, 0.14), 0 10px 28px rgba(0, 0, 0, 0.55);
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(34, 211, 238, 0.4);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
     .logo {
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       font-weight: 900;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.5px;
       background: linear-gradient(90deg, #22d3ee, #818cf8, #fbbf24, #22d3ee);
       background-size: 250% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: neonShift 4.5s linear infinite;
-      filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.42));
+      animation: fxxstxBorderGlow 5s linear infinite;
     }
-    @keyframes neonShift {
-      0% { background-position: 0% center; }
-      100% { background-position: 250% center; }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     .badge-rate {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: linear-gradient(90deg, rgba(34, 211, 238, 0.2), rgba(129, 140, 248, 0.22));
-      color: #f0f9ff;
-      border: 1px solid rgba(34, 211, 238, 0.6);
-      padding: 6px 12px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.28), inset 0 0 10px rgba(255, 255, 255, 0.08);
     }
     .live-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 10px var(--green);
+      box-shadow: 0 0 8px var(--green);
       animation: pulseDot 1.6s infinite;
     }
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.65; }
+    .account-pill-btn {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #e2e8f0;
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
+    .account-pill-btn.logged-in {
+      border-color: rgba(52, 211, 153, 0.7);
+      color: #6ee7b7;
+    }
+
     .container {
-      max-width: 860px;
-      margin: 18px auto;
+      max-width: 900px;
+      margin: 14px auto;
       padding: 0 12px;
     }
+
+    /* ปกหน้าร้านสไตล์ Fxxstx */
+    .hero-cover {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      background:
+        linear-gradient(125deg, rgba(14, 24, 52, 0.96), rgba(22, 18, 56, 0.94) 55%, rgba(9, 32, 48, 0.96));
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(34, 211, 238, 0.16);
+      animation: fxxstxFloat 4.2s ease-in-out infinite;
+    }
+    .hero-cover::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #22d3ee, #818cf8, #fbbf24, #22d3ee);
+      background-size: 250% auto;
+      animation: fxxstxBorderGlow 4s linear infinite;
+    }
+    .hero-cover::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.14), transparent);
+      animation: fxxstxScanline 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      margin: 0 0 6px 0;
+      font-size: 1.38rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+    .hero-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      max-width: 580px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-btn-primary {
+      background: linear-gradient(135deg, #06b6d4, #6366f1);
+      color: #fff;
+      border: 1px solid rgba(165, 243, 252, 0.5);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hero-btn-secondary {
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .trust-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -105,22 +230,21 @@
       margin-bottom: 14px;
     }
     .trust-pill {
-      background: linear-gradient(145deg, rgba(16, 26, 52, 0.9), rgba(10, 15, 32, 0.92));
-      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: var(--bg-card);
+      border: 1px solid rgba(34, 211, 238, 0.3);
       border-radius: 13px;
       padding: 10px 8px;
       text-align: center;
       font-size: 0.78rem;
       font-weight: 800;
       color: #e2e8f0;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 12px rgba(34, 211, 238, 0.12);
     }
     .trust-pill span {
       display: block;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       margin-bottom: 2px;
-      filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.35));
     }
+
     .card {
       position: relative;
       overflow: hidden;
@@ -130,7 +254,7 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), 0 0 18px rgba(56, 189, 248, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
     .card::before {
       content: "";
@@ -138,14 +262,10 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 2.5px;
+      height: 2px;
       background: linear-gradient(90deg, #22d3ee, #818cf8, #fbbf24, #22d3ee);
-      background-size: 200% auto;
-      animation: barFlow 5s linear infinite;
-    }
-    @keyframes barFlow {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
+      background-size: 250% auto;
+      animation: fxxstxBorderGlow 5s linear infinite;
     }
     .step-title {
       display: flex;
@@ -153,9 +273,8 @@
       justify-content: space-between;
       gap: 10px;
       margin: 0 0 12px 0;
-      font-size: 1.03rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
     }
     .step-left {
       display: flex;
@@ -171,18 +290,36 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 900;
       flex-shrink: 0;
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.55);
     }
-    .auth-bar {
-      display: flex;
+
+    /* กล่องสมัครสมาชิก & ลงชื่อเข้าใช้ */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    .auth-bar input {
-      flex: 1 1 210px;
+    .auth-tab-btn {
+      background: var(--bg-item);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      color: var(--text-main);
+      padding: 10px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .auth-tab-btn.active {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.18);
+      color: #fff;
+    }
+    .auth-stack {
+      display: grid;
+      gap: 9px;
     }
     .user-badge-box {
       display: none;
@@ -190,108 +327,117 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      background: linear-gradient(90deg, rgba(52, 211, 153, 0.16), rgba(34, 211, 238, 0.14));
+      background: rgba(52, 211, 153, 0.14);
       border: 1px solid rgba(52, 211, 153, 0.45);
       border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
+      padding: 11px 14px;
+      font-size: 0.88rem;
     }
+
     .game-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
     .game-btn {
-      position: relative;
-      overflow: hidden;
       background: var(--bg-item);
       border: 1.5px solid rgba(148, 163, 184, 0.25);
       color: var(--text-main);
-      padding: 13px 12px;
+      padding: 12px;
       border-radius: 12px;
       cursor: pointer;
       font-weight: 800;
       text-align: center;
-      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .game-btn::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -130%;
-      width: 65%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
-      transform: skewX(-20deg);
-      transition: left 0.45s ease;
-    }
-    .game-btn:hover::after { left: 145%; }
-    .game-btn:active { transform: scale(0.95); }
     .game-btn.active {
       border-color: var(--cyan);
-      background: linear-gradient(145deg, rgba(34, 211, 238, 0.26), rgba(99, 102, 241, 0.2));
-      box-shadow: 0 0 22px rgba(34, 211, 238, 0.45), inset 0 0 12px rgba(34, 211, 238, 0.22);
+      background: rgba(34, 211, 238, 0.22);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
     }
-    input[type="text"], input[type="email"], input[type="search"] {
+
+    input[type="text"], input[type="email"], input[type="password"], input[type="search"] {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
       border: 1.5px solid rgba(148, 163, 184, 0.26);
-      background: rgba(5, 8, 20, 0.88);
+      background: rgba(5, 8, 20, 0.9);
       color: var(--text-main);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     input:focus {
       border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.22), 0 0 16px rgba(34, 211, 238, 0.2);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
     }
+
     .promo-row {
       display: flex;
       gap: 8px;
     }
     .promo-btn {
-      position: relative;
-      overflow: hidden;
       background: linear-gradient(135deg, #06b6d4, #6366f1);
       color: #fff;
-      border: 1px solid rgba(165, 243, 252, 0.5);
+      border: 1px solid rgba(165, 243, 252, 0.45);
       padding: 0 18px;
       border-radius: 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45), 0 0 12px rgba(34, 211, 238, 0.3);
-      transition: transform 0.14s ease, filter 0.2s ease;
     }
-    .promo-btn:hover { filter: brightness(1.1); }
-    .promo-btn:active { transform: scale(0.94); }
     .promo-msg {
       margin-top: 8px;
       font-size: 0.85rem;
       font-weight: 700;
       min-height: 18px;
     }
-    .promo-ok { color: var(--green); text-shadow: 0 0 10px rgba(52, 211, 153, 0.35); }
+    .promo-ok { color: var(--green); }
     .promo-err { color: var(--red); }
+
+    /* แถบหมวดหมู่สินค้า */
+    .cat-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .cat-tabs { grid-template-columns: repeat(4, 1fr); }
+    }
+    .cat-tab-btn {
+      background: var(--bg-item);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      color: var(--text-main);
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .cat-tab-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(99, 102, 241, 0.22));
+      color: #fff;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.25);
+    }
+
     .search-box { margin-bottom: 12px; }
+
     .pack-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
     @media (min-width: 640px) {
       .pack-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
     }
+
     .pack-btn {
-      position: relative;
-      overflow: hidden;
       background: var(--bg-item);
       border: 1.5px solid rgba(148, 163, 184, 0.22);
       color: var(--text-main);
-      padding: 12px 8px;
+      padding: 11px 9px;
       border-radius: 14px;
       cursor: pointer;
       text-align: center;
@@ -299,73 +445,95 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-    .pack-btn::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -135%;
-      width: 65%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-      transform: skewX(-20deg);
-      transition: left 0.45s ease;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .pack-btn:hover {
       border-color: rgba(34, 211, 238, 0.65);
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(34, 211, 238, 0.18);
     }
-    .pack-btn:hover::after { left: 150%; }
-    .pack-btn:active { transform: scale(0.94); }
     .pack-btn.active {
       border-color: var(--cyan);
       background: linear-gradient(160deg, rgba(6, 182, 212, 0.34), rgba(79, 70, 229, 0.28));
-      box-shadow: 0 0 24px rgba(34, 211, 238, 0.48), inset 0 0 14px rgba(251, 191, 36, 0.16);
-      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.42);
     }
-    .tier-icon {
-      font-size: 1.65rem;
-      margin-bottom: 6px;
-      line-height: 1;
-      filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.35));
+    .item-thumb {
+      width: 100%;
+      height: 76px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(11, 18, 36, 0.95), rgba(30, 41, 75, 0.85));
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
-    .diamond-num {
-      font-size: 1.02rem;
+    .item-thumb svg {
+      width: 64px;
+      height: 64px;
+    }
+    .item-name {
+      font-size: 0.9rem;
       font-weight: 900;
-      color: #ffffff;
+      color: #fff;
+      line-height: 1.25;
     }
-    .diamond-label {
+    .item-sub {
       font-size: 0.72rem;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      line-height: 1.25;
     }
     .old-price {
       font-size: 0.72rem;
       color: var(--text-muted);
       text-decoration: line-through;
-      margin-bottom: 3px;
     }
     .pack-price {
       background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(251, 146, 60, 0.18));
-      border: 1px solid rgba(251, 191, 36, 0.52);
+      border: 1px solid rgba(251, 191, 36, 0.5);
       color: var(--gold);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 4px 8px;
       border-radius: 999px;
       width: 100%;
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.16);
     }
+
+    /* กล่องชำระเงิน */
     .payment-box {
       margin-top: 14px;
-      background: rgba(7, 12, 26, 0.95);
+      background: rgba(7, 12, 26, 0.96);
       border: 1.5px solid rgba(251, 146, 60, 0.7);
       border-radius: 16px;
       padding: 16px;
       display: none;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(251, 146, 60, 0.2);
+    }
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-item);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: rgba(15, 23, 42, 0.95);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
     }
     .wallet-banner {
       background: linear-gradient(90deg, rgba(249, 115, 22, 0.26), rgba(251, 191, 36, 0.16));
@@ -387,7 +555,6 @@
       font-weight: 900;
       color: #fb923c;
       letter-spacing: 0.6px;
-      text-shadow: 0 0 12px rgba(251, 146, 60, 0.35);
     }
     .copy-btn {
       background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(51, 65, 85, 0.95));
@@ -395,17 +562,10 @@
       border: 1px solid rgba(56, 189, 248, 0.42);
       padding: 8px 14px;
       border-radius: 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-      transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .copy-btn:hover {
-      border-color: var(--cyan);
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.28);
-    }
-    .copy-btn:active { transform: scale(0.94); }
     .qr-card {
       background: #ffffff;
       color: #0f172a;
@@ -414,7 +574,6 @@
       text-align: center;
       max-width: 260px;
       margin: 0 auto 14px auto;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 20px rgba(251, 146, 60, 0.25);
     }
     .qr-header {
       font-weight: 800;
@@ -457,11 +616,7 @@
       font-size: 0.98rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.42);
-      transition: transform 0.14s ease, filter 0.2s ease;
     }
-    .confirm-slip-btn:hover { filter: brightness(1.08); }
-    .confirm-slip-btn:active { transform: scale(0.96); }
     .status-box {
       margin-top: 12px;
       padding: 12px 14px;
@@ -482,46 +637,23 @@
       width: 100%;
       background: linear-gradient(135deg, #f59e0b, #ea580c);
       color: #090d16;
-      text-decoration: none;
+      border: none;
       padding: 12px 16px;
       border-radius: 12px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 900;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
-      transition: transform 0.14s ease, filter 0.2s ease;
+      cursor: pointer;
     }
-    .send-uid-btn:active { transform: scale(0.97); }
+
     .contact-card {
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(34, 211, 238, 0.12));
       border: 1px solid rgba(34, 211, 238, 0.5);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(56, 189, 248, 0.18);
     }
     .contact-text {
       margin: 0 0 12px 0;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: #e2e8f0;
-      line-height: 1.5;
     }
-    .contact-btn {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      background: linear-gradient(135deg, #1877f2, #06b6d4);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 13px 18px;
-      border-radius: 12px;
-      font-size: 0.98rem;
-      font-weight: 800;
-      box-shadow: 0 8px 24px rgba(24, 119, 242, 0.45), 0 0 14px rgba(34, 211, 238, 0.3);
-      transition: transform 0.14s ease, filter 0.2s ease;
-    }
-    .contact-btn:hover { filter: brightness(1.09); }
-    .contact-btn:active { transform: scale(0.96); }
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -530,6 +662,19 @@
     @media (min-width: 640px) {
       .contact-grid { grid-template-columns: repeat(2, 1fr); }
     }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background: linear-gradient(135deg, #1877f2, #06b6d4);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
     .contact-sub-btn {
       display: flex;
       align-items: center;
@@ -537,25 +682,12 @@
       gap: 10px;
       background: var(--bg-item);
       border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--text-main);
       padding: 11px 14px;
       border-radius: 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
     }
-    .contact-sub-btn button {
-      background: #334155;
-      color: #fff;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.14s ease;
-    }
-    .contact-sub-btn button:active { transform: scale(0.94); }
+
     .floating-bar {
       position: fixed;
       bottom: 0;
@@ -564,73 +696,105 @@
       background: rgba(6, 10, 24, 0.96);
       backdrop-filter: blur(16px);
       border-top: 1px solid rgba(34, 211, 238, 0.45);
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6), 0 -4px 20px rgba(34, 211, 238, 0.16);
       padding: 12px 16px;
       z-index: 30;
     }
     .floating-inner {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    .total-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
+    .total-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
     .total-row { display: flex; align-items: baseline; gap: 8px; }
-    .total-old { font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through; display: none; }
+    .total-old { font-size: 0.88rem; color: var(--text-muted); text-decoration: line-through; display: none; }
     .total-val {
-      font-size: 1.44rem;
+      font-size: 1.4rem;
       font-weight: 900;
       color: var(--gold);
-      text-shadow: 0 0 16px rgba(251, 191, 36, 0.45);
     }
     .submit-btn {
-      position: relative;
-      overflow: hidden;
       background: linear-gradient(135deg, #06b6d4, #6366f1);
       color: #fff;
       border: 1px solid rgba(165, 243, 252, 0.55);
-      padding: 13px 22px;
+      padding: 13px 20px;
       border-radius: 12px;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.48), 0 0 16px rgba(34, 211, 238, 0.35);
-      transition: transform 0.14s ease, filter 0.2s ease;
     }
-    .submit-btn:hover { filter: brightness(1.1); }
-    .submit-btn:active { transform: scale(0.95); }
   </style>
 </head>
 <body>
 
   <header>
     <div class="logo">Fxxstx</div>
-    <div class="badge-rate"><span class="live-dot"></span>เติมเพชรด่วน • เชื่อถือได้</div>
+    <div class="header-right">
+      <div class="badge-rate"><span class="live-dot"></span>พร้อมบริการ</div>
+      <button type="button" class="account-pill-btn" id="headerAccountBtn">สมัคร / เข้าสู่ระบบ</button>
+    </div>
   </header>
 
   <div class="container">
+    <!-- ปกหน้าร้านสไตล์ Fxxstx -->
+    <section class="hero-cover">
+      <div class="hero-tag">FXXSTX OFFICIAL STORE • ระบบอัตโนมัติ</div>
+      <h1 class="hero-title">เติมเพชร แพ็กเกจ ท่าเต้น และสัตว์เลี้ยง Fxxstx</h1>
+      <p class="hero-desc">
+        สมัครบัญชีและลงชื่อเข้าใช้ก่อนทำรายการ เลือกหมวดหมู่สินค้าที่ต้องการ กรอก UID แล้วชำระเงินผ่าน TrueMoney Wallet ได้ทันที
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="hero-btn-primary" id="heroAuthBtn">สมัครบัญชี / ลงชื่อเข้าใช้</button>
+        <button type="button" class="hero-btn-secondary" id="heroShopBtn">เลือกหมวดหมู่สินค้า</button>
+      </div>
+    </section>
+
     <div class="trust-strip">
       <div class="trust-pill"><span>🛡️</span>ปลอดภัย</div>
       <div class="trust-pill"><span>⚡</span>ทำรายการไว</div>
       <div class="trust-pill"><span>💬</span>ดูแลทุกออเดอร์</div>
     </div>
 
-    <!-- เข้าสู่ระบบด้วยอีเมล -->
-    <div class="card">
+    <!-- 0. สมัครบัญชี & ลงชื่อเข้าใช้ (บังคับก่อนสั่งซื้อ) -->
+    <div class="card" id="authCard">
       <h2 class="step-title">
-        <span class="step-left"><span class="step-num">0</span> ลงชื่อเข้าใช้ด้วยอีเมล</span>
+        <span class="step-left"><span class="step-num">0</span> สมัครบัญชีและลงชื่อเข้าใช้</span>
       </h2>
-      <div class="auth-bar" id="loginFormRow">
-        <input type="email" id="emailInput" placeholder="กรอกอีเมลของคุณ เช่น player@gmail.com" />
-        <button type="button" class="promo-btn" id="loginBtn" style="padding: 12px 18px;">เข้าสู่ระบบ</button>
+
+      <div id="authFormsWrapper">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tabLoginBtn">ลงชื่อเข้าใช้</button>
+          <button type="button" class="auth-tab-btn" id="tabRegisterBtn">สมัครบัญชีใหม่</button>
+        </div>
+
+        <!-- ฟอร์มลงชื่อเข้าใช้ -->
+        <div class="auth-stack" id="loginPanel">
+          <input type="text" id="loginAccountInput" placeholder="ชื่อผู้ใช้ หรืออีเมล" />
+          <input type="password" id="loginPasswordInput" placeholder="รหัสผ่าน" />
+          <button type="button" class="promo-btn" id="loginSubmitBtn" style="padding:12px 16px;">ลงชื่อเข้าใช้</button>
+        </div>
+
+        <!-- ฟอร์มสมัครสมาชิก -->
+        <div class="auth-stack" id="registerPanel" style="display:none;">
+          <input type="text" id="regUsernameInput" placeholder="ตั้งชื่อผู้ใช้ (อย่างน้อย 3 ตัวอักษร)" />
+          <input type="email" id="regEmailInput" placeholder="อีเมล (เช่น player@gmail.com)" />
+          <input type="password" id="regPasswordInput" placeholder="ตั้งรหัสผ่าน (อย่างน้อย 4 ตัวอักษร)" />
+          <input type="password" id="regConfirmPasswordInput" placeholder="ยืนยันรหัสผ่านอีกครั้ง" />
+          <button type="button" class="promo-btn" id="registerSubmitBtn" style="padding:12px 16px;">สมัครบัญชีเสร็จสิ้น (ไปหน้าลงชื่อเข้าใช้)</button>
+        </div>
       </div>
+
       <div class="user-badge-box" id="loggedInBox">
-        <div>เข้าสู่ระบบแล้ว: <b id="loggedEmailText" style="color:#34d399;"></b></div>
+        <div>
+          ลงชื่อเข้าใช้แล้ว: <b id="loggedUserText" style="color:#34d399;"></b>
+          <span id="loggedEmailSub" style="display:block; font-size:0.78rem; color:#cbd5e1;"></span>
+        </div>
         <button type="button" class="copy-btn" id="logoutBtn">ออกจากระบบ</button>
       </div>
+
       <div class="promo-msg" id="authMsg"></div>
     </div>
 
@@ -656,21 +820,30 @@
         <span class="step-left"><span class="step-num">3</span> โค้ดส่วนลด</span>
       </h2>
       <div class="promo-row">
-        <input type="text" id="promoInput" placeholder="กรอกโค้ดส่วนลด" />
+        <input type="text" id="promoInput" placeholder="กรอกโค้ดส่วนลด (เช่น FIRST)" />
         <button type="button" class="promo-btn" id="applyPromoBtn">ใช้โค้ด</button>
       </div>
       <div class="promo-msg" id="promoMsg"></div>
     </div>
 
-    <!-- 4. เลือกจำนวนเพชร -->
-    <div class="card">
+    <!-- 4. เลือกหมวดหมู่และสินค้า -->
+    <div class="card" id="shopCard">
       <h2 class="step-title">
-        <span class="step-left"><span class="step-num">4</span> เลือกจำนวน Diamonds</span>
-        <span style="font-size:0.78rem; color:#94a3b8; font-weight:600;">ทั้งหมด 90 แพ็กเกจ</span>
+        <span class="step-left"><span class="step-num">4</span> เลือกหมวดหมู่และสินค้า</span>
+        <span style="font-size:0.78rem; color:#94a3b8; font-weight:600;" id="itemCountText"></span>
       </h2>
-      <div class="search-box">
-        <input type="search" id="searchPack" placeholder="ค้นหาจำนวนเพชร เช่น 1000, 3698..." inputmode="numeric" />
+
+      <div class="cat-tabs">
+        <button type="button" class="cat-tab-btn active" data-cat="diamonds">💎 เพชร</button>
+        <button type="button" class="cat-tab-btn" data-cat="packages">🎟️ แพ็กเกจอื่นๆ</button>
+        <button type="button" class="cat-tab-btn" data-cat="emotes">🕺 ท่าเต้น</button>
+        <button type="button" class="cat-tab-btn" data-cat="pets">🐾 สัตว์เลี้ยง</button>
       </div>
+
+      <div class="search-box">
+        <input type="search" id="searchPack" placeholder="ค้นหาชื่อสินค้า ท่าเต้น สัตว์เลี้ยง หรือจำนวนเพชร..." />
+      </div>
+
       <div class="pack-grid" id="packList"></div>
 
       <!-- กล่องชำระเงิน TrueMoney Wallet -->
@@ -678,23 +851,30 @@
         <h3 style="margin:0 0 10px 0; font-size:1.05rem; color:#fb923c;">ชำระเงินผ่าน TrueMoney Wallet</h3>
         <div id="orderSummaryText" style="font-size:0.9rem; margin-bottom:12px; line-height:1.5;"></div>
 
-        <div id="walletPanel">
-          <div class="wallet-banner">
-            <div style="font-size:0.84rem; color:#e2e8f0;">โอนเงินเข้าเบอร์ทรูมันนี่วอเลต</div>
-            <div class="wallet-phone-row">
-              <span class="wallet-number" id="walletPhone">0642826705</span>
-              <button type="button" class="copy-btn" id="copyPhoneBtn">คัดลอกเบอร์</button>
-            </div>
+        <div class="qty-row">
+          <span style="font-size:0.88rem; font-weight:800;">จำนวนชิ้น / แพ็ก</span>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" id="qtyMinusBtn">-</button>
+            <b id="qtyValueText" style="min-width:24px; text-align:center;">1</b>
+            <button type="button" class="qty-btn" id="qtyPlusBtn">+</button>
           </div>
+        </div>
 
-          <div class="qr-card">
-            <div class="qr-header">คิวอาร์โค้ดทรูมันนี่ (Fxxstx)</div>
-            <img id="qrImg" alt="คิวอาร์โค้ดทรูมันนี่" />
-            <div class="qr-meta">
-              <strong>สิรวิชญ์ มณีรัตน์</strong><br />
-              เบอร์: 064-282-6705<br />
-              ยอดโอน: <strong id="qrAmountText">0 บาท</strong>
-            </div>
+        <div class="wallet-banner">
+          <div style="font-size:0.84rem; color:#e2e8f0;">โอนเงินเข้าเบอร์ทรูมันนี่วอเลต</div>
+          <div class="wallet-phone-row">
+            <span class="wallet-number" id="walletPhone">0642826705</span>
+            <button type="button" class="copy-btn" id="copyPhoneBtn">คัดลอกเบอร์</button>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-header">คิวอาร์โค้ดทรูมันนี่ (Fxxstx)</div>
+          <img id="qrImg" alt="คิวอาร์โค้ดทรูมันนี่" />
+          <div class="qr-meta">
+            <strong>สิรวิชญ์ มณีรัตน์</strong><br />
+            เบอร์: 064-282-6705<br />
+            ยอดโอน: <strong id="qrAmountText">0 บาท</strong>
           </div>
         </div>
 
@@ -761,12 +941,47 @@
     const SELLER_FB_URL = "https://www.facebook.com/share/1CmgxFm2mn/";
     const PROMO_CODE = "FIRST";
     const DISCOUNT_RATE = 0.15;
-    const STORAGE_EMAIL_KEY = "fxxstx_user_email";
+
+    const STORAGE_ACCOUNTS_KEY = "fxxstx_accounts_v1";
+    const STORAGE_SESSION_KEY = "fxxstx_session_user_v1";
 
     const games = [
       { id: "ff", name: "Free Fire" },
       { id: "ffmax", name: "Free Fire MAX" }
     ];
+
+    function buildSvgGraphic(type, primary, secondary) {
+      if (type === "diamond") {
+        return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="32,6 54,24 32,58 10,24" fill="${primary}" fill-opacity="0.25" stroke="${primary}" stroke-width="2.5"/>
+          <polygon points="32,6 44,24 32,58 20,24" fill="${secondary}" fill-opacity="0.35"/>
+          <line x1="10" y1="24" x2="54" y2="24" stroke="${primary}" stroke-width="2"/>
+        </svg>`;
+      }
+      if (type === "pass") {
+        return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="14" width="48" height="36" rx="8" fill="${primary}" fill-opacity="0.22" stroke="${primary}" stroke-width="2.5"/>
+          <circle cx="22" cy="32" r="7" fill="${secondary}" fill-opacity="0.45" stroke="${secondary}" stroke-width="2"/>
+          <line x1="34" y1="26" x2="48" y2="26" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="34" y1="36" x2="44" y2="36" stroke="${secondary}" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (type === "emote") {
+        return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="16" r="6" fill="${secondary}" stroke="${primary}" stroke-width="2"/>
+          <path d="M22 27H42L38 42L43 56H36L32 45L28 56H21L26 42L22 27Z" fill="${primary}" fill-opacity="0.3" stroke="${primary}" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M22 29L13 21M42 29L51 20" stroke="${secondary}" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="32" cy="37" rx="15" ry="13" fill="${primary}" fill-opacity="0.25" stroke="${primary}" stroke-width="2.4"/>
+        <circle cx="21" cy="21" r="5" fill="${secondary}" fill-opacity="0.4" stroke="${secondary}" stroke-width="2"/>
+        <circle cx="43" cy="21" r="5" fill="${secondary}" fill-opacity="0.4" stroke="${secondary}" stroke-width="2"/>
+        <circle cx="27" cy="35" r="2.2" fill="#fff"/>
+        <circle cx="37" cy="35" r="2.2" fill="#fff"/>
+        <path d="M28 42C29.5 44.5 34.5 44.5 36 42" stroke="${secondary}" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`;
+    }
 
     const diamondList = [
       33, 68, 99, 101, 136, 172, 204, 205, 238, 240, 271, 273, 310, 343, 344,
@@ -777,50 +992,98 @@
       8792, 9197, 9541, 9887, 10249, 11094, 12895, 13947, 14792, 15482, 15844, 16593, 17645, 18490, 36980
     ];
 
-    const packs = diamondList.map(d => {
-      let icon = "💎";
-      if (d >= 8792) icon = "🔐";
-      else if (d >= 2183) icon = "📦";
-      else if (d >= 1065) icon = "🧰";
-      else if (d >= 517) icon = "💼";
-      else if (d >= 310) icon = "🧳";
-
-      return {
-        diamonds: d,
+    const catalogItems = [
+      ...diamondList.map(d => ({
+        id: `dm-${d}`,
+        category: "diamonds",
+        name: `${d.toLocaleString()} Diamonds`,
+        sub: "เติมเพชรเข้า UID",
         price: Math.max(1, Math.round((d * 10) / 33)),
-        icon: icon
-      };
-    });
+        svg: buildSvgGraphic("diamond", "#22d3ee", "#818cf8")
+      })),
+      { id: "pkg-booyah", category: "packages", name: "บูย่าห์พาส", sub: "Booyah Pass", price: 120, svg: buildSvgGraphic("pass", "#fbbf24", "#fb923c") },
+      { id: "pkg-w-mini", category: "packages", name: "สมาชิกเพชรมินิรายสัปดาห์", sub: "Weekly Lite", price: 35, svg: buildSvgGraphic("pass", "#38bdf8", "#22d3ee") },
+      { id: "pkg-w", category: "packages", name: "สมาชิกเพชรรายสัปดาห์", sub: "Weekly Pass", price: 75, svg: buildSvgGraphic("pass", "#818cf8", "#38bdf8") },
+      { id: "pkg-m", category: "packages", name: "สมาชิกเพชรรายเดือน", sub: "Monthly Pass", price: 249, svg: buildSvgGraphic("pass", "#fbbf24", "#34d399") },
+      { id: "pkg-lv6", category: "packages", name: "แพ็กเกจเติบโต เลเวล 6", sub: "ซื้อซ้ำรับ 33 เพชร", price: 15, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
+      { id: "pkg-lv10", category: "packages", name: "แพ็กเกจเติบโต เลเวล 10", sub: "ซื้อซ้ำรับ 68 เพชร", price: 25, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
+      { id: "pkg-lv15", category: "packages", name: "แพ็กเกจเติบโต เลเวล 15", sub: "ซื้อซ้ำรับ 68 เพชร", price: 25, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
+      { id: "pkg-lv20", category: "packages", name: "แพ็กเกจเติบโต เลเวล 20", sub: "ซื้อซ้ำรับ 68 เพชร", price: 25, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
+      { id: "pkg-lv25", category: "packages", name: "แพ็กเกจเติบโต เลเวล 25", sub: "ซื้อซ้ำรับ 68 เพชร", price: 25, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
+      { id: "pkg-lv30", category: "packages", name: "แพ็กเกจเติบโต เลเวล 30", sub: "ซื้อซ้ำรับ 101 เพชร", price: 35, svg: buildSvgGraphic("pass", "#a78bfa", "#fbbf24") },
+      { id: "pkg-rename", category: "packages", name: "บัตรเปลี่ยนชื่อ", sub: "ส่ง UID ให้ร้านทำรายการ", price: 39, svg: buildSvgGraphic("pass", "#fb923c", "#fbbf24") },
 
+      { id: "em-heart", category: "emotes", name: "I heart you 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 699 เพชร)", price: 212, svg: buildSvgGraphic("emote", "#fb7185", "#fbbf24") },
+      { id: "em-ridicule", category: "emotes", name: "Ridicule 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 299 เพชร)", price: 91, svg: buildSvgGraphic("emote", "#22d3ee", "#818cf8") },
+      { id: "em-lol", category: "emotes", name: "LOL 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 249 เพชร)", price: 75, svg: buildSvgGraphic("emote", "#fbbf24", "#22d3ee") },
+      { id: "em-greet", category: "emotes", name: "Greeting 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 299 เพชร)", price: 91, svg: buildSvgGraphic("emote", "#38bdf8", "#34d399") },
+      { id: "em-flower", category: "emotes", name: "Flower in love 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 699 เพชร)", price: 212, svg: buildSvgGraphic("emote", "#f472b6", "#fbbf24") },
+
+      ...[
+        "Mechanical", "Agent Hop", "Moony", "Robo", "Rockie", "Dreki", "Zasil",
+        "Night Panther", "Dr. Beanie", "Yeti", "Flash", "Sensei Tig", "Finn",
+        "Shiba", "Spirit Fox", "Beaston", "Panda", "Fang", "Mr. Waggor",
+        "Falco", "Ottero", "Kactus", "Arvon"
+      ].map((petName, idx) => ({
+        id: `pet-${idx}`,
+        category: "pets",
+        name: `${petName} 1 ชิ้น`,
+        sub: "สัตว์เลี้ยง",
+        price: petName === "Mechanical" ? 45 : 60,
+        svg: buildSvgGraphic("pet", idx % 2 === 0 ? "#34d399" : "#22d3ee", "#fbbf24")
+      }))
+    ];
+
+    let currentUser = JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY) || "null");
     let selectedGame = games[0];
-    let selectedPack = packs[0];
+    let activeCategory = "diamonds";
+    let selectedItem = catalogItems[0];
+    let quantity = 1;
     let searchQuery = "";
     let isDiscountApplied = false;
     let slipUploaded = false;
     let lastOrderId = "";
-    let loggedInEmail = localStorage.getItem(STORAGE_EMAIL_KEY) || "";
 
-    const emailInputEl = document.getElementById("emailInput");
-    const loginBtnEl = document.getElementById("loginBtn");
-    const logoutBtnEl = document.getElementById("logoutBtn");
-    const loginFormRowEl = document.getElementById("loginFormRow");
+    const headerAccountBtnEl = document.getElementById("headerAccountBtn");
+    const heroAuthBtnEl = document.getElementById("heroAuthBtn");
+    const heroShopBtnEl = document.getElementById("heroShopBtn");
+    const authCardEl = document.getElementById("authCard");
+    const shopCardEl = document.getElementById("shopCard");
+
+    const tabLoginBtnEl = document.getElementById("tabLoginBtn");
+    const tabRegisterBtnEl = document.getElementById("tabRegisterBtn");
+    const loginPanelEl = document.getElementById("loginPanel");
+    const registerPanelEl = document.getElementById("registerPanel");
+    const loginAccountInputEl = document.getElementById("loginAccountInput");
+    const loginPasswordInputEl = document.getElementById("loginPasswordInput");
+    const loginSubmitBtnEl = document.getElementById("loginSubmitBtn");
+    const regUsernameInputEl = document.getElementById("regUsernameInput");
+    const regEmailInputEl = document.getElementById("regEmailInput");
+    const regPasswordInputEl = document.getElementById("regPasswordInput");
+    const regConfirmPasswordInputEl = document.getElementById("regConfirmPasswordInput");
+    const registerSubmitBtnEl = document.getElementById("registerSubmitBtn");
+    const authFormsWrapperEl = document.getElementById("authFormsWrapper");
     const loggedInBoxEl = document.getElementById("loggedInBox");
-    const loggedEmailTextEl = document.getElementById("loggedEmailText");
+    const loggedUserTextEl = document.getElementById("loggedUserText");
+    const loggedEmailSubEl = document.getElementById("loggedEmailSub");
+    const logoutBtnEl = document.getElementById("logoutBtn");
     const authMsgEl = document.getElementById("authMsg");
 
     const gameListEl = document.getElementById("gameList");
-    const packListEl = document.getElementById("packList");
+    const uidInputEl = document.getElementById("uidInput");
     const promoInputEl = document.getElementById("promoInput");
     const applyPromoBtnEl = document.getElementById("applyPromoBtn");
     const promoMsgEl = document.getElementById("promoMsg");
-    const totalPriceEl = document.getElementById("totalPrice");
-    const totalOldPriceEl = document.getElementById("totalOldPrice");
-    const selectedInfoEl = document.getElementById("selectedInfo");
-    const uidInputEl = document.getElementById("uidInput");
+    const catTabBtns = document.querySelectorAll(".cat-tab-btn");
     const searchPackEl = document.getElementById("searchPack");
-    const orderBtnEl = document.getElementById("orderBtn");
+    const packListEl = document.getElementById("packList");
+    const itemCountTextEl = document.getElementById("itemCountText");
+
     const paymentBoxEl = document.getElementById("paymentBox");
     const orderSummaryTextEl = document.getElementById("orderSummaryText");
+    const qtyMinusBtnEl = document.getElementById("qtyMinusBtn");
+    const qtyPlusBtnEl = document.getElementById("qtyPlusBtn");
+    const qtyValueTextEl = document.getElementById("qtyValueText");
     const copyPhoneBtnEl = document.getElementById("copyPhoneBtn");
     const copyContactPhoneBtnEl = document.getElementById("copyContactPhoneBtn");
     const copyOrderMsgBtnEl = document.getElementById("copyOrderMsgBtn");
@@ -831,46 +1094,156 @@
     const confirmSlipBtnEl = document.getElementById("confirmSlipBtn");
     const statusBoxEl = document.getElementById("statusBox");
 
-    function renderAuthState() {
-      if (loggedInEmail) {
-        loginFormRowEl.style.display = "none";
-        loggedInBoxEl.style.display = "flex";
-        loggedEmailTextEl.textContent = loggedInEmail;
-      } else {
-        loginFormRowEl.style.display = "flex";
-        loggedInBoxEl.style.display = "none";
-        loggedEmailTextEl.textContent = "";
+    const selectedInfoEl = document.getElementById("selectedInfo");
+    const totalOldPriceEl = document.getElementById("totalOldPrice");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const orderBtnEl = document.getElementById("orderBtn");
+
+    function getAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_ACCOUNTS_KEY) || "[]");
+      } catch {
+        return [];
       }
     }
 
-    function handleLogin() {
-      const email = emailInputEl.value.trim();
-      if (!email || !email.includes("@") || !email.includes(".")) {
+    function saveAccounts(list) {
+      localStorage.setItem(STORAGE_ACCOUNTS_KEY, JSON.stringify(list));
+    }
+
+    function switchAuthTab(mode) {
+      if (mode === "login") {
+        tabLoginBtnEl.classList.add("active");
+        tabRegisterBtnEl.classList.remove("active");
+        loginPanelEl.style.display = "grid";
+        registerPanelEl.style.display = "none";
+      } else {
+        tabRegisterBtnEl.classList.add("active");
+        tabLoginBtnEl.classList.remove("active");
+        registerPanelEl.style.display = "grid";
+        loginPanelEl.style.display = "none";
+      }
+    }
+
+    tabLoginBtnEl.onclick = () => switchAuthTab("login");
+    tabRegisterBtnEl.onclick = () => switchAuthTab("register");
+
+    registerSubmitBtnEl.onclick = () => {
+      const username = regUsernameInputEl.value.trim();
+      const email = regEmailInputEl.value.trim();
+      const pass = regPasswordInputEl.value;
+      const confirmPass = regConfirmPasswordInputEl.value;
+
+      if (username.length < 3) {
         authMsgEl.className = "promo-msg promo-err";
-        authMsgEl.textContent = "กรุณากรอกอีเมลให้ถูกต้องครับ";
+        authMsgEl.textContent = "กรุณาตั้งชื่อผู้ใช้หรืออีเมลอย่างน้อย 3 ตัวอักษรครับ";
         return;
       }
-      loggedInEmail = email;
-      localStorage.setItem(STORAGE_EMAIL_KEY, loggedInEmail);
+      if (pass.length < 4) {
+        authMsgEl.className = "promo-msg promo-err";
+        authMsgEl.textContent = "กรุณาตั้งรหัสผ่านอย่างน้อย 4 ตัวอักษรครับ";
+        return;
+      }
+      if (pass !== confirmPass) {
+        authMsgEl.className = "promo-msg promo-err";
+        authMsgEl.textContent = "รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกันครับ";
+        return;
+      }
+
+      const accounts = getAccounts();
+      const exists = accounts.some(
+        a => a.username.toLowerCase() === username.toLowerCase() || (email && a.email.toLowerCase() === email.toLowerCase())
+      );
+      if (exists) {
+        authMsgEl.className = "promo-msg promo-err";
+        authMsgEl.textContent = "บัญชีนี้มีอยู่ในระบบแล้ว กรุณาลงชื่อเข้าใช้ครับ";
+        switchAuthTab("login");
+        loginAccountInputEl.value = username;
+        return;
+      }
+
+      accounts.push({ username, email, password: pass });
+      saveAccounts(accounts);
+
+      regPasswordInputEl.value = "";
+      regConfirmPasswordInputEl.value = "";
+      loginAccountInputEl.value = username;
+      loginPasswordInputEl.value = "";
+
+      switchAuthTab("login");
       authMsgEl.className = "promo-msg promo-ok";
-      authMsgEl.textContent = "ลงชื่อเข้าใช้ด้วยอีเมลเรียบร้อยแล้วครับ!";
+      authMsgEl.textContent = "สมัครบัญชีเสร็จสิ้นแล้วครับ กรุณากรอกรหัสผ่านเพื่อลงชื่อเข้าใช้";
+      loginPasswordInputEl.focus();
+    };
+
+    loginSubmitBtnEl.onclick = () => {
+      const accInput = loginAccountInputEl.value.trim();
+      const pass = loginPasswordInputEl.value;
+
+      if (!accInput || !pass) {
+        authMsgEl.className = "promo-msg promo-err";
+        authMsgEl.textContent = "กรุณากรอกชื่อผู้ใช้/อีเมล และรหัสผ่านครับ";
+        return;
+      }
+
+      const accounts = getAccounts();
+      const matched = accounts.find(
+        a => (a.username.toLowerCase() === accInput.toLowerCase() || (a.email && a.email.toLowerCase() === accInput.toLowerCase()))
+          && a.password === pass
+      );
+
+      if (!matched) {
+        authMsgEl.className = "promo-msg promo-err";
+        authMsgEl.textContent = "ชื่อผู้ใช้/อีเมล หรือรหัสผ่านไม่ถูกต้อง (หากยังไม่มีบัญชี ให้กดสมัครบัญชีใหม่ก่อนครับ)";
+        return;
+      }
+
+      currentUser = { username: matched.username, email: matched.email || "" };
+      localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(currentUser));
+      loginPasswordInputEl.value = "";
+      authMsgEl.className = "promo-msg promo-ok";
+      authMsgEl.textContent = `ยินดีต้อนรับ ${currentUser.username} ลงชื่อเข้าใช้เรียบร้อยแล้วครับ`;
       renderAuthState();
+    };
+
+    logoutBtnEl.onclick = () => {
+      currentUser = null;
+      localStorage.removeItem(STORAGE_SESSION_KEY);
+      paymentBoxEl.style.display = "none";
+      authMsgEl.className = "promo-msg";
+      authMsgEl.textContent = "ออกจากระบบแล้วครับ กรุณาลงชื่อเข้าใช้ก่อนสั่งซื้อ";
+      renderAuthState();
+    };
+
+    function renderAuthState() {
+      if (currentUser) {
+        authFormsWrapperEl.style.display = "none";
+        loggedInBoxEl.style.display = "flex";
+        loggedUserTextEl.textContent = currentUser.username;
+        loggedEmailSubEl.textContent = currentUser.email ? `อีเมล: ${currentUser.email}` : "สถานะ: สมาชิกพร้อมสั่งซื้อ";
+        headerAccountBtnEl.textContent = `👤 ${currentUser.username}`;
+        headerAccountBtnEl.classList.add("logged-in");
+      } else {
+        authFormsWrapperEl.style.display = "block";
+        loggedInBoxEl.style.display = "none";
+        headerAccountBtnEl.textContent = "สมัคร / เข้าสู่ระบบ";
+        headerAccountBtnEl.classList.remove("logged-in");
+      }
     }
 
-    loginBtnEl.onclick = handleLogin;
-    emailInputEl.onkeydown = (e) => {
-      if (e.key === "Enter") handleLogin();
-    };
-    logoutBtnEl.onclick = () => {
-      loggedInEmail = "";
-      localStorage.removeItem(STORAGE_EMAIL_KEY);
-      emailInputEl.value = "";
-      authMsgEl.className = "promo-msg";
-      authMsgEl.textContent = "ออกจากระบบแล้วครับ";
-      renderAuthState();
-    };
+    function scrollToAuth() {
+      authCardEl.scrollIntoView({ behavior: "smooth" });
+      if (!currentUser) {
+        switchAuthTab("register");
+        regUsernameInputEl.focus();
+      }
+    }
 
-    function getFinalPrice(basePrice) {
+    headerAccountBtnEl.onclick = scrollToAuth;
+    heroAuthBtnEl.onclick = scrollToAuth;
+    heroShopBtnEl.onclick = () => shopCardEl.scrollIntoView({ behavior: "smooth" });
+
+    function getUnitFinalPrice(basePrice) {
       if (!isDiscountApplied) return basePrice;
       return Math.max(1, Math.round(basePrice * (1 - DISCOUNT_RATE)));
     }
@@ -885,55 +1258,99 @@
         btn.onclick = () => {
           selectedGame = game;
           renderGames();
+          if (paymentBoxEl.style.display === "block") refreshPaymentBox();
         };
         gameListEl.appendChild(btn);
       });
     }
 
-    function renderPacks() {
+    function renderItems() {
       packListEl.innerHTML = "";
-      const filtered = packs.filter(p => p.diamonds.toString().includes(searchQuery));
+      const filtered = catalogItems.filter(item => {
+        const matchCat = item.category === activeCategory;
+        const q = searchQuery.toLowerCase();
+        const matchSearch = !q
+          || item.name.toLowerCase().includes(q)
+          || item.sub.toLowerCase().includes(q)
+          || item.price.toString().includes(q);
+        return matchCat && matchSearch;
+      });
 
-      filtered.forEach(pack => {
-        const finalPrice = getFinalPrice(pack.price);
+      itemCountTextEl.textContent = `แสดง ${filtered.length} รายการ`;
+
+      filtered.forEach(item => {
+        const unitFinal = getUnitFinalPrice(item.price);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "pack-btn" + (pack.diamonds === selectedPack.diamonds ? " active" : "");
+        btn.className = "pack-btn" + (item.id === selectedItem.id ? " active" : "");
         btn.innerHTML = `
-          <div class="tier-icon">${pack.icon}</div>
-          <div class="diamond-num">${pack.diamonds.toLocaleString()}</div>
-          <div class="diamond-label">Diamonds</div>
-          ${isDiscountApplied ? `<div class="old-price">${pack.price.toLocaleString()} บาท</div>` : ""}
-          <div class="pack-price">${finalPrice.toLocaleString()} บาท</div>
+          <div class="item-thumb">${item.svg}</div>
+          <div class="item-name">${item.name}</div>
+          <div class="item-sub">${item.sub}</div>
+          ${isDiscountApplied ? `<div class="old-price">${item.price.toLocaleString()} บาท</div>` : ""}
+          <div class="pack-price">${unitFinal.toLocaleString()} บาท</div>
         `;
         btn.onclick = () => {
-          selectedPack = pack;
-          renderPacks();
+          selectedItem = item;
+          quantity = 1;
+          renderItems();
           updateSummary();
         };
         packListEl.appendChild(btn);
       });
     }
 
+    catTabBtns.forEach(btn => {
+      btn.onclick = () => {
+        catTabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        const firstInCat = catalogItems.find(i => i.category === activeCategory);
+        if (firstInCat) {
+          selectedItem = firstInCat;
+          quantity = 1;
+        }
+        renderItems();
+        updateSummary();
+      };
+    });
+
     function updateSummary() {
-      const finalPrice = getFinalPrice(selectedPack.price);
-      selectedInfoEl.textContent = isDiscountApplied
-        ? `${selectedPack.diamonds.toLocaleString()} Diamonds (ส่วนลด 15%)`
-        : `${selectedPack.diamonds.toLocaleString()} Diamonds`;
+      const unitBase = selectedItem.price;
+      const unitFinal = getUnitFinalPrice(unitBase);
+      const totalBase = unitBase * quantity;
+      const totalFinal = unitFinal * quantity;
+
+      selectedInfoEl.textContent = `${selectedItem.name} × ${quantity}${isDiscountApplied ? " (ลด 15%)" : ""}`;
+      qtyValueTextEl.textContent = quantity;
 
       if (isDiscountApplied) {
         totalOldPriceEl.style.display = "inline";
-        totalOldPriceEl.textContent = `${selectedPack.price.toLocaleString()} บาท`;
+        totalOldPriceEl.textContent = `${totalBase.toLocaleString()} บาท`;
       } else {
         totalOldPriceEl.style.display = "none";
         totalOldPriceEl.textContent = "";
       }
-      totalPriceEl.textContent = `${finalPrice.toLocaleString()} บาท`;
+      totalPriceEl.textContent = `${totalFinal.toLocaleString()} บาท`;
 
       if (paymentBoxEl.style.display === "block") {
         refreshPaymentBox();
       }
     }
+
+    qtyMinusBtnEl.onclick = () => {
+      if (quantity > 1) {
+        quantity -= 1;
+        updateSummary();
+      }
+    };
+
+    qtyPlusBtnEl.onclick = () => {
+      if (quantity < 99) {
+        quantity += 1;
+        updateSummary();
+      }
+    };
 
     function applyPromoCode() {
       const code = promoInputEl.value.trim().toUpperCase();
@@ -941,39 +1358,21 @@
         isDiscountApplied = false;
         promoMsgEl.className = "promo-msg promo-err";
         promoMsgEl.textContent = "กรุณากรอกโค้ดส่วนลดก่อนครับ";
-        renderPacks();
+        renderItems();
         updateSummary();
         return;
       }
       if (code === PROMO_CODE) {
         isDiscountApplied = true;
         promoMsgEl.className = "promo-msg promo-ok";
-        promoMsgEl.textContent = "ใช้โค้ดส่วนลดสำเร็จ! ลดราคาเพชรลง 15% แล้ว";
+        promoMsgEl.textContent = "ใช้โค้ดส่วนลดสำเร็จ! ลดราคาสินค้าลง 15% แล้ว";
       } else {
         isDiscountApplied = false;
         promoMsgEl.className = "promo-msg promo-err";
         promoMsgEl.textContent = "โค้ดส่วนลดไม่ถูกต้องหรือหมดอายุ";
       }
-      renderPacks();
+      renderItems();
       updateSummary();
-    }
-
-    function refreshPaymentBox() {
-      const uid = uidInputEl.value.trim();
-      const finalPrice = getFinalPrice(selectedPack.price);
-      const discountNote = isDiscountApplied
-        ? ` <span style="color:#34d399;">(ลด 15% จาก ${selectedPack.price.toLocaleString()} บาท)</span>`
-        : "";
-      const emailLine = loggedInEmail ? `<br>อีเมลผู้ซื้อ: <b>${loggedInEmail}</b>` : "";
-
-      orderSummaryTextEl.innerHTML = `
-        เกม: <b>${selectedGame.name}</b> | UID: <code>${uid}</code>${emailLine}<br>
-        แพ็กเกจ: <b>${selectedPack.diamonds.toLocaleString()} Diamonds</b> — ยอดโอน: <b style="color:#fbbf24;">${finalPrice.toLocaleString()} บาท</b>${discountNote}
-      `;
-
-      const payload = `TrueMoney|${WALLET_PHONE}|${ACCOUNT_NAME}|${finalPrice}`;
-      qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(payload)}`;
-      qrAmountTextEl.textContent = `${finalPrice.toLocaleString()} บาท`;
     }
 
     applyPromoBtnEl.onclick = applyPromoCode;
@@ -983,10 +1382,36 @@
 
     searchPackEl.oninput = (e) => {
       searchQuery = e.target.value.trim();
-      renderPacks();
+      renderItems();
     };
 
+    function refreshPaymentBox() {
+      const uid = uidInputEl.value.trim();
+      const totalFinal = getUnitFinalPrice(selectedItem.price) * quantity;
+      const totalBase = selectedItem.price * quantity;
+      const discountNote = isDiscountApplied
+        ? ` <span style="color:#34d399;">(ลด 15% จาก ${totalBase.toLocaleString()} บาท)</span>`
+        : "";
+      const userLine = currentUser
+        ? `<br>บัญชีผู้ซื้อ: <b>${currentUser.username}</b>${currentUser.email ? ` (${currentUser.email})` : ""}`
+        : "";
+
+      orderSummaryTextEl.innerHTML = `
+        เกม: <b>${selectedGame.name}</b> | UID: <code>${uid}</code>${userLine}<br>
+        สินค้า: <b>${selectedItem.name}</b> × <b>${quantity}</b> — ยอดโอน: <b style="color:#fbbf24;">${totalFinal.toLocaleString()} บาท</b>${discountNote}
+      `;
+
+      const payload = `TrueMoney|${WALLET_PHONE}|${ACCOUNT_NAME}|${totalFinal}`;
+      qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(payload)}`;
+      qrAmountTextEl.textContent = `${totalFinal.toLocaleString()} บาท`;
+    }
+
     orderBtnEl.onclick = () => {
+      if (!currentUser) {
+        alert("กรุณาสมัครบัญชีและลงชื่อเข้าใช้ก่อนไปหน้าชำระเงินครับ");
+        scrollToAuth();
+        return;
+      }
       const uid = uidInputEl.value.trim();
       if (!uid) {
         alert("กรุณากรอก UID ผู้เล่นก่อนไปหน้าชำระเงินครับ");
@@ -1016,10 +1441,10 @@
 
     function buildOrderMessage() {
       const uid = uidInputEl.value.trim() || "(ยังไม่ได้กรอก UID)";
-      const finalPrice = getFinalPrice(selectedPack.price);
+      const totalFinal = getUnitFinalPrice(selectedItem.price) * quantity;
       const orderLine = lastOrderId ? `เลขออเดอร์: ${lastOrderId}\n` : "";
-      const emailLine = loggedInEmail ? `อีเมล: ${loggedInEmail}\n` : "";
-      return `แจ้งเติมเกมร้าน Fxxstx\n${orderLine}${emailLine}เกม: ${selectedGame.name}\nUID: ${uid}\nแพ็กเกจ: ${selectedPack.diamonds.toLocaleString()} Diamonds\nช่องทางชำระ: โอนวอเลต / สแกน QR\nยอดโอน: ${finalPrice.toLocaleString()} บาท\n(แนบสลิปในแชทครับ)`;
+      const userLine = currentUser ? `บัญชีผู้ซื้อ: ${currentUser.username}\n` : "";
+      return `แจ้งเติมเกมร้าน Fxxstx\n${orderLine}${userLine}เกม: ${selectedGame.name}\nUID: ${uid}\nรายการ: ${selectedItem.name} × ${quantity}\nช่องทางชำระ: โอนวอเลต / สแกน QR\nยอดโอน: ${totalFinal.toLocaleString()} บาท\n(แนบสลิปในแชทครับ)`;
     }
 
     copyOrderMsgBtnEl.onclick = async () => {
@@ -1067,23 +1492,30 @@
     }
 
     confirmSlipBtnEl.onclick = async () => {
+      if (!currentUser) {
+        alert("กรุณาลงชื่อเข้าใช้ก่อนแจ้งโอนเงินครับ");
+        scrollToAuth();
+        return;
+      }
       const uid = uidInputEl.value.trim();
-
       if (!slipUploaded) {
         alert("กรุณาเลือกรูปสลิปโอนเงินก่อนแจ้งโอนครับ");
         return;
       }
 
-      const finalPrice = getFinalPrice(selectedPack.price);
+      const totalFinal = getUnitFinalPrice(selectedItem.price) * quantity;
       lastOrderId = "FX" + Math.floor(100000 + Math.random() * 900000);
 
       await sendOrderToSheet({
         orderId: lastOrderId,
-        email: loggedInEmail || "-",
+        email: currentUser.email || currentUser.username,
+        username: currentUser.username,
         game: selectedGame.name,
         uid: uid,
-        diamonds: selectedPack.diamonds,
-        price: finalPrice,
+        category: activeCategory,
+        itemName: `${selectedItem.name} × ${quantity}`,
+        diamonds: selectedItem.name,
+        price: totalFinal,
         discount: isDiscountApplied ? "15% (FIRST)" : "ไม่ได้ใช้โค้ด",
         payMethod: "โอนวอเลต / สแกน QR"
       });
@@ -1092,9 +1524,9 @@
       statusBoxEl.innerHTML = `
         <strong>ส่งข้อมูลแจ้งโอนเรียบร้อยแล้ว!</strong><br>
         เลขออเดอร์: <code>${lastOrderId}</code><br>
-        ${loggedInEmail ? `อีเมลผู้ซื้อ: <b>${loggedInEmail}</b><br>` : ""}
+        บัญชีผู้ซื้อ: <b>${currentUser.username}</b>${currentUser.email ? ` (${currentUser.email})` : ""}<br>
         ช่องทางรับเงิน: วอเลต <b>${WALLET_PHONE}</b> (${ACCOUNT_NAME})<br>
-        รายละเอียด: <b>${selectedGame.name}</b> | UID <code>${uid}</code> | <b>${selectedPack.diamonds.toLocaleString()} Diamonds</b> — ยอดโอน <b>${finalPrice.toLocaleString()} บาท</b>${isDiscountApplied ? " (ใช้โค้ดส่วนลด 15%)" : ""}<br>
+        รายละเอียด: <b>${selectedGame.name}</b> | UID <code>${uid}</code> | <b>${selectedItem.name} × ${quantity}</b> — ยอดโอน <b>${totalFinal.toLocaleString()} บาท</b>${isDiscountApplied ? " (ใช้โค้ดส่วนลด 15%)" : ""}<br>
         <button type="button" class="send-uid-btn" id="copyAndGoFbBtn">คัดลอก UID + ข้อมูลออเดอร์ แล้วไปส่งให้ผู้ขายใน Facebook</button>
       `;
 
@@ -1115,7 +1547,7 @@
 
     renderAuthState();
     renderGames();
-    renderPacks();
+    renderItems();
     updateSummary();
   </script>
 </body>
