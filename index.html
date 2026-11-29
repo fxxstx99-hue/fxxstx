@@ -3,7 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
   <title>Fxxstx - ศูนย์รวมเติมเกม & ไอเทมออนไลน์</title>
+  <meta name="description" content="Fxxstx ศูนย์รวมเติมเพชร แพ็กเกจ สมาชิก ท่าเต้น และสัตว์เลี้ยง ปลอดภัย ทำรายการไว ดูแลทุกออเดอร์" />
+
+  <!-- Open Graph สำหรับแสดงรูปปก ชื่อ และคำอธิบายเวลาส่งลิงก์ใน Messenger / IG / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fxxstx Store" />
+  <meta property="og:url" content="https://fxxstx99-hue.github.io/fxxstx/" />
+  <meta property="og:title" content="Fxxstx - ศูนย์รวมเติมเกม & ไอเทมออนไลน์" />
+  <meta property="og:description" content="เติมเพชร แพ็กเกจ สมาชิก ท่าเต้น และสัตว์เลี้ยง ปลอดภัย ทำรายการไว ดูแลทุกออเดอร์" />
+  <meta property="og:image" content="https://fxxstx99-hue.github.io/fxxstx/og-cover.png" />
+  <meta property="og:image:secure_url" content="https://fxxstx99-hue.github.io/fxxstx/og-cover.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / Link Card Fallback -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fxxstx - ศูนย์รวมเติมเกม & ไอเทมออนไลน์" />
+  <meta name="twitter:description" content="เติมเพชร แพ็กเกจ สมาชิก ท่าเต้น และสัตว์เลี้ยง ปลอดภัย ทำรายการไว ดูแลทุกออเดอร์" />
+  <meta name="twitter:image" content="https://fxxstx99-hue.github.io/fxxstx/og-cover.png" />
+
   <style>
     :root {
       --bg-main: #040712;
@@ -20,11 +44,13 @@
       --text-muted: #94a3b8;
       --border: rgba(56, 189, 248, 0.28);
     }
+
     * {
       box-sizing: border-box;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
+
     body {
       margin: 0;
       background-color: var(--bg-main);
@@ -35,7 +61,7 @@
         linear-gradient(90deg, rgba(129, 140, 248, 0.05) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
       color: var(--text-main);
-      padding-bottom: 132px;
+      padding-bottom: 140px;
       min-height: 100vh;
     }
 
@@ -43,14 +69,17 @@
       0% { transform: translateX(-120%) skewX(-22deg); }
       100% { transform: translateX(260%) skewX(-22deg); }
     }
+
     @keyframes fxxstxFloat {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-4px); }
     }
+
     @keyframes fxxstxBorderGlow {
       0% { background-position: 0% 50%; }
       100% { background-position: 250% 50%; }
     }
+
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.35); opacity: 0.65; }
@@ -69,11 +98,13 @@
       top: 0;
       z-index: 40;
     }
+
     .header-left {
       display: flex;
       align-items: center;
       gap: 10px;
     }
+
     .hamburger-btn {
       width: 38px;
       height: 38px;
@@ -88,6 +119,7 @@
       align-items: center;
       justify-content: center;
     }
+
     .logo {
       font-size: 1.45rem;
       font-weight: 900;
@@ -98,11 +130,15 @@
       -webkit-text-fill-color: transparent;
       animation: fxxstxBorderGlow 5s linear infinite;
     }
+
     .header-right {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
+
     .badge-rate {
       display: inline-flex;
       align-items: center;
@@ -115,6 +151,7 @@
       font-weight: 800;
       white-space: nowrap;
     }
+
     .live-dot {
       width: 7px;
       height: 7px;
@@ -123,6 +160,7 @@
       box-shadow: 0 0 8px var(--green);
       animation: pulseDot 1.6s infinite;
     }
+
     .account-pill-btn {
       background: linear-gradient(135deg, #1e293b, #0f172a);
       color: #e2e8f0;
@@ -134,9 +172,22 @@
       cursor: pointer;
       white-space: nowrap;
     }
+
     .account-pill-btn.logged-in {
       border-color: rgba(52, 211, 153, 0.7);
       color: #6ee7b7;
+    }
+
+    .cart-pill-btn {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(251, 146, 60, 0.22));
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .popup-backdrop {
@@ -150,19 +201,24 @@
       justify-content: center;
       padding: 16px;
     }
+
     .popup-backdrop.show {
       display: flex;
     }
+
     .popup-card {
       position: relative;
       width: 100%;
-      max-width: 410px;
+      max-width: 430px;
       border-radius: 20px;
       border: 1.5px solid rgba(34, 211, 238, 0.6);
       background: linear-gradient(155deg, rgba(16, 26, 56, 0.98), rgba(10, 15, 34, 0.98));
-      padding: 18px 16px 14px 16px;
+      padding: 18px 16px 16px 16px;
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75), 0 0 28px rgba(34, 211, 238, 0.25);
+      max-height: 88vh;
+      overflow-y: auto;
     }
+
     .popup-close-x {
       position: absolute;
       top: 12px;
@@ -180,6 +236,7 @@
       align-items: center;
       justify-content: center;
     }
+
     .popup-banner-box {
       border-radius: 14px;
       border: 1px solid rgba(129, 140, 248, 0.45);
@@ -189,6 +246,7 @@
       margin-top: 8px;
       margin-bottom: 14px;
     }
+
     .popup-brand-tag {
       display: inline-block;
       font-size: 0.72rem;
@@ -200,24 +258,28 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
+
     .popup-title {
       margin: 0 0 6px 0;
       font-size: 1.25rem;
       font-weight: 900;
       color: #fff;
     }
+
     .popup-desc {
       margin: 0;
       font-size: 0.86rem;
       color: #cbd5e1;
       line-height: 1.5;
     }
+
     .popup-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
+
     .popup-snooze-label {
       display: inline-flex;
       align-items: center;
@@ -227,6 +289,7 @@
       cursor: pointer;
       user-select: none;
     }
+
     .popup-close-btn {
       background: linear-gradient(135deg, #10b981, #059669);
       color: #04130d;
@@ -245,16 +308,18 @@
       z-index: 70;
       display: none;
     }
+
     .drawer-backdrop.show {
       display: block;
     }
+
     .drawer-panel {
       position: fixed;
       top: 0;
       left: 0;
       bottom: 0;
-      width: 280px;
-      max-width: 82vw;
+      width: 285px;
+      max-width: 84vw;
       background: #070c1b;
       border-right: 1.5px solid rgba(34, 211, 238, 0.45);
       z-index: 75;
@@ -266,9 +331,11 @@
       padding: 14px 12px 24px 12px;
       box-shadow: 12px 0 36px rgba(0, 0, 0, 0.75);
     }
+
     .drawer-panel.open {
       transform: translateX(0);
     }
+
     .drawer-top {
       display: flex;
       align-items: center;
@@ -277,6 +344,7 @@
       margin-bottom: 10px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.2);
     }
+
     .drawer-item-btn {
       width: 100%;
       background: transparent;
@@ -294,10 +362,12 @@
       gap: 8px;
       margin-bottom: 4px;
     }
+
     .drawer-item-btn:hover {
       background: rgba(34, 211, 238, 0.12);
       border-color: rgba(34, 211, 238, 0.35);
     }
+
     .drawer-pill-tag {
       background: rgba(251, 113, 133, 0.2);
       border: 1px solid rgba(251, 113, 133, 0.5);
@@ -306,6 +376,7 @@
       padding: 2px 7px;
       border-radius: 999px;
     }
+
     .drawer-user-box {
       margin-top: 12px;
       padding: 12px;
@@ -319,12 +390,13 @@
       display: none;
       margin-bottom: 14px;
     }
+
     .info-modal-card.show {
       display: block;
     }
 
     .container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 14px auto;
       padding: 0 12px;
     }
@@ -341,6 +413,7 @@
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(34, 211, 238, 0.16);
       animation: fxxstxFloat 4.2s ease-in-out infinite;
     }
+
     .hero-cover::before {
       content: "";
       position: absolute;
@@ -352,6 +425,7 @@
       background-size: 250% auto;
       animation: fxxstxBorderGlow 4s linear infinite;
     }
+
     .hero-cover::after {
       content: "";
       position: absolute;
@@ -363,6 +437,7 @@
       animation: fxxstxScanline 4.8s ease-in-out infinite;
       pointer-events: none;
     }
+
     .hero-tag {
       display: inline-block;
       font-size: 0.74rem;
@@ -376,6 +451,7 @@
       position: relative;
       z-index: 1;
     }
+
     .hero-title {
       margin: 0 0 6px 0;
       font-size: 1.38rem;
@@ -384,15 +460,17 @@
       position: relative;
       z-index: 1;
     }
+
     .hero-desc {
       margin: 0;
       font-size: 0.88rem;
       color: #cbd5e1;
       line-height: 1.5;
-      max-width: 580px;
+      max-width: 600px;
       position: relative;
       z-index: 1;
     }
+
     .hero-actions {
       display: flex;
       gap: 8px;
@@ -401,6 +479,7 @@
       position: relative;
       z-index: 1;
     }
+
     .hero-btn-primary {
       background: linear-gradient(135deg, #06b6d4, #6366f1);
       color: #fff;
@@ -411,6 +490,7 @@
       font-weight: 800;
       cursor: pointer;
     }
+
     .hero-btn-secondary {
       background: rgba(15, 23, 42, 0.85);
       color: var(--cyan);
@@ -422,12 +502,85 @@
       cursor: pointer;
     }
 
+    .live-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-banner-card {
+      background: linear-gradient(145deg, rgba(16, 26, 56, 0.95), rgba(10, 17, 36, 0.95));
+      border: 1.5px solid rgba(34, 211, 238, 0.42);
+      border-radius: 15px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .stat-banner-card.orders-accent {
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--cyan);
+      line-height: 1.1;
+    }
+
+    .stat-banner-card.orders-accent .stat-value {
+      color: var(--gold);
+    }
+
+    .stat-unit {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      margin-left: 3px;
+    }
+
+    .stat-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .stat-banner-card.orders-accent .stat-icon-box {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
     .trust-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-bottom: 14px;
     }
+
+    @media (max-width: 600px) {
+      .trust-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     .trust-pill {
       background: var(--bg-card);
       border: 1px solid rgba(34, 211, 238, 0.3);
@@ -438,6 +591,7 @@
       font-weight: 800;
       color: #e2e8f0;
     }
+
     .trust-pill span {
       display: block;
       font-size: 1.05rem;
@@ -455,6 +609,7 @@
       margin-bottom: 14px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
+
     .card::before {
       content: "";
       position: absolute;
@@ -466,6 +621,7 @@
       background-size: 250% auto;
       animation: fxxstxBorderGlow 5s linear infinite;
     }
+
     .step-title {
       display: flex;
       align-items: center;
@@ -474,12 +630,15 @@
       margin: 0 0 12px 0;
       font-size: 1.02rem;
       font-weight: 800;
+      flex-wrap: wrap;
     }
+
     .step-left {
       display: flex;
       align-items: center;
       gap: 10px;
     }
+
     .step-num {
       background: linear-gradient(135deg, #22d3ee, #6366f1);
       color: #050814;
@@ -500,6 +659,7 @@
       gap: 8px;
       margin-bottom: 12px;
     }
+
     .auth-tab-btn {
       background: var(--bg-item);
       border: 1.5px solid rgba(148, 163, 184, 0.25);
@@ -510,15 +670,18 @@
       font-weight: 800;
       cursor: pointer;
     }
+
     .auth-tab-btn.active {
       border-color: var(--cyan);
       background: rgba(34, 211, 238, 0.18);
       color: #fff;
     }
+
     .auth-stack {
       display: grid;
       gap: 9px;
     }
+
     .user-badge-box {
       display: none;
       align-items: center;
@@ -537,6 +700,7 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
+
     .game-btn {
       background: var(--bg-item);
       border: 1.5px solid rgba(148, 163, 184, 0.25);
@@ -547,13 +711,18 @@
       font-weight: 800;
       text-align: center;
     }
+
     .game-btn.active {
       border-color: var(--cyan);
       background: rgba(34, 211, 238, 0.22);
       box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
     }
 
-    input[type="text"], input[type="email"], input[type="password"], input[type="search"] {
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="search"],
+    select {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
@@ -563,7 +732,9 @@
       font-size: 0.95rem;
       outline: none;
     }
-    input:focus {
+
+    input:focus,
+    select:focus {
       border-color: var(--cyan);
       box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
     }
@@ -572,6 +743,7 @@
       display: flex;
       gap: 8px;
     }
+
     .promo-btn {
       background: linear-gradient(135deg, #06b6d4, #6366f1);
       color: #fff;
@@ -583,12 +755,14 @@
       cursor: pointer;
       white-space: nowrap;
     }
+
     .promo-msg {
       margin-top: 8px;
       font-size: 0.85rem;
       font-weight: 700;
       min-height: 18px;
     }
+
     .promo-ok { color: var(--green); }
     .promo-err { color: var(--red); }
 
@@ -602,9 +776,11 @@
       padding: 2px 2px 10px 2px;
       margin-bottom: 8px;
     }
+
     .cat-scroll-wrap::-webkit-scrollbar {
       display: none;
     }
+
     .cat-pill-btn {
       flex: 0 0 auto;
       display: inline-flex;
@@ -620,12 +796,14 @@
       cursor: pointer;
       white-space: nowrap;
     }
+
     .cat-pill-btn.active {
       border-color: var(--cyan);
       background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(99, 102, 241, 0.26));
       color: #ffffff;
       box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
     }
+
     .cat-badge-num {
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.35);
@@ -635,6 +813,7 @@
       padding: 1px 7px;
       border-radius: 999px;
     }
+
     .cat-hint-bar {
       display: flex;
       align-items: center;
@@ -643,17 +822,33 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
-    .search-box { margin-bottom: 12px; }
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .pack-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
+
     @media (min-width: 640px) {
-      .pack-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .pack-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
     }
 
     .pack-btn {
@@ -671,15 +866,18 @@
       gap: 6px;
       transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
+
     .pack-btn:hover {
       border-color: rgba(34, 211, 238, 0.65);
       transform: translateY(-2px);
     }
+
     .pack-btn.active {
       border-color: var(--cyan);
       background: linear-gradient(160deg, rgba(6, 182, 212, 0.34), rgba(79, 70, 229, 0.28));
       box-shadow: 0 0 22px rgba(34, 211, 238, 0.42);
     }
+
     .item-thumb {
       width: 100%;
       height: 76px;
@@ -691,26 +889,31 @@
       justify-content: center;
       overflow: hidden;
     }
+
     .item-thumb svg {
       width: 64px;
       height: 64px;
     }
+
     .item-name {
       font-size: 0.9rem;
       font-weight: 900;
       color: #fff;
       line-height: 1.25;
     }
+
     .item-sub {
       font-size: 0.72rem;
       color: var(--text-muted);
       line-height: 1.25;
     }
+
     .old-price {
       font-size: 0.72rem;
       color: var(--text-muted);
       text-decoration: line-through;
     }
+
     .pack-price {
       background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(251, 146, 60, 0.18));
       border: 1px solid rgba(251, 191, 36, 0.5);
@@ -722,6 +925,76 @@
       width: 100%;
     }
 
+    .quick-add-btn {
+      width: 100%;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--cyan);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .quick-add-btn:hover {
+      background: rgba(34, 211, 238, 0.26);
+      color: #fff;
+    }
+
+    .cart-panel-card {
+      margin-top: 14px;
+      background: rgba(9, 16, 36, 0.95);
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      border-radius: 15px;
+      padding: 14px;
+    }
+
+    .cart-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-item);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 11px;
+      padding: 10px 12px;
+      flex-wrap: wrap;
+    }
+
+    .cart-row-info {
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+
+    .cart-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-action-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-action-btn.danger {
+      border-color: rgba(251, 113, 133, 0.5);
+      color: #fda4af;
+    }
+
     .payment-box {
       margin-top: 14px;
       background: rgba(7, 12, 26, 0.96);
@@ -730,6 +1003,7 @@
       padding: 16px;
       display: none;
     }
+
     .qty-row {
       display: flex;
       align-items: center;
@@ -741,11 +1015,13 @@
       padding: 10px 12px;
       margin-bottom: 12px;
     }
+
     .qty-controls {
       display: flex;
       align-items: center;
       gap: 10px;
     }
+
     .qty-btn {
       width: 32px;
       height: 32px;
@@ -757,6 +1033,7 @@
       font-weight: 900;
       cursor: pointer;
     }
+
     .wallet-banner {
       background: linear-gradient(90deg, rgba(249, 115, 22, 0.26), rgba(251, 191, 36, 0.16));
       border: 1px solid rgba(251, 146, 60, 0.55);
@@ -764,6 +1041,7 @@
       padding: 12px;
       margin-bottom: 14px;
     }
+
     .wallet-phone-row {
       display: flex;
       align-items: center;
@@ -772,12 +1050,14 @@
       margin-top: 8px;
       flex-wrap: wrap;
     }
+
     .wallet-number {
       font-size: 1.2rem;
       font-weight: 900;
       color: #fb923c;
       letter-spacing: 0.6px;
     }
+
     .copy-btn {
       background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(51, 65, 85, 0.95));
       color: #fff;
@@ -788,6 +1068,7 @@
       font-weight: 700;
       cursor: pointer;
     }
+
     .qr-card {
       background: #ffffff;
       color: #0f172a;
@@ -797,12 +1078,14 @@
       max-width: 260px;
       margin: 0 auto 14px auto;
     }
+
     .qr-header {
       font-weight: 800;
       color: #ea580c;
       font-size: 0.95rem;
       margin-bottom: 8px;
     }
+
     .qr-card img {
       width: 190px;
       height: 190px;
@@ -810,16 +1093,19 @@
       margin: 0 auto 8px auto;
       border-radius: 8px;
     }
+
     .qr-meta {
       font-size: 0.82rem;
       color: #334155;
       line-height: 1.4;
     }
+
     .slip-area {
       margin-top: 12px;
       padding-top: 12px;
       border-top: 1px dashed rgba(148, 163, 184, 0.3);
     }
+
     .slip-preview {
       margin-top: 10px;
       max-width: 240px;
@@ -827,6 +1113,7 @@
       border: 1px solid var(--border);
       display: none;
     }
+
     .confirm-slip-btn {
       margin-top: 12px;
       width: 100%;
@@ -839,6 +1126,7 @@
       font-weight: 900;
       cursor: pointer;
     }
+
     .status-box {
       margin-top: 12px;
       padding: 12px 14px;
@@ -850,6 +1138,7 @@
       line-height: 1.5;
       display: none;
     }
+
     .send-uid-btn {
       margin-top: 10px;
       display: inline-flex;
@@ -871,19 +1160,25 @@
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(34, 211, 238, 0.12));
       border: 1px solid rgba(34, 211, 238, 0.5);
     }
+
     .contact-text {
       margin: 0 0 12px 0;
       font-size: 0.92rem;
       color: #e2e8f0;
     }
+
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
     }
+
     @media (min-width: 640px) {
-      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
+
     .contact-btn {
       display: inline-flex;
       align-items: center;
@@ -897,6 +1192,7 @@
       font-size: 0.95rem;
       font-weight: 800;
     }
+
     .contact-sub-btn {
       display: flex;
       align-items: center;
@@ -921,27 +1217,52 @@
       padding: 12px 16px;
       z-index: 30;
     }
+
     .floating-inner {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    .total-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
-    .total-row { display: flex; align-items: baseline; gap: 8px; }
-    .total-old { font-size: 0.88rem; color: var(--text-muted); text-decoration: line-through; display: none; }
+
+    .total-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .total-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .total-old {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      display: none;
+    }
+
     .total-val {
       font-size: 1.4rem;
       font-weight: 900;
       color: var(--gold);
     }
+
+    .floating-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .submit-btn {
       background: linear-gradient(135deg, #06b6d4, #6366f1);
       color: #fff;
       border: 1px solid rgba(165, 243, 252, 0.55);
-      padding: 13px 20px;
+      padding: 13px 18px;
       border-radius: 12px;
       font-size: 0.95rem;
       font-weight: 900;
@@ -959,7 +1280,7 @@
         <div class="popup-brand-tag">FXXSTX STORE • ประกาศสำคัญ</div>
         <h3 class="popup-title">ยินดีต้อนรับสู่ร้าน Fxxstx</h3>
         <p class="popup-desc">
-          เติมเพชร แพ็กเกจ ท่าเต้น และสัตว์เลี้ยง ดูแลทุกออเดอร์ตลอด 24 ชม.
+          เติมเพชร แพ็กเกจ ท่าเต้น และสัตว์เลี้ยง เลือกได้ทั้งแบบชิ้นเดียวหรือใส่ตะกร้าหลายรายการ
           กรุณาสมัครบัญชีและลงชื่อเข้าใช้ก่อนสั่งซื้อทุกครั้งครับ
         </p>
       </div>
@@ -983,6 +1304,7 @@
 
     <button type="button" class="drawer-item-btn" data-menu="home">🏠 หน้าหลัก</button>
     <button type="button" class="drawer-item-btn" data-menu="shop">🛍️ ร้านค้า</button>
+    <button type="button" class="drawer-item-btn" data-menu="cart">🧺 ตะกร้าสินค้า <span class="drawer-pill-tag" id="drawerCartCount">0</span></button>
     <button type="button" class="drawer-item-btn" data-menu="refer">👥 แนะนำเพื่อน <span class="drawer-pill-tag">5% คอมมิชชัน</span></button>
     <button type="button" class="drawer-item-btn" data-menu="orders">🕒 คำสั่งซื้อของฉัน</button>
     <button type="button" class="drawer-item-btn" data-menu="rank">🏆 จัดอันดับยอดเติม</button>
@@ -1005,6 +1327,7 @@
     </div>
     <div class="header-right">
       <div class="badge-rate"><span class="live-dot"></span>พร้อมบริการ</div>
+      <button type="button" class="cart-pill-btn" id="headerCartBtn">🧺 ตะกร้า (<span id="headerCartCount">0</span>)</button>
       <button type="button" class="account-pill-btn" id="headerAccountBtn">สมัคร / เข้าสู่ระบบ</button>
     </div>
   </header>
@@ -1022,7 +1345,7 @@
       <div class="hero-tag">FXXSTX OFFICIAL STORE • ระบบอัตโนมัติ</div>
       <h1 class="hero-title">เติมเพชร แพ็กเกจ ท่าเต้น และสัตว์เลี้ยง Fxxstx</h1>
       <p class="hero-desc">
-        สมัครบัญชีและลงชื่อเข้าใช้ก่อนทำรายการ เลื่อนเลือกหมวดหมู่สินค้าที่ต้องการ กรอก UID แล้วชำระเงินผ่าน TrueMoney Wallet ได้ทันที
+        สมัครบัญชีและลงชื่อเข้าใช้ก่อนทำรายการ เลือกซื้อรายชิ้นหรือเพิ่มหลายรายการลงตะกร้า กรอก UID แล้วชำระเงินผ่าน TrueMoney Wallet ได้ทันที
       </p>
       <div class="hero-actions">
         <button type="button" class="hero-btn-primary" id="heroAuthBtn">สมัครบัญชี / ลงชื่อเข้าใช้</button>
@@ -1031,9 +1354,27 @@
       </div>
     </section>
 
+    <div class="live-stats-grid" id="liveStatsStrip">
+      <div class="stat-banner-card">
+        <div>
+          <div class="stat-label">ผู้ใช้งานทั้งหมด</div>
+          <div class="stat-value"><span id="statUsersCount">0</span><span class="stat-unit">คน</span></div>
+        </div>
+        <div class="stat-icon-box">👥</div>
+      </div>
+      <div class="stat-banner-card orders-accent">
+        <div>
+          <div class="stat-label">ซื้อแล้วทั้งหมด</div>
+          <div class="stat-value"><span id="statOrdersCount">0</span><span class="stat-unit">คน</span></div>
+        </div>
+        <div class="stat-icon-box">🛒</div>
+      </div>
+    </div>
+
     <div class="trust-strip">
       <div class="trust-pill"><span>🛡️</span>ปลอดภัย</div>
       <div class="trust-pill"><span>⚡</span>ทำรายการไว</div>
+      <div class="trust-pill"><span>🧺</span>รองรับตะกร้าหลายชิ้น</div>
       <div class="trust-pill"><span>💬</span>ดูแลทุกออเดอร์</div>
     </div>
 
@@ -1090,13 +1431,20 @@
 
     <div class="card">
       <h2 class="step-title">
-        <span class="step-left"><span class="step-num">3</span> โค้ดส่วนลด</span>
+        <span class="step-left"><span class="step-num">3</span> โค้ดส่วนลด & โค้ดแนะนำเพื่อน</span>
       </h2>
       <div class="promo-row">
-        <input type="text" id="promoInput" placeholder="กรอกโค้ดส่วนลด" />
+        <input type="text" id="promoInput" placeholder="กรอกโค้ดส่วนลด (เช่น FX0001)" />
         <button type="button" class="promo-btn" id="applyPromoBtn">ใช้โค้ด</button>
       </div>
       <div class="promo-msg" id="promoMsg"></div>
+
+      <div style="margin-top:12px; padding-top:12px; border-top:1px dashed rgba(148,163,184,0.22);">
+        <div style="font-size:0.84rem; font-weight:800; color:#cbd5e1; margin-bottom:6px;">
+          โค้ดผู้แนะนำ (ถ้ามี — ไม่บังคับ)
+        </div>
+        <input type="text" id="referralInput" placeholder="กรอกโค้ดผู้แนะนำ เช่น FX-PLAYER1" />
+      </div>
     </div>
 
     <div class="card" id="shopCard">
@@ -1125,18 +1473,35 @@
         <b id="activeCatTitle" style="color:var(--cyan);">เพชร</b>
       </div>
 
-      <div class="search-box">
+      <div class="filter-toolbar">
         <input type="search" id="searchPack" placeholder="ค้นหาชื่อสินค้า ท่าเต้น สัตว์เลี้ยง หรือจำนวนเพชร..." />
+        <select id="sortPackSelect" aria-label="เรียงลำดับสินค้า">
+          <option value="default">เรียงตามรายการเริ่มต้น</option>
+          <option value="price-asc">ราคา: น้อยไปมาก</option>
+          <option value="price-desc">ราคา: มากไปน้อย</option>
+          <option value="name-asc">ชื่อสินค้า: ก-ฮ / A-Z</option>
+        </select>
       </div>
 
       <div class="pack-grid" id="packList"></div>
+
+      <div class="cart-panel-card" id="cartPanelCard">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <b style="font-size:0.95rem; color:var(--gold);">🧺 ตะกร้าสินค้า (<span id="cartTotalQtyBadge">0</span> ชิ้น)</b>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="mini-action-btn" id="addSelectedToCartBtn">+ เพิ่มรายการที่เลือก</button>
+            <button type="button" class="mini-action-btn danger" id="clearCartBtn">ล้างตะกร้า</button>
+          </div>
+        </div>
+        <div class="cart-list" id="cartListEl"></div>
+      </div>
 
       <div class="payment-box" id="paymentBox">
         <h3 style="margin:0 0 10px 0; font-size:1.05rem; color:#fb923c;">ชำระเงินผ่าน TrueMoney Wallet</h3>
         <div id="orderSummaryText" style="font-size:0.9rem; margin-bottom:12px; line-height:1.5;"></div>
 
-        <div class="qty-row">
-          <span style="font-size:0.88rem; font-weight:800;">จำนวนชิ้น / แพ็ก</span>
+        <div class="qty-row" id="singleItemQtyRow">
+          <span style="font-size:0.88rem; font-weight:800;">จำนวนชิ้น / แพ็ก (รายการที่เลือก)</span>
           <div class="qty-controls">
             <button type="button" class="qty-btn" id="qtyMinusBtn">-</button>
             <b id="qtyValueText" style="min-width:24px; text-align:center;">1</b>
@@ -1212,22 +1577,33 @@
           <span class="total-val" id="totalPrice">10 บาท</span>
         </div>
       </div>
-      <button class="submit-btn" id="orderBtn">ไปหน้าชำระเงิน</button>
+      <div class="floating-actions">
+        <button type="button" class="hero-btn-secondary" id="floatingCartAddBtn" style="padding:12px 12px;">+ ตะกร้า</button>
+        <button class="submit-btn" id="orderBtn">ไปหน้าชำระเงิน</button>
+      </div>
     </div>
   </div>
 
   <script>
+    const PRICE_SCHEMA_VERSION = "2026-11-29-v7-stats-fx0001-fx1000";
     const APPS_SCRIPT_URL = "วางลิงก์_WEB_APP_URL_ของ_APPS_SCRIPT_ที่นี่";
     const WALLET_PHONE = "0642826705";
     const ACCOUNT_NAME = "สิรวิชญ์ มณีรัตน์";
     const SELLER_FB_URL = "https://www.facebook.com/share/1CmgxFm2mn/";
-    const PROMO_CODE = "FIRST";
+    const SITE_BASE_URL = "https://fxxstx99-hue.github.io/fxxstx/";
     const DISCOUNT_RATE = 0.15;
 
     const STORAGE_ACCOUNTS_KEY = "fxxstx_accounts_v1";
     const STORAGE_SESSION_KEY = "fxxstx_session_user_v1";
     const STORAGE_POPUP_SNOOZE_KEY = "fxxstx_popup_snooze_until_v1";
     const STORAGE_ORDERS_KEY = "fxxstx_my_orders_v1";
+    const STORAGE_CART_KEY = "fxxstx_cart_items_v1";
+    const STORAGE_USED_PROMO_KEY = "fxxstx_used_promo_fx_v1";
+
+    // ชุดโค้ดส่วนลด FX0001 ถึง FX1000 (1,000 โค้ด ใช้แล้วทิ้ง ลด 15% ทุกโค้ด)
+    const ONE_TIME_PROMO_SET = new Set(
+      Array.from({ length: 1000 }, (_, i) => `FX${String(i + 1).padStart(4, "0")}`)
+    );
 
     const games = [
       { id: "ff", name: "Free Fire" },
@@ -1325,15 +1701,28 @@
       }))
     ];
 
+    function loadCartFromStorage() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_CART_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
     let currentUser = JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY) || "null");
     let selectedGame = games[0];
     let activeCategory = "diamonds";
     let selectedItem = catalogItems[0];
     let quantity = 1;
     let searchQuery = "";
+    let sortMode = "default";
     let isDiscountApplied = false;
+    let activePromoCode = "";
     let slipUploaded = false;
     let lastOrderId = "";
+    let cartItems = loadCartFromStorage();
+    let remoteStatsCache = null;
 
     const storePopupEl = document.getElementById("storePopup");
     const popupXBtnEl = document.getElementById("popupXBtn");
@@ -1341,11 +1730,17 @@
     const popupSnoozeCheckboxEl = document.getElementById("popupSnoozeCheckbox");
     const heroPopupBtnEl = document.getElementById("heroPopupBtn");
 
+    const statUsersCountEl = document.getElementById("statUsersCount");
+    const statOrdersCountEl = document.getElementById("statOrdersCount");
+
     const openDrawerBtnEl = document.getElementById("openDrawerBtn");
     const drawerCloseBtnEl = document.getElementById("drawerCloseBtn");
     const drawerBackdropEl = document.getElementById("drawerBackdrop");
     const drawerPanelEl = document.getElementById("drawerPanel");
     const drawerUserSummaryEl = document.getElementById("drawerUserSummary");
+    const drawerCartCountEl = document.getElementById("drawerCartCount");
+    const headerCartBtnEl = document.getElementById("headerCartBtn");
+    const headerCartCountEl = document.getElementById("headerCartCount");
     const menuSectionCardEl = document.getElementById("menuSectionCard");
     const menuSectionTitleEl = document.getElementById("menuSectionTitle");
     const menuSectionBodyEl = document.getElementById("menuSectionBody");
@@ -1381,14 +1776,23 @@
     const promoInputEl = document.getElementById("promoInput");
     const applyPromoBtnEl = document.getElementById("applyPromoBtn");
     const promoMsgEl = document.getElementById("promoMsg");
+    const referralInputEl = document.getElementById("referralInput");
     const catPillBtns = document.querySelectorAll(".cat-pill-btn");
     const activeCatTitleEl = document.getElementById("activeCatTitle");
     const searchPackEl = document.getElementById("searchPack");
+    const sortPackSelectEl = document.getElementById("sortPackSelect");
     const packListEl = document.getElementById("packList");
     const itemCountTextEl = document.getElementById("itemCountText");
 
+    const cartTotalQtyBadgeEl = document.getElementById("cartTotalQtyBadge");
+    const addSelectedToCartBtnEl = document.getElementById("addSelectedToCartBtn");
+    const clearCartBtnEl = document.getElementById("clearCartBtn");
+    const cartListEl = document.getElementById("cartListEl");
+    const floatingCartAddBtnEl = document.getElementById("floatingCartAddBtn");
+
     const paymentBoxEl = document.getElementById("paymentBox");
     const orderSummaryTextEl = document.getElementById("orderSummaryText");
+    const singleItemQtyRowEl = document.getElementById("singleItemQtyRow");
     const qtyMinusBtnEl = document.getElementById("qtyMinusBtn");
     const qtyPlusBtnEl = document.getElementById("qtyPlusBtn");
     const qtyValueTextEl = document.getElementById("qtyValueText");
@@ -1406,6 +1810,66 @@
     const totalOldPriceEl = document.getElementById("totalOldPrice");
     const totalPriceEl = document.getElementById("totalPrice");
     const orderBtnEl = document.getElementById("orderBtn");
+
+    function renderLiveStats() {
+      const localUsers = getAccounts().length;
+      const localOrders = getSavedOrders();
+      const uniqueBuyersSet = new Set(
+        localOrders.map(o => (o.username || o.uid || "").trim().toLowerCase()).filter(Boolean)
+      );
+      const localBuyersCount = Math.max(uniqueBuyersSet.size, localOrders.length);
+
+      const displayUsers = remoteStatsCache && typeof remoteStatsCache.users === "number"
+        ? Math.max(remoteStatsCache.users, localUsers)
+        : localUsers;
+      const displayBuyers = remoteStatsCache && typeof remoteStatsCache.buyers === "number"
+        ? Math.max(remoteStatsCache.buyers, localBuyersCount)
+        : localBuyersCount;
+
+      if (statUsersCountEl) {
+        statUsersCountEl.textContent = displayUsers.toLocaleString();
+      }
+      if (statOrdersCountEl) {
+        statOrdersCountEl.textContent = displayBuyers.toLocaleString();
+      }
+    }
+
+    async function fetchRemoteStatsIfAvailable() {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("วางลิงก์_WEB_APP_URL")) {
+        return;
+      }
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=stats`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && (typeof data.users === "number" || typeof data.buyers === "number")) {
+            remoteStatsCache = data;
+            renderLiveStats();
+          }
+        }
+      } catch {
+        // ใช้ตัวเลขจาก localStorage ต่อได้ทันที
+      }
+    }
+
+    function getUsedPromoCodes() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_USED_PROMO_KEY) || "[]");
+        return Array.isArray(raw) ? raw.map(c => String(c).toUpperCase()) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function markPromoCodeAsUsed(code) {
+      if (!code) return;
+      const upper = String(code).trim().toUpperCase();
+      const used = getUsedPromoCodes();
+      if (!used.includes(upper)) {
+        used.push(upper);
+        localStorage.setItem(STORAGE_USED_PROMO_KEY, JSON.stringify(used));
+      }
+    }
 
     function openPopup(forceShow = false) {
       const snoozeUntil = Number(localStorage.getItem(STORAGE_POPUP_SNOOZE_KEY) || 0);
@@ -1454,8 +1918,112 @@
     function saveOrderLocal(orderObj) {
       const list = getSavedOrders();
       list.unshift(orderObj);
-      localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(list.slice(0, 20)));
+      localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(list.slice(0, 100)));
     }
+
+    function saveCartToStorage() {
+      localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cartItems));
+    }
+
+    function getCartTotalQuantity() {
+      return cartItems.reduce((acc, row) => acc + row.qty, 0);
+    }
+
+    function addItemToCart(item, addQty = 1) {
+      const existing = cartItems.find(row => row.id === item.id);
+      if (existing) {
+        existing.qty = Math.min(99, existing.qty + addQty);
+      } else {
+        cartItems.push({
+          id: item.id,
+          name: item.name,
+          category: item.category,
+          price: item.price,
+          qty: Math.max(1, Math.min(99, addQty))
+        });
+      }
+      saveCartToStorage();
+      renderCartUI();
+      updateSummary();
+    }
+
+    function updateCartItemQty(itemId, delta) {
+      const idx = cartItems.findIndex(row => row.id === itemId);
+      if (idx === -1) return;
+      const nextQty = cartItems[idx].qty + delta;
+      if (nextQty <= 0) {
+        cartItems.splice(idx, 1);
+      } else {
+        cartItems[idx].qty = Math.min(99, nextQty);
+      }
+      saveCartToStorage();
+      renderCartUI();
+      updateSummary();
+    }
+
+    function removeCartItem(itemId) {
+      cartItems = cartItems.filter(row => row.id !== itemId);
+      saveCartToStorage();
+      renderCartUI();
+      updateSummary();
+    }
+
+    function clearAllCartItems() {
+      cartItems = [];
+      saveCartToStorage();
+      renderCartUI();
+      updateSummary();
+    }
+
+    function renderCartUI() {
+      const totalQty = getCartTotalQuantity();
+      cartTotalQtyBadgeEl.textContent = totalQty;
+      headerCartCountEl.textContent = totalQty;
+      drawerCartCountEl.textContent = totalQty;
+
+      if (!cartItems.length) {
+        cartListEl.innerHTML = `<div style="font-size:0.84rem; color:var(--text-muted); padding:6px 2px;">ยังไม่มีสินค้าในตะกร้า — กด "+ ตะกร้า" ที่สินค้าใดก็ได้เพื่อรวมหลายชิ้นในออเดอร์เดียว</div>`;
+        return;
+      }
+
+      cartListEl.innerHTML = cartItems.map(row => {
+        const unitFinal = getUnitFinalPrice(row.price);
+        const lineTotal = unitFinal * row.qty;
+        return `
+          <div class="cart-row">
+            <div class="cart-row-info">
+              <b>${row.name}</b> <span style="color:var(--text-muted); font-size:0.78rem;">(${categoryLabels[row.category] || ""})</span><br>
+              <span style="color:var(--gold); font-weight:800;">${lineTotal.toLocaleString()} บาท</span>
+              <span style="color:var(--text-muted); font-size:0.78rem;">(${unitFinal.toLocaleString()} × ${row.qty})</span>
+            </div>
+            <div class="cart-row-actions">
+              <button type="button" class="mini-action-btn" onclick="window.__cartDec('${row.id}')">-</button>
+              <b style="min-width:20px; text-align:center; font-size:0.86rem;">${row.qty}</b>
+              <button type="button" class="mini-action-btn" onclick="window.__cartInc('${row.id}')">+</button>
+              <button type="button" class="mini-action-btn danger" onclick="window.__cartDel('${row.id}')">ลบ</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.__cartDec = (id) => updateCartItemQty(id, -1);
+    window.__cartInc = (id) => updateCartItemQty(id, 1);
+    window.__cartDel = (id) => removeCartItem(id);
+
+    addSelectedToCartBtnEl.onclick = () => {
+      addItemToCart(selectedItem, quantity);
+    };
+
+    floatingCartAddBtnEl.onclick = () => {
+      addItemToCart(selectedItem, quantity);
+      document.getElementById("cartPanelCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    clearCartBtnEl.onclick = clearAllCartItems;
+    headerCartBtnEl.onclick = () => {
+      document.getElementById("cartPanelCard").scrollIntoView({ behavior: "smooth" });
+    };
 
     document.querySelectorAll(".drawer-item-btn").forEach(btn => {
       btn.onclick = () => {
@@ -1470,6 +2038,11 @@
         if (type === "shop") {
           menuSectionCardEl.classList.remove("show");
           shopCardEl.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        if (type === "cart") {
+          menuSectionCardEl.classList.remove("show");
+          document.getElementById("cartPanelCard").scrollIntoView({ behavior: "smooth" });
           return;
         }
         if (type === "account") {
@@ -1489,10 +2062,12 @@
         }
         if (type === "refer") {
           const refCode = currentUser ? `FX-${currentUser.username}` : "FX-MEMBER";
+          const shareUrl = `${SITE_BASE_URL}?ref=${encodeURIComponent(refCode)}`;
           menuSectionTitleEl.textContent = "แนะนำเพื่อน (5% คอมมิชชัน)";
           menuSectionBodyEl.innerHTML = `
             ชวนเพื่อนมาใช้งานร้าน <b>Fxxstx</b> รับสิทธิ์ค่าคอมมิชชัน <b>5%</b> เมื่อเพื่อนทำรายการสำเร็จ<br>
-            โค้ดแนะนำของคุณ: <code style="color:var(--gold);">${refCode}</code>
+            โค้ดแนะนำของคุณ: <code style="color:var(--gold);">${refCode}</code><br>
+            ลิงก์แชร์: <code style="color:var(--cyan); word-break:break-all;">${shareUrl}</code>
           `;
           menuSectionCardEl.classList.add("show");
           menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
@@ -1507,7 +2082,7 @@
             menuSectionBodyEl.innerHTML = orders.map(o =>
               `<div style="padding:8px 0; border-bottom:1px solid rgba(148,163,184,0.2);">
                 <b>${o.orderId}</b> • ${o.game} (UID: <code>${o.uid}</code>)<br>
-                ${o.itemName} — <span style="color:var(--gold);">${o.price.toLocaleString()} บาท</span>
+                ${o.itemName} — <span style="color:var(--gold);">${Number(o.price).toLocaleString()} บาท</span>
               </div>`
             ).join("");
           }
@@ -1532,7 +2107,8 @@
           menuSectionTitleEl.textContent = "แก้ไขปัญหา";
           menuSectionBodyEl.innerHTML = `
             • กรอก UID ผิดหรือเพชรยังไม่เข้า: ตรวจสอบเลข UID ให้ตรงกับในเกมแล้วส่งเลขออเดอร์ให้แอดมินทาง Facebook<br>
-            • อัปโหลดสลิปไม่ผ่าน: ตรวจสอบไฟล์รูปภาพแล้วกดปุ่มแจ้งโอนเงินอีกครั้งหรือทักแอดมินโดยตรง
+            • อัปโหลดสลิปไม่ผ่าน: ตรวจสอบไฟล์รูปภาพแล้วกดปุ่มแจ้งโอนเงินอีกครั้งหรือทักแอดมินโดยตรง<br>
+            • เปิดลิงก์แล้วขึ้น 404: ตรวจสอบให้แน่ใจว่าเข้าลิงก์ <code>${SITE_BASE_URL}</code> และตั้งค่า GitHub Pages เป็น branch <code>main</code> / <code>/ (root)</code>
           `;
           menuSectionCardEl.classList.add("show");
           menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
@@ -1543,7 +2119,7 @@
           menuSectionBodyEl.innerHTML = `
             1. กด <b>สมัครบัญชีใหม่</b> แล้วไปหน้า <b>ลงชื่อเข้าใช้</b> บัญชีที่สมัครไว้<br>
             2. เลือกเกม กรอกเลข <b>UID</b> และเลือกหมวดหมู่สินค้า (เพชร / แพ็กเกจอื่นๆ / ท่าเต้น / สัตว์เลี้ยง)<br>
-            3. กด <b>ไปหน้าชำระเงิน</b> โอนเงินตามยอด แนบสลิป แล้วกดแจ้งโอนเงินเรียบร้อย
+            3. โค้ดส่วนลด <code>FX0001</code> ถึง <code>FX1000</code> เป็นโค้ดใช้แล้วทิ้งลด 15% ใช้ได้โค้ดละ 1 ครั้งเท่านั้น
           `;
           menuSectionCardEl.classList.add("show");
           menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
@@ -1625,6 +2201,7 @@
 
       accounts.push({ username, email, password: pass });
       saveAccounts(accounts);
+      renderLiveStats();
 
       regPasswordInputEl.value = "";
       regConfirmPasswordInputEl.value = "";
@@ -1711,6 +2288,41 @@
       return Math.max(1, Math.round(basePrice * (1 - DISCOUNT_RATE)));
     }
 
+    function getCheckoutPricing() {
+      if (cartItems.length > 0) {
+        let baseSum = 0;
+        let finalSum = 0;
+        let totalQty = 0;
+        cartItems.forEach(row => {
+          const uBase = row.price;
+          const uFinal = getUnitFinalPrice(uBase);
+          baseSum += uBase * row.qty;
+          finalSum += uFinal * row.qty;
+          totalQty += row.qty;
+        });
+        const labelText = cartItems.map(r => `${r.name} ×${r.qty}`).join(", ");
+        return {
+          mode: "cart",
+          label: `ตะกร้า (${totalQty} ชิ้น): ${labelText}`,
+          summaryText: cartItems.map(r => `${r.name} × ${r.qty}`).join(" + "),
+          totalQty,
+          totalBase: baseSum,
+          totalFinal: finalSum
+        };
+      }
+
+      const unitBase = selectedItem.price;
+      const unitFinal = getUnitFinalPrice(unitBase);
+      return {
+        mode: "single",
+        label: `${selectedItem.name} × ${quantity}`,
+        summaryText: `${selectedItem.name} × ${quantity}`,
+        totalQty: quantity,
+        totalBase: unitBase * quantity,
+        totalFinal: unitFinal * quantity
+      };
+    }
+
     function renderGames() {
       gameListEl.innerHTML = "";
       games.forEach(game => {
@@ -1741,12 +2353,19 @@
         return matchCat && matchSearch;
       });
 
+      if (sortMode === "price-asc") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortMode === "price-desc") {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortMode === "name-asc") {
+        filtered.sort((a, b) => a.name.localeCompare(b.name, "th"));
+      }
+
       itemCountTextEl.textContent = `แสดง ${filtered.length} รายการ`;
 
       filtered.forEach(item => {
         const unitFinal = getUnitFinalPrice(item.price);
-        const btn = document.createElement("button");
-        btn.type = "button";
+        const btn = document.createElement("div");
         btn.className = "pack-btn" + (item.id === selectedItem.id ? " active" : "");
         btn.innerHTML = `
           <div class="item-thumb">${item.svg}</div>
@@ -1754,8 +2373,16 @@
           <div class="item-sub">${item.sub}</div>
           ${isDiscountApplied ? `<div class="old-price">${item.price.toLocaleString()} บาท</div>` : ""}
           <div class="pack-price">${unitFinal.toLocaleString()} บาท</div>
+          <button type="button" class="quick-add-btn" data-add-id="${item.id}">+ ตะกร้า</button>
         `;
-        btn.onclick = () => {
+        btn.onclick = (e) => {
+          if (e.target && e.target.matches("[data-add-id]")) {
+            e.stopPropagation();
+            selectedItem = item;
+            addItemToCart(item, 1);
+            renderItems();
+            return;
+          }
           selectedItem = item;
           quantity = 1;
           renderItems();
@@ -1782,22 +2409,21 @@
     });
 
     function updateSummary() {
-      const unitBase = selectedItem.price;
-      const unitFinal = getUnitFinalPrice(unitBase);
-      const totalBase = unitBase * quantity;
-      const totalFinal = unitFinal * quantity;
+      const pricing = getCheckoutPricing();
+      const discTag = isDiscountApplied ? ` (ลด 15% โค้ด ${activePromoCode})` : "";
 
-      selectedInfoEl.textContent = `${selectedItem.name} × ${quantity}${isDiscountApplied ? " (ลด 15%)" : ""}`;
+      selectedInfoEl.textContent = `${pricing.label}${discTag}`;
       qtyValueTextEl.textContent = quantity;
+      singleItemQtyRowEl.style.display = pricing.mode === "cart" ? "none" : "flex";
 
       if (isDiscountApplied) {
         totalOldPriceEl.style.display = "inline";
-        totalOldPriceEl.textContent = `${totalBase.toLocaleString()} บาท`;
+        totalOldPriceEl.textContent = `${pricing.totalBase.toLocaleString()} บาท`;
       } else {
         totalOldPriceEl.style.display = "none";
         totalOldPriceEl.textContent = "";
       }
-      totalPriceEl.textContent = `${totalFinal.toLocaleString()} บาท`;
+      totalPriceEl.textContent = `${pricing.totalFinal.toLocaleString()} บาท`;
 
       if (paymentBoxEl.style.display === "block") {
         refreshPaymentBox();
@@ -1822,22 +2448,45 @@
       const code = promoInputEl.value.trim().toUpperCase();
       if (!code) {
         isDiscountApplied = false;
+        activePromoCode = "";
         promoMsgEl.className = "promo-msg promo-err";
-        promoMsgEl.textContent = "กรุณากรอกโค้ดส่วนลดก่อนครับ";
+        promoMsgEl.textContent = "กรุณากรอกโค้ดส่วนลดก่อนครับ (FX0001 - FX1000)";
         renderItems();
+        renderCartUI();
         updateSummary();
         return;
       }
-      if (code === PROMO_CODE) {
-        isDiscountApplied = true;
-        promoMsgEl.className = "promo-msg promo-ok";
-        promoMsgEl.textContent = "ใช้โค้ดส่วนลดสำเร็จ! ลดราคาสินค้าลง 15% แล้ว";
-      } else {
+
+      if (!ONE_TIME_PROMO_SET.has(code)) {
         isDiscountApplied = false;
+        activePromoCode = "";
         promoMsgEl.className = "promo-msg promo-err";
-        promoMsgEl.textContent = "โค้ดส่วนลดไม่ถูกต้องหรือหมดอายุ";
+        promoMsgEl.textContent = "โค้ดส่วนลดไม่ถูกต้อง (ต้องเป็นรหัส FX0001 ถึง FX1000 ครับ)";
+        renderItems();
+        renderCartUI();
+        updateSummary();
+        return;
       }
+
+      const usedCodes = getUsedPromoCodes();
+      if (usedCodes.includes(code)) {
+        isDiscountApplied = false;
+        activePromoCode = "";
+        promoMsgEl.className = "promo-msg promo-err";
+        promoMsgEl.textContent = `โค้ด "${code}" ถูกใช้งานไปแล้วครับ (โค้ดใช้แล้วทิ้งใช้ได้แค่ 1 ครั้ง)`;
+        renderItems();
+        renderCartUI();
+        updateSummary();
+        return;
+      }
+
+      isDiscountApplied = true;
+      activePromoCode = code;
+      promoMsgEl.className = "promo-msg promo-ok";
+      promoMsgEl.textContent = `ใช้โค้ดส่วนลด "${code}" สำเร็จ! ลดราคา 15% (โค้ดนี้จะถูกตัดสิทธิ์ทันทีเมื่อแจ้งโอนสำเร็จ)`;
+
       renderItems();
+      renderCartUI();
       updateSummary();
     }
 
@@ -1851,25 +2500,31 @@
       renderItems();
     };
 
+    sortPackSelectEl.onchange = (e) => {
+      sortMode = e.target.value;
+      renderItems();
+    };
+
     function refreshPaymentBox() {
       const uid = uidInputEl.value.trim();
-      const totalFinal = getUnitFinalPrice(selectedItem.price) * quantity;
-      const totalBase = selectedItem.price * quantity;
+      const pricing = getCheckoutPricing();
       const discountNote = isDiscountApplied
-        ? ` <span style="color:#34d399;">(ลด 15% จาก ${totalBase.toLocaleString()} บาท)</span>`
+        ? ` <span style="color:#34d399;">(ลด 15% โค้ด ${activePromoCode} จาก ${pricing.totalBase.toLocaleString()} บาท)</span>`
         : "";
       const userLine = currentUser
         ? `<br>บัญชีผู้ซื้อ: <b>${currentUser.username}</b>${currentUser.email ? ` (${currentUser.email})` : ""}`
         : "";
+      const refVal = referralInputEl.value.trim();
+      const refLine = refVal ? `<br>โค้ดผู้แนะนำ: <code>${refVal}</code>` : "";
 
       orderSummaryTextEl.innerHTML = `
-        เกม: <b>${selectedGame.name}</b> | UID: <code>${uid}</code>${userLine}<br>
-        สินค้า: <b>${selectedItem.name}</b> × <b>${quantity}</b> — ยอดโอน: <b style="color:#fbbf24;">${totalFinal.toLocaleString()} บาท</b>${discountNote}
+        เกม: <b>${selectedGame.name}</b> | UID: <code>${uid}</code>${userLine}${refLine}<br>
+        รายการ: <b>${pricing.summaryText}</b> — ยอดโอน: <b style="color:#fbbf24;">${pricing.totalFinal.toLocaleString()} บาท</b>${discountNote}
       `;
 
-      const payload = `TrueMoney|${WALLET_PHONE}|${ACCOUNT_NAME}|${totalFinal}`;
+      const payload = `TrueMoney|${WALLET_PHONE}|${ACCOUNT_NAME}|${pricing.totalFinal}`;
       qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(payload)}`;
-      qrAmountTextEl.textContent = `${totalFinal.toLocaleString()} บาท`;
+      qrAmountTextEl.textContent = `${pricing.totalFinal.toLocaleString()} บาท`;
     }
 
     orderBtnEl.onclick = () => {
@@ -1905,12 +2560,23 @@
     copyPhoneBtnEl.onclick = () => copyWalletNumber(copyPhoneBtnEl);
     copyContactPhoneBtnEl.onclick = () => copyWalletNumber(copyContactPhoneBtnEl);
 
+    let lastConfirmedPromoLabel = "ไม่ได้ใช้โค้ด";
+    let lastConfirmedTotalFinal = 0;
+    let lastConfirmedSummaryText = "";
+
     function buildOrderMessage() {
       const uid = uidInputEl.value.trim() || "(ยังไม่ได้กรอก UID)";
-      const totalFinal = getUnitFinalPrice(selectedItem.price) * quantity;
+      const pricing = getCheckoutPricing();
+      const showSummary = lastOrderId && lastConfirmedSummaryText ? lastConfirmedSummaryText : pricing.summaryText;
+      const showTotal = lastOrderId && lastConfirmedTotalFinal > 0 ? lastConfirmedTotalFinal : pricing.totalFinal;
       const orderLine = lastOrderId ? `เลขออเดอร์: ${lastOrderId}\n` : "";
       const userLine = currentUser ? `บัญชีผู้ซื้อ: ${currentUser.username}\n` : "";
-      return `แจ้งเติมเกมร้าน Fxxstx\n${orderLine}${userLine}เกม: ${selectedGame.name}\nUID: ${uid}\nรายการ: ${selectedItem.name} × ${quantity}\nช่องทางชำระ: โอนวอเลต / สแกน QR\nยอดโอน: ${totalFinal.toLocaleString()} บาท\n(แนบสลิปในแชทครับ)`;
+      const refVal = referralInputEl.value.trim();
+      const refLine = refVal ? `โค้ดผู้แนะนำ: ${refVal}\n` : "";
+      const promoLine = isDiscountApplied && activePromoCode
+        ? `โค้ดส่วนลด: ${activePromoCode} (ลด 15%)\n`
+        : (lastOrderId && lastConfirmedPromoLabel !== "ไม่ได้ใช้โค้ด" ? `โค้ดส่วนลด: ${lastConfirmedPromoLabel}\n` : "");
+      return `แจ้งเติมเกมร้าน Fxxstx\n${orderLine}${userLine}${refLine}${promoLine}เกม: ${selectedGame.name}\nUID: ${uid}\nรายการ: ${showSummary}\nช่องทางชำระ: โอนวอเลต / สแกน QR\nยอดโอน: ${showTotal.toLocaleString()} บาท\n(แนบสลิปในแชทครับ)`;
     }
 
     copyOrderMsgBtnEl.onclick = async () => {
@@ -1969,8 +2635,14 @@
         return;
       }
 
-      const totalFinal = getUnitFinalPrice(selectedItem.price) * quantity;
+      const pricing = getCheckoutPricing();
       lastOrderId = "FX" + Math.floor(100000 + Math.random() * 900000);
+
+      const usedCodeThisOrder = isDiscountApplied && activePromoCode ? activePromoCode : "";
+      const discountLabel = usedCodeThisOrder ? `15% (${usedCodeThisOrder})` : "ไม่ได้ใช้โค้ด";
+      lastConfirmedPromoLabel = discountLabel;
+      lastConfirmedTotalFinal = pricing.totalFinal;
+      lastConfirmedSummaryText = pricing.summaryText;
 
       const orderRecord = {
         orderId: lastOrderId,
@@ -1979,15 +2651,29 @@
         game: selectedGame.name,
         uid: uid,
         category: activeCategory,
-        itemName: `${selectedItem.name} × ${quantity}`,
-        diamonds: selectedItem.name,
-        price: totalFinal,
-        discount: isDiscountApplied ? "15% (FIRST)" : "ไม่ได้ใช้โค้ด",
+        itemName: pricing.summaryText,
+        diamonds: pricing.summaryText,
+        price: pricing.totalFinal,
+        discount: discountLabel,
+        referral: referralInputEl.value.trim() || "-",
         payMethod: "โอนวอเลต / สแกน QR"
       };
 
       saveOrderLocal(orderRecord);
+      renderLiveStats();
       await sendOrderToSheet(orderRecord);
+
+      if (usedCodeThisOrder) {
+        markPromoCodeAsUsed(usedCodeThisOrder);
+        isDiscountApplied = false;
+        activePromoCode = "";
+        promoInputEl.value = "";
+        promoMsgEl.className = "promo-msg";
+        promoMsgEl.textContent = `โค้ด ${usedCodeThisOrder} ถูกใช้งานครบสิทธิ์แล้ว (ไม่สามารถใช้ซ้ำได้)`;
+        renderItems();
+        renderCartUI();
+        updateSummary();
+      }
 
       statusBoxEl.style.display = "block";
       statusBoxEl.innerHTML = `
@@ -1995,7 +2681,7 @@
         เลขออเดอร์: <code>${lastOrderId}</code><br>
         บัญชีผู้ซื้อ: <b>${currentUser.username}</b>${currentUser.email ? ` (${currentUser.email})` : ""}<br>
         ช่องทางรับเงิน: วอเลต <b>${WALLET_PHONE}</b> (${ACCOUNT_NAME})<br>
-        รายละเอียด: <b>${selectedGame.name}</b> | UID <code>${uid}</code> | <b>${selectedItem.name} × ${quantity}</b> — ยอดโอน <b>${totalFinal.toLocaleString()} บาท</b>${isDiscountApplied ? " (ใช้โค้ดส่วนลด 15%)" : ""}<br>
+        รายละเอียด: <b>${selectedGame.name}</b> | UID <code>${uid}</code> | <b>${pricing.summaryText}</b> — ยอดโอน <b>${pricing.totalFinal.toLocaleString()} บาท</b>${usedCodeThisOrder ? ` (ใช้โค้ดส่วนลด ${usedCodeThisOrder} ลด 15%)` : ""}<br>
         <button type="button" class="send-uid-btn" id="copyAndGoFbBtn">คัดลอก UID + ข้อมูลออเดอร์ แล้วไปส่งให้ผู้ขายใน Facebook</button>
       `;
 
@@ -2014,10 +2700,23 @@
       statusBoxEl.scrollIntoView({ behavior: "smooth" });
     };
 
+    (function applyReferralFromQuery() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const ref = params.get("ref");
+        if (ref && referralInputEl) {
+          referralInputEl.value = ref.trim();
+        }
+      } catch {}
+    })();
+
     updateCategoryCounts();
     renderAuthState();
+    renderLiveStats();
+    fetchRemoteStatsIfAvailable();
     renderGames();
     renderItems();
+    renderCartUI();
     updateSummary();
     openPopup(false);
   </script>
