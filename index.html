@@ -139,7 +139,6 @@
       color: #6ee7b7;
     }
 
-    /* ป๊อปอัปหน้าร้านแบบปิดได้ */
     .popup-backdrop {
       position: fixed;
       inset: 0;
@@ -239,7 +238,6 @@
       cursor: pointer;
     }
 
-    /* เมนู 3 ขีด (Drawer) */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -317,7 +315,6 @@
       font-size: 0.84rem;
     }
 
-    /* กล่องข้อมูลพิเศษจากเมนู 3 ขีด */
     .info-modal-card {
       display: none;
       margin-bottom: 14px;
@@ -955,7 +952,6 @@
 </head>
 <body>
 
-  <!-- ป๊อปอัปหน้าร้านแบบปิดได้ -->
   <div class="popup-backdrop" id="storePopup">
     <div class="popup-card">
       <button type="button" class="popup-close-x" id="popupXBtn" aria-label="ปิดป๊อปอัป">×</button>
@@ -977,10 +973,8 @@
     </div>
   </div>
 
-  <!-- พื้นหลังมืดของเมนู 3 ขีด -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-  <!-- เมนู 3 ขีด (ไม่มีหัวข้อเติมเงิน) -->
   <aside class="drawer-panel" id="drawerPanel">
     <div class="drawer-top">
       <span class="logo" style="font-size:1.25rem;">FXXSTX MENU</span>
@@ -1016,7 +1010,6 @@
   </header>
 
   <div class="container">
-    <!-- กล่องแสดงหัวข้อจากเมนู 3 ขีดเมื่อกดเลือก -->
     <div class="card info-modal-card" id="menuSectionCard">
       <h2 class="step-title">
         <span class="step-left"><span class="step-num">i</span> <span id="menuSectionTitle">ข้อมูล</span></span>
@@ -1025,7 +1018,6 @@
       <div id="menuSectionBody" style="font-size:0.9rem; line-height:1.55; color:#e2e8f0;"></div>
     </div>
 
-    <!-- ปกหน้าร้านสไตล์ Fxxstx -->
     <section class="hero-cover" id="topHero">
       <div class="hero-tag">FXXSTX OFFICIAL STORE • ระบบอัตโนมัติ</div>
       <h1 class="hero-title">เติมเพชร แพ็กเกจ ท่าเต้น และสัตว์เลี้ยง Fxxstx</h1>
@@ -1045,7 +1037,6 @@
       <div class="trust-pill"><span>💬</span>ดูแลทุกออเดอร์</div>
     </div>
 
-    <!-- 0. สมัครบัญชี & ลงชื่อเข้าใช้ -->
     <div class="card" id="authCard">
       <h2 class="step-title">
         <span class="step-left"><span class="step-num">0</span> สมัครบัญชีและลงชื่อเข้าใช้</span>
@@ -1083,7 +1074,6 @@
       <div class="promo-msg" id="authMsg"></div>
     </div>
 
-    <!-- 1. เลือกเกม -->
     <div class="card">
       <h2 class="step-title">
         <span class="step-left"><span class="step-num">1</span> เลือกเกม</span>
@@ -1091,7 +1081,6 @@
       <div class="game-grid" id="gameList"></div>
     </div>
 
-    <!-- 2. กรอก UID -->
     <div class="card">
       <h2 class="step-title">
         <span class="step-left"><span class="step-num">2</span> กรอก UID ผู้เล่น</span>
@@ -1099,7 +1088,6 @@
       <input type="text" id="uidInput" placeholder="กรอกเลข UID ของคุณที่นี่..." inputmode="numeric" />
     </div>
 
-    <!-- 3. โค้ดส่วนลด -->
     <div class="card">
       <h2 class="step-title">
         <span class="step-left"><span class="step-num">3</span> โค้ดส่วนลด</span>
@@ -1111,7 +1099,6 @@
       <div class="promo-msg" id="promoMsg"></div>
     </div>
 
-    <!-- 4. หมวดหมู่แบบเลื่อนซ้าย-ขวา + รายการสินค้า -->
     <div class="card" id="shopCard">
       <h2 class="step-title">
         <span class="step-left"><span class="step-num">4</span> หมวดหมู่สินค้า</span>
@@ -1144,7 +1131,6 @@
 
       <div class="pack-grid" id="packList"></div>
 
-      <!-- กล่องชำระเงิน TrueMoney Wallet -->
       <div class="payment-box" id="paymentBox">
         <h3 style="margin:0 0 10px 0; font-size:1.05rem; color:#fb923c;">ชำระเงินผ่าน TrueMoney Wallet</h3>
         <div id="orderSummaryText" style="font-size:0.9rem; margin-bottom:12px; line-height:1.5;"></div>
@@ -1189,7 +1175,6 @@
       </div>
     </div>
 
-    <!-- 5. ติดต่อผู้ขาย -->
     <div class="card contact-card" id="contactBox">
       <h2 class="step-title">
         <span class="step-left"><span class="step-num">5</span> ติดต่อผู้ขาย</span>
@@ -1218,7 +1203,6 @@
     </div>
   </div>
 
-  <!-- แถบสรุปยอดด้านล่าง -->
   <div class="floating-bar">
     <div class="floating-inner">
       <div>
@@ -1310,21 +1294,21 @@
       })),
       { id: "pkg-booyah", category: "packages", name: "บูย่าห์พาส", sub: "Booyah Pass", price: 120, svg: buildSvgGraphic("pass", "#fbbf24", "#fb923c") },
       { id: "pkg-w-mini", category: "packages", name: "สมาชิกเพชรมินิรายสัปดาห์", sub: "Weekly Lite", price: 35, svg: buildSvgGraphic("pass", "#38bdf8", "#22d3ee") },
-      { id: "pkg-w", category: "packages", name: "สมาชิกเพชรรายสัปดาห์", sub: "Weekly Pass", price: 75, svg: buildSvgGraphic("pass", "#818cf8", "#38bdf8") },
-      { id: "pkg-m", category: "packages", name: "สมาชิกเพชรรายเดือน", sub: "Monthly Pass", price: 249, svg: buildSvgGraphic("pass", "#fbbf24", "#34d399") },
+      { id: "pkg-w", category: "packages", name: "สมาชิกเพชรรายสัปดาห์", sub: "Weekly Pass", price: 70, svg: buildSvgGraphic("pass", "#818cf8", "#38bdf8") },
+      { id: "pkg-m", category: "packages", name: "สมาชิกเพชรรายเดือน", sub: "Monthly Pass", price: 300, svg: buildSvgGraphic("pass", "#fbbf24", "#34d399") },
       { id: "pkg-lv6", category: "packages", name: "แพ็กเกจเติบโต เลเวล 6", sub: "ซื้อซ้ำรับ 33 เพชร", price: 15, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
       { id: "pkg-lv10", category: "packages", name: "แพ็กเกจเติบโต เลเวล 10", sub: "ซื้อซ้ำรับ 68 เพชร", price: 25, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
       { id: "pkg-lv15", category: "packages", name: "แพ็กเกจเติบโต เลเวล 15", sub: "ซื้อซ้ำรับ 68 เพชร", price: 25, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
-      { id: "pkg-lv20", category: "packages", name: "แพ็กเกจเติบโต เลเวล 20", sub: "ซื้อซ้ำรับ 68 เพชร", price: 25, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
-      { id: "pkg-lv25", category: "packages", name: "แพ็กเกจเติบโต เลเวล 25", sub: "ซื้อซ้ำรับ 68 เพชร", price: 25, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
-      { id: "pkg-lv30", category: "packages", name: "แพ็กเกจเติบโต เลเวล 30", sub: "ซื้อซ้ำรับ 101 เพชร", price: 35, svg: buildSvgGraphic("pass", "#a78bfa", "#fbbf24") },
-      { id: "pkg-rename", category: "packages", name: "บัตรเปลี่ยนชื่อ", sub: "ส่ง UID ให้ร้านทำรายการ", price: 39, svg: buildSvgGraphic("pass", "#fb923c", "#fbbf24") },
+      { id: "pkg-lv20", category: "packages", name: "แพ็กเกจเติบโต เลเวล 20", sub: "ซื้อซ้ำรับ 68 เพชร", price: 20, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
+      { id: "pkg-lv25", category: "packages", name: "แพ็กเกจเติบโต เลเวล 25", sub: "ซื้อซ้ำรับ 68 เพชร", price: 20, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
+      { id: "pkg-lv30", category: "packages", name: "แพ็กเกจเติบโต เลเวล 30", sub: "ซื้อซ้ำรับ 101 เพชร", price: 30, svg: buildSvgGraphic("pass", "#a78bfa", "#fbbf24") },
+      { id: "pkg-rename", category: "packages", name: "บัตรเปลี่ยนชื่อ", sub: "ส่ง UID ให้ร้านทำรายการ", price: 60, svg: buildSvgGraphic("pass", "#fb923c", "#fbbf24") },
 
-      { id: "em-heart", category: "emotes", name: "I heart you 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 699 เพชร)", price: 212, svg: buildSvgGraphic("emote", "#fb7185", "#fbbf24") },
+      { id: "em-heart", category: "emotes", name: "I heart you 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 699 เพชร)", price: 80, svg: buildSvgGraphic("emote", "#fb7185", "#fbbf24") },
       { id: "em-ridicule", category: "emotes", name: "Ridicule 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 299 เพชร)", price: 91, svg: buildSvgGraphic("emote", "#22d3ee", "#818cf8") },
       { id: "em-lol", category: "emotes", name: "LOL 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 249 เพชร)", price: 75, svg: buildSvgGraphic("emote", "#fbbf24", "#22d3ee") },
       { id: "em-greet", category: "emotes", name: "Greeting 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 299 เพชร)", price: 91, svg: buildSvgGraphic("emote", "#38bdf8", "#34d399") },
-      { id: "em-flower", category: "emotes", name: "Flower in love 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 699 เพชร)", price: 212, svg: buildSvgGraphic("emote", "#f472b6", "#fbbf24") },
+      { id: "em-flower", category: "emotes", name: "Flower in love 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 699 เพชร)", price: 80, svg: buildSvgGraphic("emote", "#f472b6", "#fbbf24") },
 
       ...[
         "Mechanical", "Agent Hop", "Moony", "Robo", "Rockie", "Dreki", "Zasil",
@@ -1336,7 +1320,7 @@
         category: "pets",
         name: `${petName} 1 ชิ้น`,
         sub: "สัตว์เลี้ยง",
-        price: petName === "Mechanical" ? 45 : 60,
+        price: 25,
         svg: buildSvgGraphic("pet", idx % 2 === 0 ? "#34d399" : "#22d3ee", "#fbbf24")
       }))
     ];
@@ -1372,7 +1356,6 @@
     const heroShopBtnEl = document.getElementById("heroShopBtn");
     const authCardEl = document.getElementById("authCard");
     const shopCardEl = document.getElementById("shopCard");
-    const contactBoxEl = document.getElementById("contactBox");
 
     const tabLoginBtnEl = document.getElementById("tabLoginBtn");
     const tabRegisterBtnEl = document.getElementById("tabRegisterBtn");
