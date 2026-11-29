@@ -1305,7 +1305,6 @@
     <button type="button" class="drawer-item-btn" data-menu="home">🏠 หน้าหลัก</button>
     <button type="button" class="drawer-item-btn" data-menu="shop">🛍️ ร้านค้า</button>
     <button type="button" class="drawer-item-btn" data-menu="cart">🧺 ตะกร้าสินค้า <span class="drawer-pill-tag" id="drawerCartCount">0</span></button>
-    <button type="button" class="drawer-item-btn" data-menu="refer">👥 แนะนำเพื่อน <span class="drawer-pill-tag">5% คอมมิชชัน</span></button>
     <button type="button" class="drawer-item-btn" data-menu="orders">🕒 คำสั่งซื้อของฉัน</button>
     <button type="button" class="drawer-item-btn" data-menu="rank">🏆 จัดอันดับยอดเติม</button>
     <button type="button" class="drawer-item-btn" data-menu="fix">🔧 แก้ไขปัญหา</button>
@@ -1358,14 +1357,14 @@
       <div class="stat-banner-card">
         <div>
           <div class="stat-label">ผู้ใช้งานทั้งหมด</div>
-          <div class="stat-value"><span id="statUsersCount">0</span><span class="stat-unit">คน</span></div>
+          <div class="stat-value"><span id="statUsersCount">100</span><span class="stat-unit">คน</span></div>
         </div>
         <div class="stat-icon-box">👥</div>
       </div>
       <div class="stat-banner-card orders-accent">
         <div>
           <div class="stat-label">ซื้อแล้วทั้งหมด</div>
-          <div class="stat-value"><span id="statOrdersCount">0</span><span class="stat-unit">คน</span></div>
+          <div class="stat-value"><span id="statOrdersCount">100</span><span class="stat-unit">คน</span></div>
         </div>
         <div class="stat-icon-box">🛒</div>
       </div>
@@ -1431,20 +1430,13 @@
 
     <div class="card">
       <h2 class="step-title">
-        <span class="step-left"><span class="step-num">3</span> โค้ดส่วนลด & โค้ดแนะนำเพื่อน</span>
+        <span class="step-left"><span class="step-num">3</span> โค้ดส่วนลด</span>
       </h2>
       <div class="promo-row">
-        <input type="text" id="promoInput" placeholder="กรอกโค้ดส่วนลด (เช่น FX0001)" />
+        <input type="text" id="promoInput" placeholder="กรอกโค้ดส่วนลด" />
         <button type="button" class="promo-btn" id="applyPromoBtn">ใช้โค้ด</button>
       </div>
       <div class="promo-msg" id="promoMsg"></div>
-
-      <div style="margin-top:12px; padding-top:12px; border-top:1px dashed rgba(148,163,184,0.22);">
-        <div style="font-size:0.84rem; font-weight:800; color:#cbd5e1; margin-bottom:6px;">
-          โค้ดผู้แนะนำ (ถ้ามี — ไม่บังคับ)
-        </div>
-        <input type="text" id="referralInput" placeholder="กรอกโค้ดผู้แนะนำ เช่น FX-PLAYER1" />
-      </div>
     </div>
 
     <div class="card" id="shopCard">
@@ -1585,13 +1577,17 @@
   </div>
 
   <script>
-    const PRICE_SCHEMA_VERSION = "2026-11-29-v7-stats-fx0001-fx1000";
+    const PRICE_SCHEMA_VERSION = "2026-11-29-v8-base100-promo-only";
     const APPS_SCRIPT_URL = "วางลิงก์_WEB_APP_URL_ของ_APPS_SCRIPT_ที่นี่";
     const WALLET_PHONE = "0642826705";
     const ACCOUNT_NAME = "สิรวิชญ์ มณีรัตน์";
     const SELLER_FB_URL = "https://www.facebook.com/share/1CmgxFm2mn/";
     const SITE_BASE_URL = "https://fxxstx99-hue.github.io/fxxstx/";
     const DISCOUNT_RATE = 0.15;
+
+    // ฐานเริ่มต้นสำหรับยอดผู้ใช้งานทั้งหมด และยอดซื้อแล้วทั้งหมด
+    const BASE_USERS_COUNT = 100;
+    const BASE_BUYERS_COUNT = 100;
 
     const STORAGE_ACCOUNTS_KEY = "fxxstx_accounts_v1";
     const STORAGE_SESSION_KEY = "fxxstx_session_user_v1";
@@ -1776,7 +1772,6 @@
     const promoInputEl = document.getElementById("promoInput");
     const applyPromoBtnEl = document.getElementById("applyPromoBtn");
     const promoMsgEl = document.getElementById("promoMsg");
-    const referralInputEl = document.getElementById("referralInput");
     const catPillBtns = document.querySelectorAll(".cat-pill-btn");
     const activeCatTitleEl = document.getElementById("activeCatTitle");
     const searchPackEl = document.getElementById("searchPack");
@@ -1819,12 +1814,15 @@
       );
       const localBuyersCount = Math.max(uniqueBuyersSet.size, localOrders.length);
 
-      const displayUsers = remoteStatsCache && typeof remoteStatsCache.users === "number"
-        ? Math.max(remoteStatsCache.users, localUsers)
-        : localUsers;
-      const displayBuyers = remoteStatsCache && typeof remoteStatsCache.buyers === "number"
-        ? Math.max(remoteStatsCache.buyers, localBuyersCount)
-        : localBuyersCount;
+      const baseUsers = remoteStatsCache && typeof remoteStatsCache.users === "number"
+        ? Math.max(BASE_USERS_COUNT, remoteStatsCache.users)
+        : BASE_USERS_COUNT;
+      const baseBuyers = remoteStatsCache && typeof remoteStatsCache.buyers === "number"
+        ? Math.max(BASE_BUYERS_COUNT, remoteStatsCache.buyers)
+        : BASE_BUYERS_COUNT;
+
+      const displayUsers = baseUsers + localUsers;
+      const displayBuyers = baseBuyers + localBuyersCount;
 
       if (statUsersCountEl) {
         statUsersCountEl.textContent = displayUsers.toLocaleString();
@@ -1848,7 +1846,7 @@
           }
         }
       } catch {
-        // ใช้ตัวเลขจาก localStorage ต่อได้ทันที
+        // ใช้ฐานตัวเลขเริ่มต้น + ข้อมูลในเครื่องต่อได้ทันที
       }
     }
 
@@ -2060,19 +2058,6 @@
           menuSectionCardEl.classList.add("show");
           return;
         }
-        if (type === "refer") {
-          const refCode = currentUser ? `FX-${currentUser.username}` : "FX-MEMBER";
-          const shareUrl = `${SITE_BASE_URL}?ref=${encodeURIComponent(refCode)}`;
-          menuSectionTitleEl.textContent = "แนะนำเพื่อน (5% คอมมิชชัน)";
-          menuSectionBodyEl.innerHTML = `
-            ชวนเพื่อนมาใช้งานร้าน <b>Fxxstx</b> รับสิทธิ์ค่าคอมมิชชัน <b>5%</b> เมื่อเพื่อนทำรายการสำเร็จ<br>
-            โค้ดแนะนำของคุณ: <code style="color:var(--gold);">${refCode}</code><br>
-            ลิงก์แชร์: <code style="color:var(--cyan); word-break:break-all;">${shareUrl}</code>
-          `;
-          menuSectionCardEl.classList.add("show");
-          menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
-          return;
-        }
         if (type === "orders") {
           const orders = getSavedOrders();
           menuSectionTitleEl.textContent = "คำสั่งซื้อของฉัน";
@@ -2119,7 +2104,7 @@
           menuSectionBodyEl.innerHTML = `
             1. กด <b>สมัครบัญชีใหม่</b> แล้วไปหน้า <b>ลงชื่อเข้าใช้</b> บัญชีที่สมัครไว้<br>
             2. เลือกเกม กรอกเลข <b>UID</b> และเลือกหมวดหมู่สินค้า (เพชร / แพ็กเกจอื่นๆ / ท่าเต้น / สัตว์เลี้ยง)<br>
-            3. โค้ดส่วนลด <code>FX0001</code> ถึง <code>FX1000</code> เป็นโค้ดใช้แล้วทิ้งลด 15% ใช้ได้โค้ดละ 1 ครั้งเท่านั้น
+            3. กรอกโค้ดส่วนลดลด 15% (โค้ดใช้แล้วทิ้งใช้ได้โค้ดละ 1 ครั้งเท่านั้น)
           `;
           menuSectionCardEl.classList.add("show");
           menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
@@ -2450,7 +2435,7 @@
         isDiscountApplied = false;
         activePromoCode = "";
         promoMsgEl.className = "promo-msg promo-err";
-        promoMsgEl.textContent = "กรุณากรอกโค้ดส่วนลดก่อนครับ (FX0001 - FX1000)";
+        promoMsgEl.textContent = "กรุณากรอกโค้ดส่วนลดก่อนครับ";
         renderItems();
         renderCartUI();
         updateSummary();
@@ -2461,7 +2446,7 @@
         isDiscountApplied = false;
         activePromoCode = "";
         promoMsgEl.className = "promo-msg promo-err";
-        promoMsgEl.textContent = "โค้ดส่วนลดไม่ถูกต้อง (ต้องเป็นรหัส FX0001 ถึง FX1000 ครับ)";
+        promoMsgEl.textContent = "โค้ดส่วนลดไม่ถูกต้องหรือหมดอายุครับ";
         renderItems();
         renderCartUI();
         updateSummary();
@@ -2514,11 +2499,9 @@
       const userLine = currentUser
         ? `<br>บัญชีผู้ซื้อ: <b>${currentUser.username}</b>${currentUser.email ? ` (${currentUser.email})` : ""}`
         : "";
-      const refVal = referralInputEl.value.trim();
-      const refLine = refVal ? `<br>โค้ดผู้แนะนำ: <code>${refVal}</code>` : "";
 
       orderSummaryTextEl.innerHTML = `
-        เกม: <b>${selectedGame.name}</b> | UID: <code>${uid}</code>${userLine}${refLine}<br>
+        เกม: <b>${selectedGame.name}</b> | UID: <code>${uid}</code>${userLine}<br>
         รายการ: <b>${pricing.summaryText}</b> — ยอดโอน: <b style="color:#fbbf24;">${pricing.totalFinal.toLocaleString()} บาท</b>${discountNote}
       `;
 
@@ -2571,12 +2554,10 @@
       const showTotal = lastOrderId && lastConfirmedTotalFinal > 0 ? lastConfirmedTotalFinal : pricing.totalFinal;
       const orderLine = lastOrderId ? `เลขออเดอร์: ${lastOrderId}\n` : "";
       const userLine = currentUser ? `บัญชีผู้ซื้อ: ${currentUser.username}\n` : "";
-      const refVal = referralInputEl.value.trim();
-      const refLine = refVal ? `โค้ดผู้แนะนำ: ${refVal}\n` : "";
       const promoLine = isDiscountApplied && activePromoCode
         ? `โค้ดส่วนลด: ${activePromoCode} (ลด 15%)\n`
         : (lastOrderId && lastConfirmedPromoLabel !== "ไม่ได้ใช้โค้ด" ? `โค้ดส่วนลด: ${lastConfirmedPromoLabel}\n` : "");
-      return `แจ้งเติมเกมร้าน Fxxstx\n${orderLine}${userLine}${refLine}${promoLine}เกม: ${selectedGame.name}\nUID: ${uid}\nรายการ: ${showSummary}\nช่องทางชำระ: โอนวอเลต / สแกน QR\nยอดโอน: ${showTotal.toLocaleString()} บาท\n(แนบสลิปในแชทครับ)`;
+      return `แจ้งเติมเกมร้าน Fxxstx\n${orderLine}${userLine}${promoLine}เกม: ${selectedGame.name}\nUID: ${uid}\nรายการ: ${showSummary}\nช่องทางชำระ: โอนวอเลต / สแกน QR\nยอดโอน: ${showTotal.toLocaleString()} บาท\n(แนบสลิปในแชทครับ)`;
     }
 
     copyOrderMsgBtnEl.onclick = async () => {
@@ -2655,7 +2636,6 @@
         diamonds: pricing.summaryText,
         price: pricing.totalFinal,
         discount: discountLabel,
-        referral: referralInputEl.value.trim() || "-",
         payMethod: "โอนวอเลต / สแกน QR"
       };
 
@@ -2699,16 +2679,6 @@
 
       statusBoxEl.scrollIntoView({ behavior: "smooth" });
     };
-
-    (function applyReferralFromQuery() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const ref = params.get("ref");
-        if (ref && referralInputEl) {
-          referralInputEl.value = ref.trim();
-        }
-      } catch {}
-    })();
 
     updateCategoryCounts();
     renderAuthState();
