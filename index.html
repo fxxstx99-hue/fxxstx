@@ -2061,7 +2061,7 @@
   </div>
 
   <script>
-    const PRICE_SCHEMA_VERSION = "2026-12-06-v13-action-galaxy-loader";
+    const PRICE_SCHEMA_VERSION = "2026-12-06-v14-1s-action-galaxy-loader";
     const APPS_SCRIPT_URL = "วางลิงก์_WEB_APP_URL_ของ_APPS_SCRIPT_ที่นี่";
     const WALLET_PHONE = "0642826705";
     const ACCOUNT_NAME = "สิรวิชญ์ มณีรัตน์";
@@ -2243,14 +2243,14 @@
           loaderScreen.classList.remove("hide");
           if (barFill) {
             barFill.style.transition = "none";
-            barFill.style.width = "35%";
+            barFill.style.width = "20%";
           }
           if (percentText) {
             percentText.textContent = labelText || "LOADING...";
           }
           requestAnimationFrame(() => {
             if (barFill) {
-              barFill.style.transition = "width 0.32s ease-out";
+              barFill.style.transition = "width 0.85s ease-out";
               barFill.style.width = "100%";
             }
           });
@@ -2259,7 +2259,7 @@
           }
           actionTimer = setTimeout(() => {
             loaderScreen.classList.add("hide");
-          }, 340);
+          }, 1000);
         }
       };
     })();
