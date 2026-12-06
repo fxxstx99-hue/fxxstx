@@ -30,19 +30,20 @@
 
   <style>
     :root {
-      --bg-main: #040712;
-      --bg-card: rgba(12, 19, 38, 0.92);
-      --bg-item: rgba(21, 32, 58, 0.9);
+      --bg-main: #030511;
+      --bg-card: rgba(10, 16, 36, 0.84);
+      --bg-item: rgba(18, 27, 54, 0.88);
       --cyan: #22d3ee;
       --blue: #38bdf8;
       --indigo: #818cf8;
+      --violet: #c084fc;
       --gold: #fbbf24;
       --orange: #fb923c;
       --green: #34d399;
       --red: #fb7185;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --border: rgba(56, 189, 248, 0.28);
+      --border: rgba(99, 102, 241, 0.36);
     }
 
     * {
@@ -54,15 +55,60 @@
     body {
       margin: 0;
       background-color: var(--bg-main);
-      background-image:
-        radial-gradient(circle at 15% 0%, rgba(34, 211, 238, 0.25), transparent 45%),
-        radial-gradient(circle at 88% 8%, rgba(129, 140, 248, 0.24), transparent 45%),
-        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(129, 140, 248, 0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
       color: var(--text-main);
       padding-bottom: 140px;
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* พื้นหลัง Galaxy เคลื่อนไหว */
+    .galaxy-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 20% 18%, rgba(88, 28, 135, 0.35), transparent 52%),
+        radial-gradient(ellipse at 82% 22%, rgba(14, 116, 144, 0.32), transparent 50%),
+        radial-gradient(ellipse at 52% 78%, rgba(67, 56, 202, 0.3), transparent 58%),
+        linear-gradient(180deg, #030510 0%, #070b22 50%, #030511 100%);
+    }
+
+    .nebula-layer {
+      position: absolute;
+      inset: -25%;
+      width: 150%;
+      height: 150%;
+      background:
+        radial-gradient(circle at 28% 35%, rgba(168, 85, 247, 0.24), transparent 36%),
+        radial-gradient(circle at 72% 30%, rgba(34, 211, 238, 0.22), transparent 38%),
+        radial-gradient(circle at 55% 68%, rgba(251, 191, 36, 0.11), transparent 34%),
+        radial-gradient(circle at 35% 78%, rgba(59, 130, 246, 0.22), transparent 40%);
+      filter: blur(28px);
+      animation: galaxyNebulaDrift 28s ease-in-out infinite alternate;
+    }
+
+    #galaxyBgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @keyframes galaxyNebulaDrift {
+      0% {
+        transform: translate3d(-2%, -2%, 0) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translate3d(2%, 1.5%, 0) rotate(6deg) scale(1.06);
+      }
+      100% {
+        transform: translate3d(-1.5%, 2.5%, 0) rotate(-5deg) scale(1.03);
+      }
     }
 
     @keyframes fxxstxScanline {
@@ -86,10 +132,10 @@
     }
 
     header {
-      background: rgba(6, 10, 24, 0.96);
+      background: rgba(5, 9, 24, 0.88);
       backdrop-filter: blur(14px);
       padding: 12px 14px;
-      border-bottom: 1px solid rgba(34, 211, 238, 0.4);
+      border-bottom: 1px solid rgba(129, 140, 248, 0.42);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -109,8 +155,8 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      border: 1.5px solid rgba(34, 211, 238, 0.45);
-      background: rgba(18, 28, 52, 0.92);
+      border: 1.5px solid rgba(129, 140, 248, 0.5);
+      background: rgba(16, 25, 52, 0.9);
       color: #fff;
       font-size: 1.2rem;
       font-weight: 900;
@@ -124,7 +170,7 @@
       font-size: 1.45rem;
       font-weight: 900;
       letter-spacing: 1.4px;
-      background: linear-gradient(90deg, #22d3ee, #818cf8, #fbbf24, #22d3ee);
+      background: linear-gradient(90deg, #22d3ee, #c084fc, #fbbf24, #22d3ee);
       background-size: 250% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -211,10 +257,10 @@
       width: 100%;
       max-width: 430px;
       border-radius: 20px;
-      border: 1.5px solid rgba(34, 211, 238, 0.6);
-      background: linear-gradient(155deg, rgba(16, 26, 56, 0.98), rgba(10, 15, 34, 0.98));
+      border: 1.5px solid rgba(168, 85, 247, 0.65);
+      background: linear-gradient(155deg, rgba(16, 24, 56, 0.96), rgba(9, 13, 32, 0.98));
       padding: 18px 16px 16px 16px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75), 0 0 28px rgba(34, 211, 238, 0.25);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75), 0 0 28px rgba(129, 140, 248, 0.28);
       max-height: 88vh;
       overflow-y: auto;
     }
@@ -240,7 +286,10 @@
     .popup-banner-box {
       border-radius: 14px;
       border: 1px solid rgba(129, 140, 248, 0.45);
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(99, 102, 241, 0.22));
+      background:
+        radial-gradient(circle at 20% 25%, rgba(192, 132, 252, 0.24), transparent 55%),
+        radial-gradient(circle at 80% 70%, rgba(34, 211, 238, 0.22), transparent 55%),
+        linear-gradient(135deg, rgba(15, 23, 52, 0.92), rgba(30, 22, 66, 0.92));
       padding: 16px 12px;
       text-align: center;
       margin-top: 8px;
@@ -320,8 +369,9 @@
       bottom: 0;
       width: 285px;
       max-width: 84vw;
-      background: #070c1b;
-      border-right: 1.5px solid rgba(34, 211, 238, 0.45);
+      background: rgba(6, 10, 26, 0.96);
+      backdrop-filter: blur(14px);
+      border-right: 1.5px solid rgba(129, 140, 248, 0.5);
       z-index: 75;
       transform: translateX(-100%);
       transition: transform 0.24s ease;
@@ -364,8 +414,8 @@
     }
 
     .drawer-item-btn:hover {
-      background: rgba(34, 211, 238, 0.12);
-      border-color: rgba(34, 211, 238, 0.35);
+      background: rgba(129, 140, 248, 0.14);
+      border-color: rgba(129, 140, 248, 0.4);
     }
 
     .drawer-pill-tag {
@@ -381,7 +431,7 @@
       margin-top: 12px;
       padding: 12px;
       border-radius: 12px;
-      background: rgba(20, 30, 56, 0.9);
+      background: rgba(20, 28, 58, 0.9);
       border: 1px solid rgba(129, 140, 248, 0.35);
       font-size: 0.84rem;
     }
@@ -405,12 +455,15 @@
       position: relative;
       overflow: hidden;
       border-radius: 18px;
-      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      border: 1.5px solid rgba(168, 85, 247, 0.52);
       background:
-        linear-gradient(125deg, rgba(14, 24, 52, 0.96), rgba(22, 18, 56, 0.94) 55%, rgba(9, 32, 48, 0.96));
+        radial-gradient(circle at 18% 25%, rgba(192, 132, 252, 0.26), transparent 52%),
+        radial-gradient(circle at 82% 70%, rgba(34, 211, 238, 0.24), transparent 55%),
+        linear-gradient(125deg, rgba(11, 18, 46, 0.9), rgba(24, 16, 58, 0.88) 55%, rgba(8, 28, 48, 0.92));
+      backdrop-filter: blur(10px);
       padding: 18px 16px;
       margin-bottom: 14px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(34, 211, 238, 0.16);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 26px rgba(129, 140, 248, 0.22);
       animation: fxxstxFloat 4.2s ease-in-out infinite;
     }
 
@@ -421,7 +474,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, #22d3ee, #818cf8, #fbbf24, #22d3ee);
+      background: linear-gradient(90deg, #22d3ee, #c084fc, #fbbf24, #22d3ee);
       background-size: 250% auto;
       animation: fxxstxBorderGlow 4s linear infinite;
     }
@@ -433,7 +486,7 @@
       left: 0;
       width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.14), transparent);
+      background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.16), transparent);
       animation: fxxstxScanline 4.8s ease-in-out infinite;
       pointer-events: none;
     }
@@ -510,19 +563,20 @@
     }
 
     .stat-banner-card {
-      background: linear-gradient(145deg, rgba(16, 26, 56, 0.95), rgba(10, 17, 36, 0.95));
-      border: 1.5px solid rgba(34, 211, 238, 0.42);
+      background: linear-gradient(145deg, rgba(16, 24, 56, 0.88), rgba(10, 15, 36, 0.9));
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(129, 140, 248, 0.46);
       border-radius: 15px;
       padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
 
     .stat-banner-card.orders-accent {
-      border-color: rgba(251, 191, 36, 0.45);
+      border-color: rgba(251, 191, 36, 0.48);
     }
 
     .stat-label {
@@ -554,8 +608,8 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: rgba(34, 211, 238, 0.14);
-      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(129, 140, 248, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -564,8 +618,8 @@
     }
 
     .stat-banner-card.orders-accent .stat-icon-box {
-      background: rgba(251, 191, 36, 0.14);
-      border-color: rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.15);
+      border-color: rgba(251, 191, 36, 0.4);
     }
 
     .trust-strip {
@@ -583,7 +637,8 @@
 
     .trust-pill {
       background: var(--bg-card);
-      border: 1px solid rgba(34, 211, 238, 0.3);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(129, 140, 248, 0.34);
       border-radius: 13px;
       padding: 10px 8px;
       text-align: center;
@@ -607,7 +662,7 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
 
     .card::before {
@@ -617,7 +672,7 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: linear-gradient(90deg, #22d3ee, #818cf8, #fbbf24, #22d3ee);
+      background: linear-gradient(90deg, #22d3ee, #c084fc, #fbbf24, #22d3ee);
       background-size: 250% auto;
       animation: fxxstxBorderGlow 5s linear infinite;
     }
@@ -640,7 +695,7 @@
     }
 
     .step-num {
-      background: linear-gradient(135deg, #22d3ee, #6366f1);
+      background: linear-gradient(135deg, #22d3ee, #818cf8);
       color: #050814;
       width: 26px;
       height: 26px;
@@ -703,7 +758,7 @@
 
     .game-btn {
       background: var(--bg-item);
-      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      border: 1.5px solid rgba(129, 140, 248, 0.28);
       color: var(--text-main);
       padding: 12px;
       border-radius: 12px;
@@ -727,7 +782,7 @@
       padding: 12px 14px;
       border-radius: 12px;
       border: 1.5px solid rgba(148, 163, 184, 0.26);
-      background: rgba(5, 8, 20, 0.9);
+      background: rgba(5, 8, 22, 0.88);
       color: var(--text-main);
       font-size: 0.95rem;
       outline: none;
@@ -799,7 +854,7 @@
 
     .cat-pill-btn.active {
       border-color: var(--cyan);
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(99, 102, 241, 0.26));
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(129, 140, 248, 0.28));
       color: #ffffff;
       box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
     }
@@ -853,7 +908,7 @@
 
     .pack-btn {
       background: var(--bg-item);
-      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border: 1.5px solid rgba(129, 140, 248, 0.26);
       color: var(--text-main);
       padding: 11px 9px;
       border-radius: 14px;
@@ -868,31 +923,62 @@
     }
 
     .pack-btn:hover {
-      border-color: rgba(34, 211, 238, 0.65);
+      border-color: rgba(192, 132, 252, 0.7);
       transform: translateY(-2px);
     }
 
     .pack-btn.active {
       border-color: var(--cyan);
-      background: linear-gradient(160deg, rgba(6, 182, 212, 0.34), rgba(79, 70, 229, 0.28));
-      box-shadow: 0 0 22px rgba(34, 211, 238, 0.42);
+      background: linear-gradient(160deg, rgba(6, 182, 212, 0.3), rgba(124, 58, 237, 0.28));
+      box-shadow: 0 0 22px rgba(129, 140, 248, 0.42);
     }
 
+    /* กรอบรูปแนวพื้นหลัง Galaxy */
     .item-thumb {
+      position: relative;
       width: 100%;
-      height: 76px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, rgba(11, 18, 36, 0.95), rgba(30, 41, 75, 0.85));
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      height: 78px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(192, 132, 252, 0.36), transparent 55%),
+        radial-gradient(circle at 78% 72%, rgba(34, 211, 238, 0.32), transparent 58%),
+        radial-gradient(circle at 55% 45%, rgba(99, 102, 241, 0.22), transparent 65%),
+        linear-gradient(145deg, #05091a 0%, #101638 55%, #071328 100%);
+      border: 1.5px solid rgba(168, 85, 247, 0.52);
+      box-shadow:
+        inset 0 0 14px rgba(34, 211, 238, 0.18),
+        0 4px 12px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
 
+    .item-thumb::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background-image:
+        radial-gradient(1.5px 1.5px at 18% 24%, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1.2px 1.2px at 74% 20%, rgba(165, 243, 252, 0.85), transparent),
+        radial-gradient(1.8px 1.8px at 84% 76%, rgba(253, 224, 71, 0.85), transparent),
+        radial-gradient(1.2px 1.2px at 30% 82%, rgba(233, 213, 255, 0.85), transparent),
+        radial-gradient(1px 1px at 52% 16%, rgba(255, 255, 255, 0.75), transparent);
+      animation: galaxyThumbSpin 24s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes galaxyThumbSpin {
+      0% { transform: rotate(0deg) scale(1.05); }
+      100% { transform: rotate(360deg) scale(1.05); }
+    }
+
     .item-thumb svg {
-      width: 64px;
-      height: 64px;
+      position: relative;
+      z-index: 1;
+      width: 62px;
+      height: 62px;
+      filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.35));
     }
 
     .item-name {
@@ -944,8 +1030,8 @@
 
     .cart-panel-card {
       margin-top: 14px;
-      background: rgba(9, 16, 36, 0.95);
-      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      background: rgba(8, 14, 34, 0.92);
+      border: 1.5px solid rgba(129, 140, 248, 0.48);
       border-radius: 15px;
       padding: 14px;
     }
@@ -997,7 +1083,7 @@
 
     .payment-box {
       margin-top: 14px;
-      background: rgba(7, 12, 26, 0.96);
+      background: rgba(7, 12, 28, 0.95);
       border: 1.5px solid rgba(251, 146, 60, 0.7);
       border-radius: 16px;
       padding: 16px;
@@ -1157,8 +1243,10 @@
     }
 
     .contact-card {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(34, 211, 238, 0.12));
-      border: 1px solid rgba(34, 211, 238, 0.5);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(192, 132, 252, 0.2), transparent 55%),
+        linear-gradient(135deg, rgba(37, 99, 235, 0.24), rgba(34, 211, 238, 0.14));
+      border: 1px solid rgba(129, 140, 248, 0.5);
     }
 
     .contact-text {
@@ -1211,9 +1299,9 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(6, 10, 24, 0.96);
+      background: rgba(5, 9, 24, 0.9);
       backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(34, 211, 238, 0.45);
+      border-top: 1px solid rgba(129, 140, 248, 0.48);
       padding: 12px 16px;
       z-index: 30;
     }
@@ -1272,6 +1360,12 @@
   </style>
 </head>
 <body>
+
+  <!-- พื้นหลัง Galaxy เคลื่อนไหว -->
+  <div class="galaxy-backdrop" aria-hidden="true">
+    <div class="nebula-layer"></div>
+  </div>
+  <canvas id="galaxyBgCanvas" aria-hidden="true"></canvas>
 
   <div class="popup-backdrop" id="storePopup">
     <div class="popup-card">
@@ -1577,7 +1671,7 @@
   </div>
 
   <script>
-    const PRICE_SCHEMA_VERSION = "2026-11-29-v8-base100-promo-only";
+    const PRICE_SCHEMA_VERSION = "2026-12-06-v9-animated-galaxy-frames";
     const APPS_SCRIPT_URL = "วางลิงก์_WEB_APP_URL_ของ_APPS_SCRIPT_ที่นี่";
     const WALLET_PHONE = "0642826705";
     const ACCOUNT_NAME = "สิรวิชญ์ มณีรัตน์";
@@ -1585,7 +1679,6 @@
     const SITE_BASE_URL = "https://fxxstx99-hue.github.io/fxxstx/";
     const DISCOUNT_RATE = 0.15;
 
-    // ฐานเริ่มต้นสำหรับยอดผู้ใช้งานทั้งหมด และยอดซื้อแล้วทั้งหมด
     const BASE_USERS_COUNT = 100;
     const BASE_BUYERS_COUNT = 100;
 
@@ -1596,10 +1689,167 @@
     const STORAGE_CART_KEY = "fxxstx_cart_items_v1";
     const STORAGE_USED_PROMO_KEY = "fxxstx_used_promo_fx_v1";
 
-    // ชุดโค้ดส่วนลด FX0001 ถึง FX1000 (1,000 โค้ด ใช้แล้วทิ้ง ลด 15% ทุกโค้ด)
     const ONE_TIME_PROMO_SET = new Set(
       Array.from({ length: 1000 }, (_, i) => `FX${String(i + 1).padStart(4, "0")}`)
     );
+
+    // แอนิเมชันพื้นหลัง Galaxy (ดวงดาว วงโคจรกาแล็กซี และดาวตก)
+    (function initAnimatedGalaxyBackground() {
+      const canvas = document.getElementById("galaxyBgCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let shootingStar = null;
+      let swirlAngle = 0;
+
+      function createStars() {
+        const area = width * height;
+        const count = Math.min(150, Math.max(55, Math.floor(area / 9500)));
+        const palette = ["#ffffff", "#a5f3fc", "#e9d5ff", "#fde68a", "#93c5fd"];
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.6 + Math.random() * 1.8,
+          alpha: 0.25 + Math.random() * 0.75,
+          twinkleSpeed: 0.008 + Math.random() * 0.02,
+          phase: Math.random() * Math.PI * 2,
+          driftX: (Math.random() - 0.5) * 0.14,
+          driftY: (Math.random() - 0.5) * 0.14,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        }));
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createStars();
+      }
+
+      function spawnShootingStar() {
+        shootingStar = {
+          x: Math.random() * width * 0.75,
+          y: Math.random() * height * 0.35,
+          vx: 5.5 + Math.random() * 3.5,
+          vy: 2.6 + Math.random() * 2.2,
+          life: 1,
+          decay: 0.022 + Math.random() * 0.012
+        };
+      }
+
+      function drawGalaxySwirl(cx, cy, baseRadius, angleOffset, colorA, colorB) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angleOffset);
+        const arms = 2;
+        for (let arm = 0; arm < arms; arm++) {
+          ctx.save();
+          ctx.rotate(arm * Math.PI);
+          for (let i = 0; i < 36; i++) {
+            const t = i / 36;
+            const dist = t * baseRadius;
+            const theta = t * 4.2;
+            const px = Math.cos(theta) * dist;
+            const py = Math.sin(theta) * dist * 0.52;
+            const dotR = (1 - t * 0.55) * 2.3;
+            ctx.beginPath();
+            ctx.arc(px, py, Math.max(0.5, dotR), 0, Math.PI * 2);
+            ctx.fillStyle = i % 2 === 0 ? colorA : colorB;
+            ctx.globalAlpha = (1 - t * 0.75) * 0.42;
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        swirlAngle += 0.0018;
+
+        drawGalaxySwirl(
+          width * 0.76,
+          height * 0.24,
+          Math.min(width, height) * 0.34,
+          swirlAngle,
+          "#22d3ee",
+          "#c084fc"
+        );
+        drawGalaxySwirl(
+          width * 0.24,
+          height * 0.72,
+          Math.min(width, height) * 0.28,
+          -swirlAngle * 0.75,
+          "#818cf8",
+          "#fbbf24"
+        );
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.x += s.driftX;
+          s.y += s.driftY;
+          s.phase += s.twinkleSpeed;
+
+          if (s.x < -10) s.x = width + 10;
+          if (s.x > width + 10) s.x = -10;
+          if (s.y < -10) s.y = height + 10;
+          if (s.y > height + 10) s.y = -10;
+
+          const twinkle = 0.45 + 0.55 * Math.sin(s.phase);
+          ctx.save();
+          ctx.globalAlpha = Math.max(0.08, Math.min(1, s.alpha * twinkle));
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (!shootingStar && Math.random() < 0.0045) {
+          spawnShootingStar();
+        }
+
+        if (shootingStar) {
+          const st = shootingStar;
+          const tailX = st.x - st.vx * 11;
+          const tailY = st.y - st.vy * 11;
+          const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${st.life})`);
+          grad.addColorStop(0.5, `rgba(165, 243, 252, ${st.life * 0.55})`);
+          grad.addColorStop(1, "rgba(192, 132, 252, 0)");
+
+          ctx.save();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+          ctx.restore();
+
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= st.decay;
+          if (st.life <= 0 || st.x > width + 80 || st.y > height + 80) {
+            shootingStar = null;
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      requestAnimationFrame(tick);
+    })();
 
     const games = [
       { id: "ff", name: "Free Fire" },
@@ -1616,14 +1866,14 @@
     function buildSvgGraphic(type, primary, secondary) {
       if (type === "diamond") {
         return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="32,6 54,24 32,58 10,24" fill="${primary}" fill-opacity="0.25" stroke="${primary}" stroke-width="2.5"/>
-          <polygon points="32,6 44,24 32,58 20,24" fill="${secondary}" fill-opacity="0.35"/>
+          <polygon points="32,6 54,24 32,58 10,24" fill="${primary}" fill-opacity="0.26" stroke="${primary}" stroke-width="2.5"/>
+          <polygon points="32,6 44,24 32,58 20,24" fill="${secondary}" fill-opacity="0.38"/>
           <line x1="10" y1="24" x2="54" y2="24" stroke="${primary}" stroke-width="2"/>
         </svg>`;
       }
       if (type === "pass") {
         return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="8" y="14" width="48" height="36" rx="8" fill="${primary}" fill-opacity="0.22" stroke="${primary}" stroke-width="2.5"/>
+          <rect x="8" y="14" width="48" height="36" rx="8" fill="${primary}" fill-opacity="0.24" stroke="${primary}" stroke-width="2.5"/>
           <circle cx="22" cy="32" r="7" fill="${secondary}" fill-opacity="0.45" stroke="${secondary}" stroke-width="2"/>
           <line x1="34" y1="26" x2="48" y2="26" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
           <line x1="34" y1="36" x2="44" y2="36" stroke="${secondary}" stroke-width="2.5" stroke-linecap="round"/>
@@ -1632,14 +1882,14 @@
       if (type === "emote") {
         return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="32" cy="16" r="6" fill="${secondary}" stroke="${primary}" stroke-width="2"/>
-          <path d="M22 27H42L38 42L43 56H36L32 45L28 56H21L26 42L22 27Z" fill="${primary}" fill-opacity="0.3" stroke="${primary}" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M22 27H42L38 42L43 56H36L32 45L28 56H21L26 42L22 27Z" fill="${primary}" fill-opacity="0.32" stroke="${primary}" stroke-width="2.2" stroke-linejoin="round"/>
           <path d="M22 29L13 21M42 29L51 20" stroke="${secondary}" stroke-width="2.5" stroke-linecap="round"/>
         </svg>`;
       }
       return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="32" cy="37" rx="15" ry="13" fill="${primary}" fill-opacity="0.25" stroke="${primary}" stroke-width="2.4"/>
-        <circle cx="21" cy="21" r="5" fill="${secondary}" fill-opacity="0.4" stroke="${secondary}" stroke-width="2"/>
-        <circle cx="43" cy="21" r="5" fill="${secondary}" fill-opacity="0.4" stroke="${secondary}" stroke-width="2"/>
+        <ellipse cx="32" cy="37" rx="15" ry="13" fill="${primary}" fill-opacity="0.26" stroke="${primary}" stroke-width="2.4"/>
+        <circle cx="21" cy="21" r="5" fill="${secondary}" fill-opacity="0.42" stroke="${secondary}" stroke-width="2"/>
+        <circle cx="43" cy="21" r="5" fill="${secondary}" fill-opacity="0.42" stroke="${secondary}" stroke-width="2"/>
         <circle cx="27" cy="35" r="2.2" fill="#fff"/>
         <circle cx="37" cy="35" r="2.2" fill="#fff"/>
         <path d="M28 42C29.5 44.5 34.5 44.5 36 42" stroke="${secondary}" stroke-width="2.2" stroke-linecap="round"/>
@@ -1662,25 +1912,25 @@
         name: `${d.toLocaleString()} Diamonds`,
         sub: "เติมเพชรเข้า UID",
         price: Math.max(1, Math.round((d * 10) / 33)),
-        svg: buildSvgGraphic("diamond", "#22d3ee", "#818cf8")
+        svg: buildSvgGraphic("diamond", "#22d3ee", "#c084fc")
       })),
-      { id: "pkg-booyah", category: "packages", name: "บูย่าห์พาส", sub: "Booyah Pass", price: 120, svg: buildSvgGraphic("pass", "#fbbf24", "#fb923c") },
-      { id: "pkg-w-mini", category: "packages", name: "สมาชิกเพชรมินิรายสัปดาห์", sub: "Weekly Lite", price: 35, svg: buildSvgGraphic("pass", "#38bdf8", "#22d3ee") },
-      { id: "pkg-w", category: "packages", name: "สมาชิกเพชรรายสัปดาห์", sub: "Weekly Pass", price: 70, svg: buildSvgGraphic("pass", "#818cf8", "#38bdf8") },
+      { id: "pkg-booyah", category: "packages", name: "บูย่าห์พาส", sub: "Booyah Pass", price: 120, svg: buildSvgGraphic("pass", "#fbbf24", "#c084fc") },
+      { id: "pkg-w-mini", category: "packages", name: "สมาชิกเพชรมินิรายสัปดาห์", sub: "Weekly Lite", price: 35, svg: buildSvgGraphic("pass", "#38bdf8", "#c084fc") },
+      { id: "pkg-w", category: "packages", name: "สมาชิกเพชรรายสัปดาห์", sub: "Weekly Pass", price: 70, svg: buildSvgGraphic("pass", "#818cf8", "#22d3ee") },
       { id: "pkg-m", category: "packages", name: "สมาชิกเพชรรายเดือน", sub: "Monthly Pass", price: 300, svg: buildSvgGraphic("pass", "#fbbf24", "#34d399") },
-      { id: "pkg-lv6", category: "packages", name: "แพ็กเกจเติบโต เลเวล 6", sub: "ซื้อซ้ำรับ 33 เพชร", price: 15, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
-      { id: "pkg-lv10", category: "packages", name: "แพ็กเกจเติบโต เลเวล 10", sub: "ซื้อซ้ำรับ 68 เพชร", price: 25, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
-      { id: "pkg-lv15", category: "packages", name: "แพ็กเกจเติบโต เลเวล 15", sub: "ซื้อซ้ำรับ 68 เพชร", price: 25, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
-      { id: "pkg-lv20", category: "packages", name: "แพ็กเกจเติบโต เลเวล 20", sub: "ซื้อซ้ำรับ 68 เพชร", price: 20, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
-      { id: "pkg-lv25", category: "packages", name: "แพ็กเกจเติบโต เลเวล 25", sub: "ซื้อซ้ำรับ 68 เพชร", price: 20, svg: buildSvgGraphic("pass", "#a78bfa", "#22d3ee") },
-      { id: "pkg-lv30", category: "packages", name: "แพ็กเกจเติบโต เลเวล 30", sub: "ซื้อซ้ำรับ 101 เพชร", price: 30, svg: buildSvgGraphic("pass", "#a78bfa", "#fbbf24") },
-      { id: "pkg-rename", category: "packages", name: "บัตรเปลี่ยนชื่อ", sub: "ส่ง UID ให้ร้านทำรายการ", price: 60, svg: buildSvgGraphic("pass", "#fb923c", "#fbbf24") },
+      { id: "pkg-lv6", category: "packages", name: "แพ็กเกจเติบโต เลเวล 6", sub: "ซื้อซ้ำรับ 33 เพชร", price: 15, svg: buildSvgGraphic("pass", "#c084fc", "#22d3ee") },
+      { id: "pkg-lv10", category: "packages", name: "แพ็กเกจเติบโต เลเวล 10", sub: "ซื้อซ้ำรับ 68 เพชร", price: 25, svg: buildSvgGraphic("pass", "#c084fc", "#22d3ee") },
+      { id: "pkg-lv15", category: "packages", name: "แพ็กเกจเติบโต เลเวล 15", sub: "ซื้อซ้ำรับ 68 เพชร", price: 25, svg: buildSvgGraphic("pass", "#c084fc", "#22d3ee") },
+      { id: "pkg-lv20", category: "packages", name: "แพ็กเกจเติบโต เลเวล 20", sub: "ซื้อซ้ำรับ 68 เพชร", price: 20, svg: buildSvgGraphic("pass", "#c084fc", "#22d3ee") },
+      { id: "pkg-lv25", category: "packages", name: "แพ็กเกจเติบโต เลเวล 25", sub: "ซื้อซ้ำรับ 68 เพชร", price: 20, svg: buildSvgGraphic("pass", "#c084fc", "#22d3ee") },
+      { id: "pkg-lv30", category: "packages", name: "แพ็กเกจเติบโต เลเวล 30", sub: "ซื้อซ้ำรับ 101 เพชร", price: 30, svg: buildSvgGraphic("pass", "#c084fc", "#fbbf24") },
+      { id: "pkg-rename", category: "packages", name: "บัตรเปลี่ยนชื่อ", sub: "ส่ง UID ให้ร้านทำรายการ", price: 60, svg: buildSvgGraphic("pass", "#fb923c", "#c084fc") },
 
-      { id: "em-heart", category: "emotes", name: "I heart you 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 699 เพชร)", price: 80, svg: buildSvgGraphic("emote", "#fb7185", "#fbbf24") },
-      { id: "em-ridicule", category: "emotes", name: "Ridicule 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 299 เพชร)", price: 91, svg: buildSvgGraphic("emote", "#22d3ee", "#818cf8") },
-      { id: "em-lol", category: "emotes", name: "LOL 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 249 เพชร)", price: 75, svg: buildSvgGraphic("emote", "#fbbf24", "#22d3ee") },
-      { id: "em-greet", category: "emotes", name: "Greeting 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 299 เพชร)", price: 91, svg: buildSvgGraphic("emote", "#38bdf8", "#34d399") },
-      { id: "em-flower", category: "emotes", name: "Flower in love 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 699 เพชร)", price: 80, svg: buildSvgGraphic("emote", "#f472b6", "#fbbf24") },
+      { id: "em-heart", category: "emotes", name: "I heart you 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 699 เพชร)", price: 80, svg: buildSvgGraphic("emote", "#fb7185", "#c084fc") },
+      { id: "em-ridicule", category: "emotes", name: "Ridicule 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 299 เพชร)", price: 91, svg: buildSvgGraphic("emote", "#22d3ee", "#c084fc") },
+      { id: "em-lol", category: "emotes", name: "LOL 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 249 เพชร)", price: 75, svg: buildSvgGraphic("emote", "#fbbf24", "#c084fc") },
+      { id: "em-greet", category: "emotes", name: "Greeting 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 299 เพชร)", price: 91, svg: buildSvgGraphic("emote", "#38bdf8", "#c084fc") },
+      { id: "em-flower", category: "emotes", name: "Flower in love 1 ชิ้น", sub: "ท่าเต้น (เทียบเท่า 699 เพชร)", price: 80, svg: buildSvgGraphic("emote", "#e879f9", "#22d3ee") },
 
       ...[
         "Mechanical", "Agent Hop", "Moony", "Robo", "Rockie", "Dreki", "Zasil",
@@ -1693,7 +1943,7 @@
         name: `${petName} 1 ชิ้น`,
         sub: "สัตว์เลี้ยง",
         price: 25,
-        svg: buildSvgGraphic("pet", idx % 2 === 0 ? "#34d399" : "#22d3ee", "#fbbf24")
+        svg: buildSvgGraphic("pet", idx % 2 === 0 ? "#34d399" : "#22d3ee", "#c084fc")
       }))
     ];
 
@@ -1845,9 +2095,7 @@
             renderLiveStats();
           }
         }
-      } catch {
-        // ใช้ฐานตัวเลขเริ่มต้น + ข้อมูลในเครื่องต่อได้ทันที
-      }
+      } catch {}
     }
 
     function getUsedPromoCodes() {
