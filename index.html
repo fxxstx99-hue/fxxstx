@@ -64,7 +64,7 @@
       overflow: hidden;
     }
 
-    /* ================= หน้าจอโหลดเข้าเว็บ (GALAXY SPLASH LOADER) ================= */
+    /* ================= หน้าจอโหลดเข้าเว็บ & โหลดตอนเปลี่ยนหน้า/หมวดหมู่ ================= */
     .galaxy-loader-screen {
       position: fixed;
       inset: 0;
@@ -80,13 +80,21 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.35s ease;
+    }
+
+    .galaxy-loader-screen.compact-mode {
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(56, 189, 248, 0.22), transparent 55%),
+        radial-gradient(ellipse at 50% 55%, rgba(147, 51, 234, 0.28), transparent 65%),
+        rgba(2, 4, 14, 0.88);
+      backdrop-filter: blur(6px);
     }
 
     .galaxy-loader-screen.hide {
       opacity: 0;
       visibility: hidden;
-      transform: scale(1.04);
+      transform: scale(1.03);
       pointer-events: none;
     }
 
@@ -117,6 +125,12 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 18px;
+    }
+
+    .compact-mode .loader-vortex-wrap {
+      width: 240px;
+      height: 150px;
+      margin-bottom: 10px;
     }
 
     .galaxy-orbit-ring {
@@ -216,7 +230,7 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #9333ea 0%, #6366f1 35%, #38bdf8 75%, #e0f2fe 100%);
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.9);
-      transition: width 0.14s ease-out;
+      transition: width 0.12s ease-out;
     }
 
     .loader-bar-fill::after {
@@ -1679,9 +1693,10 @@
             src="logo.png"
             alt="FXXSTX STORE"
             class="loader-logo-img"
+            id="loaderLogoImg"
             onerror="this.style.display='none'; document.getElementById('fallbackFxxstxSvg').style.display='block';"
           />
-          <svg id="fallbackFxxstxSvg" style="display:none; width:245px; height:auto;" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg id="fallbackFxxstxSvg" style="display:block; width:245px; height:auto;" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="fxxGrad" x1="35" y1="55" x2="310" y2="145" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#ffffff"/>
@@ -2046,7 +2061,7 @@
   </div>
 
   <script>
-    const PRICE_SCHEMA_VERSION = "2026-12-06-v12-galaxy-splash-and-click-fx";
+    const PRICE_SCHEMA_VERSION = "2026-12-06-v13-action-galaxy-loader";
     const APPS_SCRIPT_URL = "วางลิงก์_WEB_APP_URL_ของ_APPS_SCRIPT_ที่นี่";
     const WALLET_PHONE = "0642826705";
     const ACCOUNT_NAME = "สิรวิชญ์ มณีรัตน์";
@@ -2068,20 +2083,23 @@
       Array.from({ length: 1000 }, (_, i) => `FX${String(i + 1).padStart(4, "0")}`)
     );
 
-    (function initGalaxySplashLoader() {
+    const galaxyLoaderController = (function initGalaxySplashLoader() {
       const loaderScreen = document.getElementById("galaxyLoaderScreen");
       const loaderCanvas = document.getElementById("loaderGalaxyCanvas");
       const barFill = document.getElementById("loaderBarFill");
       const percentText = document.getElementById("loaderPercentText");
-      if (!loaderScreen || !loaderCanvas) return;
+      if (!loaderScreen || !loaderCanvas) {
+        return { triggerActionLoader: (_label, cb) => { if (cb) cb(); } };
+      }
 
       const ctx = loaderCanvas.getContext("2d");
       let w = 0;
       let h = 0;
       let angle = 0;
-      let active = true;
+      let isAnimating = true;
       let stars = [];
       let asteroids = [];
+      let actionTimer = null;
 
       function resizeLoader() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2109,9 +2127,9 @@
       }
 
       function drawLoaderBg() {
-        if (!active) return;
+        if (!isAnimating) return;
         ctx.clearRect(0, 0, w, h);
-        angle += 0.014;
+        angle += 0.016;
 
         ctx.save();
         ctx.translate(w * 0.78, h * 0.17);
@@ -2200,7 +2218,7 @@
 
       let progress = 0;
       const timer = setInterval(() => {
-        progress += Math.floor(8 + Math.random() * 14);
+        progress += Math.floor(10 + Math.random() * 16);
         if (progress >= 100) {
           progress = 100;
           clearInterval(timer);
@@ -2209,17 +2227,41 @@
 
           setTimeout(() => {
             loaderScreen.classList.add("hide");
+            loaderScreen.classList.add("compact-mode");
             document.body.classList.remove("is-loading");
-            setTimeout(() => {
-              active = false;
-              loaderScreen.remove();
-            }, 700);
-          }, 320);
+          }, 260);
         } else {
           if (barFill) barFill.style.width = `${progress}%`;
           if (percentText) percentText.textContent = `LOADING GALAXY... ${progress}%`;
         }
-      }, 95);
+      }, 85);
+
+      return {
+        triggerActionLoader(labelText, afterLoadCallback) {
+          if (actionTimer) clearTimeout(actionTimer);
+          loaderScreen.classList.add("compact-mode");
+          loaderScreen.classList.remove("hide");
+          if (barFill) {
+            barFill.style.transition = "none";
+            barFill.style.width = "35%";
+          }
+          if (percentText) {
+            percentText.textContent = labelText || "LOADING...";
+          }
+          requestAnimationFrame(() => {
+            if (barFill) {
+              barFill.style.transition = "width 0.32s ease-out";
+              barFill.style.width = "100%";
+            }
+          });
+          if (typeof afterLoadCallback === "function") {
+            afterLoadCallback();
+          }
+          actionTimer = setTimeout(() => {
+            loaderScreen.classList.add("hide");
+          }, 340);
+        }
+      };
     })();
 
     const triggerCosmicClickFx = (function initCosmicClickFx() {
@@ -2926,7 +2968,9 @@
     storePopupEl.onclick = (e) => {
       if (e.target === storePopupEl) closePopup();
     };
-    heroPopupBtnEl.onclick = () => openPopup(true);
+    heroPopupBtnEl.onclick = () => {
+      galaxyLoaderController.triggerActionLoader("OPENING ANNOUNCEMENT...", () => openPopup(true));
+    };
 
     function openDrawer() {
       drawerPanelEl.classList.add("open");
@@ -2938,7 +2982,12 @@
       drawerBackdropEl.classList.remove("show");
     }
 
-    openDrawerBtnEl.onclick = openDrawer;
+    openDrawerBtnEl.onclick = (e) => {
+      const pt = getElementCenter(openDrawerBtnEl);
+      triggerCosmicClickFx(e.clientX || pt.x, e.clientY || pt.y, "category");
+      galaxyLoaderController.triggerActionLoader("OPENING MENU...", openDrawer);
+    };
+
     drawerCloseBtnEl.onclick = closeDrawer;
     drawerBackdropEl.onclick = closeDrawer;
     closeMenuSectionBtnEl.onclick = () => menuSectionCardEl.classList.remove("show");
@@ -3061,8 +3110,12 @@
     };
 
     clearCartBtnEl.onclick = clearAllCartItems;
-    headerCartBtnEl.onclick = () => {
-      document.getElementById("cartPanelCard").scrollIntoView({ behavior: "smooth" });
+    headerCartBtnEl.onclick = (e) => {
+      const pt = getElementCenter(headerCartBtnEl);
+      triggerCosmicClickFx(e.clientX || pt.x, e.clientY || pt.y, "category");
+      galaxyLoaderController.triggerActionLoader("LOADING CART...", () => {
+        document.getElementById("cartPanelCard").scrollIntoView({ behavior: "smooth" });
+      });
     };
 
     document.querySelectorAll(".drawer-item-btn").forEach(btn => {
@@ -3070,87 +3123,89 @@
         const type = btn.dataset.menu;
         closeDrawer();
 
-        if (type === "home") {
-          menuSectionCardEl.classList.remove("show");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          return;
-        }
-        if (type === "shop") {
-          menuSectionCardEl.classList.remove("show");
-          shopCardEl.scrollIntoView({ behavior: "smooth" });
-          return;
-        }
-        if (type === "cart") {
-          menuSectionCardEl.classList.remove("show");
-          document.getElementById("cartPanelCard").scrollIntoView({ behavior: "smooth" });
-          return;
-        }
-        if (type === "account") {
-          menuSectionCardEl.classList.remove("show");
-          scrollToAuth();
-          return;
-        }
-        if (type === "contact") {
-          window.open(SELLER_FB_URL, "_blank", "noopener,noreferrer");
-          menuSectionTitleEl.textContent = "ติดต่อผู้ขาย";
-          menuSectionBodyEl.innerHTML = `
-            เปิดหน้า Facebook ของร้านแล้วครับ หากยังไม่เด้งสามารถกดปุ่มด้านล่างหรือคัดลอกเบอร์ TrueMoney ได้ทันที<br>
-            <a href="${SELLER_FB_URL}" target="_blank" rel="noopener noreferrer" class="contact-btn" style="margin-top:10px;">ไปหน้า Facebook ร้าน Fxxstx</a>
-          `;
-          menuSectionCardEl.classList.add("show");
-          return;
-        }
-        if (type === "orders") {
-          const orders = getSavedOrders();
-          menuSectionTitleEl.textContent = "คำสั่งซื้อของฉัน";
-          if (!orders.length) {
-            menuSectionBodyEl.innerHTML = "ยังไม่มีประวัติคำสั่งซื้อในเครื่องนี้ครับ";
-          } else {
-            menuSectionBodyEl.innerHTML = orders.map(o =>
-              `<div style="padding:8px 0; border-bottom:1px solid rgba(148,163,184,0.2);">
-                <b>${o.orderId}</b> • ${o.game} (UID: <code>${o.uid}</code>)<br>
-                ${o.itemName} — <span style="color:var(--gold);">${Number(o.price).toLocaleString()} บาท</span>
-              </div>`
-            ).join("");
+        galaxyLoaderController.triggerActionLoader(`LOADING ${String(type).toUpperCase()}...`, () => {
+          if (type === "home") {
+            menuSectionCardEl.classList.remove("show");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
           }
-          menuSectionCardEl.classList.add("show");
-          menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
-          return;
-        }
-        if (type === "rank") {
-          menuSectionTitleEl.textContent = "จัดอันดับยอดเติม";
-          menuSectionBodyEl.innerHTML = `
-            <div style="display:grid; gap:8px;">
-              <div>🥇 อันดับ 1: <b>Fxx_Pro</b> — 1,450 บาท</div>
-              <div>🥈 อันดับ 2: <b>Sirawit_FF</b> — 980 บาท</div>
-              <div>🥉 อันดับ 3: <b>Kira_22</b> — 620 บาท</div>
-            </div>
-          `;
-          menuSectionCardEl.classList.add("show");
-          menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
-          return;
-        }
-        if (type === "fix") {
-          menuSectionTitleEl.textContent = "แก้ไขปัญหา";
-          menuSectionBodyEl.innerHTML = `
-            • กรอก UID ผิดหรือเพชรยังไม่เข้า: ตรวจสอบเลข UID ให้ตรงกับในเกมแล้วส่งเลขออเดอร์ให้แอดมินทาง Facebook<br>
-            • อัปโหลดสลิปไม่ผ่าน: ตรวจสอบไฟล์รูปภาพแล้วกดปุ่มแจ้งโอนเงินอีกครั้งหรือทักแอดมินโดยตรง<br>
-            • เปิดลิงก์แล้วขึ้น 404: ตรวจสอบให้แน่ใจว่าเข้าลิงก์ <code>${SITE_BASE_URL}</code> และตั้งค่า GitHub Pages เป็น branch <code>main</code> / <code>/ (root)</code>
-          `;
-          menuSectionCardEl.classList.add("show");
-          menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
-          return;
-        }
-        if (type === "guide") {
-          menuSectionTitleEl.textContent = "วิธีใช้งาน";
-          menuSectionBodyEl.innerHTML = `
-            1. กด <b>สมัครบัญชีใหม่</b> แล้วไปหน้า <b>ลงชื่อเข้าใช้</b> บัญชีที่สมัครไว้<br>
-            2. เลือกเกม กรอกเลข <b>UID</b> และเลือกหมวดหมู่สินค้า (เพชร / แพ็กเกจอื่นๆ / ท่าเต้น / สัตว์เลี้ยง)<br>
-            3. กรอกโค้ดส่วนลดลด 15% (โค้ดใช้แล้วทิ้งใช้ได้โค้ดละ 1 ครั้งเท่านั้น)
-          `;
-          menuSectionCardEl.classList.add("show");
-          menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
-        }
+          if (type === "shop") {
+            menuSectionCardEl.classList.remove("show");
+            shopCardEl.scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+          if (type === "cart") {
+            menuSectionCardEl.classList.remove("show");
+            document.getElementById("cartPanelCard").scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+          if (type === "account") {
+            menuSectionCardEl.classList.remove("show");
+            scrollToAuth();
+            return;
+          }
+          if (type === "contact") {
+            window.open(SELLER_FB_URL, "_blank", "noopener,noreferrer");
+            menuSectionTitleEl.textContent = "ติดต่อผู้ขาย";
+            menuSectionBodyEl.innerHTML = `
+              เปิดหน้า Facebook ของร้านแล้วครับ หากยังไม่เด้งสามารถกดปุ่มด้านล่างหรือคัดลอกเบอร์ TrueMoney ได้ทันที<br>
+              <a href="${SELLER_FB_URL}" target="_blank" rel="noopener noreferrer" class="contact-btn" style="margin-top:10px;">ไปหน้า Facebook ร้าน Fxxstx</a>
+            `;
+            menuSectionCardEl.classList.add("show");
+            return;
+          }
+          if (type === "orders") {
+            const orders = getSavedOrders();
+            menuSectionTitleEl.textContent = "คำสั่งซื้อของฉัน";
+            if (!orders.length) {
+              menuSectionBodyEl.innerHTML = "ยังไม่มีประวัติคำสั่งซื้อในเครื่องนี้ครับ";
+            } else {
+              menuSectionBodyEl.innerHTML = orders.map(o =>
+                `<div style="padding:8px 0; border-bottom:1px solid rgba(148,163,184,0.2);">
+                  <b>${o.orderId}</b> • ${o.game} (UID: <code>${o.uid}</code>)<br>
+                  ${o.itemName} — <span style="color:var(--gold);">${Number(o.price).toLocaleString()} บาท</span>
+                </div>`
+              ).join("");
+            }
+            menuSectionCardEl.classList.add("show");
+            menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+          if (type === "rank") {
+            menuSectionTitleEl.textContent = "จัดอันดับยอดเติม";
+            menuSectionBodyEl.innerHTML = `
+              <div style="display:grid; gap:8px;">
+                <div>🥇 อันดับ 1: <b>Fxx_Pro</b> — 1,450 บาท</div>
+                <div>🥈 อันดับ 2: <b>Sirawit_FF</b> — 980 บาท</div>
+                <div>🥉 อันดับ 3: <b>Kira_22</b> — 620 บาท</div>
+              </div>
+            `;
+            menuSectionCardEl.classList.add("show");
+            menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+          if (type === "fix") {
+            menuSectionTitleEl.textContent = "แก้ไขปัญหา";
+            menuSectionBodyEl.innerHTML = `
+              • กรอก UID ผิดหรือเพชรยังไม่เข้า: ตรวจสอบเลข UID ให้ตรงกับในเกมแล้วส่งเลขออเดอร์ให้แอดมินทาง Facebook<br>
+              • อัปโหลดสลิปไม่ผ่าน: ตรวจสอบไฟล์รูปภาพแล้วกดปุ่มแจ้งโอนเงินอีกครั้งหรือทักแอดมินโดยตรง<br>
+              • เปิดลิงก์แล้วขึ้น 404: ตรวจสอบให้แน่ใจว่าเข้าลิงก์ <code>${SITE_BASE_URL}</code> และตั้งค่า GitHub Pages เป็น branch <code>main</code> / <code>/ (root)</code>
+            `;
+            menuSectionCardEl.classList.add("show");
+            menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+          if (type === "guide") {
+            menuSectionTitleEl.textContent = "วิธีใช้งาน";
+            menuSectionBodyEl.innerHTML = `
+              1. กด <b>สมัครบัญชีใหม่</b> แล้วไปหน้า <b>ลงชื่อเข้าใช้</b> บัญชีที่สมัครไว้<br>
+              2. เลือกเกม กรอกเลข <b>UID</b> และเลือกหมวดหมู่สินค้า (เพชร / แพ็กเกจอื่นๆ / ท่าเต้น / สัตว์เลี้ยง)<br>
+              3. กรอกโค้ดส่วนลดลด 15% (โค้ดใช้แล้วทิ้งใช้ได้โค้ดละ 1 ครั้งเท่านั้น)
+            `;
+            menuSectionCardEl.classList.add("show");
+            menuSectionCardEl.scrollIntoView({ behavior: "smooth" });
+          }
+        });
       };
     });
 
@@ -3441,14 +3496,19 @@
         btn.classList.add("active", "fx-pop");
         btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 
-        activeCategory = btn.dataset.cat;
-        const firstInCat = catalogItems.find(i => i.category === activeCategory);
-        if (firstInCat) {
-          selectedItem = firstInCat;
-          quantity = 1;
-        }
-        renderItems();
-        updateSummary();
+        const nextCat = btn.dataset.cat;
+        const catLabel = categoryLabels[nextCat] || nextCat;
+
+        galaxyLoaderController.triggerActionLoader(`LOADING ${catLabel}...`, () => {
+          activeCategory = nextCat;
+          const firstInCat = catalogItems.find(i => i.category === activeCategory);
+          if (firstInCat) {
+            selectedItem = firstInCat;
+            quantity = 1;
+          }
+          renderItems();
+          updateSummary();
+        });
       };
     });
 
@@ -3585,10 +3645,12 @@
         return;
       }
 
-      statusBoxEl.style.display = "none";
-      paymentBoxEl.style.display = "block";
-      refreshPaymentBox();
-      paymentBoxEl.scrollIntoView({ behavior: "smooth" });
+      galaxyLoaderController.triggerActionLoader("LOADING PAYMENT...", () => {
+        statusBoxEl.style.display = "none";
+        paymentBoxEl.style.display = "block";
+        refreshPaymentBox();
+        paymentBoxEl.scrollIntoView({ behavior: "smooth" });
+      });
     };
 
     async function copyWalletNumber(btnEl) {
